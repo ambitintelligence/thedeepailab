@@ -4,7 +4,7 @@ import os
 import re
 from datetime import datetime
 
-FEED_URL = "https://substack.com"
+FEED_URL = "https://thedeepailab.substack.com"
 POSTS_DIR = "posts"
 
 os.makedirs(POSTS_DIR, exist_ok=True)
