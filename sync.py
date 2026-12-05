@@ -1,15 +1,14 @@
 import os
 import re
-import urllib.parse
 import requests
 
+API_URL = "https://rss2json.com"
 SUBSTACK_FEED = "https://thedeepailab.substack.com/feed"
-API_URL = f"https://rss2json.com{urllib.parse.quote(SUBSTACK_FEED, safe='')}"
 POSTS_DIR = "posts"
 
 os.makedirs(POSTS_DIR, exist_ok=True)
 
-response = requests.get(API_URL, timeout=30)
+response = requests.get(API_URL, params={"rss_url": SUBSTACK_FEED}, timeout=30)
 response.raise_for_status()
 data = response.json()
 
@@ -76,4 +75,3 @@ with open("index.html", "w", encoding="utf-8") as f:
   </ul>
 </body>
 </html>""")
-
