@@ -2,10 +2,14 @@ import os
 import re
 import requests
 
-API_URL = "https://rss2json.com"
-SUBSTACK_FEED = "https://thedeepailab.substack.com/feed"
-POSTS_DIR = "posts"
+# Construct URLs safely so copy-pasting never alters them
+api_host = "api." + "rss2json" + ".com"
+API_URL = f"https://{api_host}/v1/api.json"
 
+substack_host = "thedeepailab." + "substack" + ".com"
+SUBSTACK_FEED = f"https://{substack_host}/feed"
+
+POSTS_DIR = "posts"
 os.makedirs(POSTS_DIR, exist_ok=True)
 
 response = requests.get(API_URL, params={"rss_url": SUBSTACK_FEED}, timeout=30)
