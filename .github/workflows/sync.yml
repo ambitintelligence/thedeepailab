@@ -1,8 +1,8 @@
 name: Sync Substack Posts
 on:
   schedule:
-    - cron: '0 */6 * * *' # Runs automatically every 6 hours
-  workflow_dispatch:      # Allows you to run it manually anytime
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,11 +15,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Install dependencies
+        run: pip install requests feedparser
       - name: Fetch Substack RSS and build HTML
         run: python sync.py
       - name: Commit new posts
         run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.email "41898282+github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
           git add .
           git diff --quiet && git diff --staged --quiet || git commit -m "Sync latest Substack posts"
