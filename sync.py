@@ -1,35 +1,35 @@
-import urllib.request
-import xml.etree.ElementTree as ET
 import os
 import re
-from datetime import datetime
+import requests
+import feedparser
 
 FEED_URL = "https://thedeepailab.substack.com"
 POSTS_DIR = "posts"
 
 os.makedirs(POSTS_DIR, exist_ok=True)
 
-req = urllib.request.Request(FEED_URL, headers={'User-Agent': 'Mozilla/5.0'})
-xml_data = urllib.request.urlopen(req).read()
-root = ET.fromstring(xml_data)
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    "Accept": "application/rss+xml, application/xml, text/xml, */*"
+}
 
-content_ns = '{http://purl.org}encoded'
+response = requests.get(FEED_URL, headers=headers, timeout=30)
+response.raise_for_status()
+
+feed = feedparser.parse(response.content)
 posts = []
 
-for item in root.findall('.//item'):
-    title = item.find('title').text or "Untitled"
-    link = item.find('link').text or ""
-    pub_date = item.find('pubDate').text or ""
-    content_el = item.find(content_ns)
-    html_body = content_el.text if content_el is not None else "<p>No content available.</p>"
+for entry in feed.entries:
+    title = entry.get("title", "Untitled")
+    link = entry.get("link", "")
+    pub_date = entry.get("published", "")
+    html_body = entry.content[0].value if "content" in entry else entry.get("summary", "<p>No content available.</p>")
 
-    # Create a clean filename from the Substack URL slug
-    slug = link.rstrip('/').split('/')[-1]
-    slug = re.sub(r'[^a-zA-Z0-9_-]', '', slug) or "post"
+    slug = link.rstrip("/").split("/")[-1]
+    slug = re.sub(r"[^a-zA-Z0-9_-]", "", slug) or "post"
     filename = f"{slug}.html"
     filepath = os.path.join(POSTS_DIR, filename)
 
-    # Save the full post HTML
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(f"""<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -54,7 +54,6 @@ for item in root.findall('.//item'):
 
     posts.append((title, filename, pub_date))
 
-# Build the index.html homepage
 list_items = "\n".join([f'    <li><a href="posts/{fname}">{t}</a> <small>({d[:16]})</small></li>' for t, fname, d in posts])
 
 with open("index.html", "w", encoding="utf-8") as f:
