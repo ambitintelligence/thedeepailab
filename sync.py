@@ -1,24 +1,28 @@
 import os
 import re
-from curl_cffi import requests
-import feedparser
+import urllib.parse
+import requests
 
-FEED_URL = "https://thedeepailab.substack.com"
+SUBSTACK_FEED = "https://thedeepailab.substack.com/feed"
+API_URL = f"https://rss2json.com{urllib.parse.quote(SUBSTACK_FEED, safe='')}"
 POSTS_DIR = "posts"
 
 os.makedirs(POSTS_DIR, exist_ok=True)
 
-response = requests.get(FEED_URL, impersonate="chrome", timeout=30)
+response = requests.get(API_URL, timeout=30)
 response.raise_for_status()
+data = response.json()
 
-feed = feedparser.parse(response.content)
+if data.get("status") != "ok":
+    raise RuntimeError(f"Failed to fetch feed: {data}")
+
 posts = []
 
-for entry in feed.entries:
-    title = entry.get("title", "Untitled")
-    link = entry.get("link", "")
-    pub_date = entry.get("published", "")
-    html_body = entry.content[0].value if "content" in entry else entry.get("summary", "<p>No content available.</p>")
+for item in data.get("items", []):
+    title = item.get("title", "Untitled")
+    link = item.get("link", "")
+    pub_date = item.get("pubDate", "")
+    html_body = item.get("content") or item.get("description") or "<p>No content available.</p>"
 
     slug = link.rstrip("/").split("/")[-1]
     slug = re.sub(r"[^a-zA-Z0-9_-]", "", slug) or "post"
@@ -49,7 +53,7 @@ for entry in feed.entries:
 
     posts.append((title, filename, pub_date))
 
-list_items = "\n".join([f'    <li><a href="posts/{fname}">{t}</a> <small>({d[:16]})</small></li>' for t, fname, d in posts])
+list_items = "\n".join([f'    <li><a href="posts/{fname}">{t}</a> <small>({d[:10]})</small></li>' for t, fname, d in posts])
 
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(f"""<!DOCTYPE html>
@@ -72,3 +76,4 @@ with open("index.html", "w", encoding="utf-8") as f:
   </ul>
 </body>
 </html>""")
+
