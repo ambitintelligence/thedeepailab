@@ -14,9 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: '3.12'
       - name: Install dependencies
-        run: pip install requests feedparser
+        run: pip install curl_cffi feedparser
       - name: Fetch Substack RSS and build HTML
         run: python sync.py
       - name: Commit new posts
