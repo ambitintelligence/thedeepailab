@@ -1,6 +1,6 @@
 import os
 import re
-import requests
+from curl_cffi import requests
 import feedparser
 
 FEED_URL = "https://thedeepailab.substack.com"
@@ -8,12 +8,7 @@ POSTS_DIR = "posts"
 
 os.makedirs(POSTS_DIR, exist_ok=True)
 
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-    "Accept": "application/rss+xml, application/xml, text/xml, */*"
-}
-
-response = requests.get(FEED_URL, headers=headers, timeout=30)
+response = requests.get(FEED_URL, impersonate="chrome", timeout=30)
 response.raise_for_status()
 
 feed = feedparser.parse(response.content)
