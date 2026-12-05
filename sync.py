@@ -39,6 +39,7 @@ for item in data.get("items", []):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
+  <link rel="canonical" href="{link}">
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }}
     img {{ max-width: 100%; height: auto; }}
@@ -87,6 +88,7 @@ with open("index.html", "w", encoding="utf-8") as f:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>深度 AI 研究所 - 文章存檔</title>
+  <link rel="canonical" href="https://{substack_host}/">
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.8; color: #222; }}
     li {{ margin-bottom: 12px; }}
