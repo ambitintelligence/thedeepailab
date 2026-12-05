@@ -1,8 +1,9 @@
 import os
 import re
+from datetime import datetime
 import requests
 
-# Construct URLs safely so copy-pasting never alters them
+# Construct URLs safely
 api_host = "api." + "rss2json" + ".com"
 API_URL = f"https://{api_host}/v1/api.json"
 
@@ -19,12 +20,11 @@ data = response.json()
 if data.get("status") != "ok":
     raise RuntimeError(f"Failed to fetch feed: {data}")
 
-posts = []
-
+# 1. Save or update posts from the latest RSS feed
 for item in data.get("items", []):
     title = item.get("title", "Untitled")
     link = item.get("link", "")
-    pub_date = item.get("pubDate", "")
+    pub_date = item.get("pubDate", "")[:10]
     html_body = item.get("content") or item.get("description") or "<p>No content available.</p>"
 
     slug = link.rstrip("/").split("/")[-1]
@@ -54,9 +54,31 @@ for item in data.get("items", []):
 </body>
 </html>""")
 
-    posts.append((title, filename, pub_date))
+# 2. Scan ALL saved HTML files in posts/ so older articles are never lost
+all_posts = []
+for fname in os.listdir(POSTS_DIR):
+    if not fname.endswith(".html"):
+        continue
+    fpath = os.path.join(POSTS_DIR, fname)
+    with open(fpath, "r", encoding="utf-8") as f:
+        content = f.read()
 
-list_items = "\n".join([f'    <li><a href="posts/{fname}">{t}</a> <small>({d[:10]})</small></li>' for t, fname, d in posts])
+    # Extract title and date from the saved HTML
+    title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL)
+    date_match = re.search(r"<p><small>(\d{4}-\d{2}-\d{2})", content)
+
+    post_title = title_match.group(1).strip() if title_match else fname.replace(".html", "")
+    post_date = date_match.group(1) if date_match else "0000-00-00"
+    all_posts.append((post_date, post_title, fname))
+
+# Sort newest posts first
+all_posts.sort(key=lambda x: x[0], reverse=True)
+
+# 3. Rebuild index.html with the complete permanent archive
+list_items = "\n".join([
+    f'    <li><a href="posts/{fname}">{t}</a> <small>({d})</small></li>'
+    for d, t, fname in all_posts
+])
 
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(f"""<!DOCTYPE html>
@@ -73,7 +95,7 @@ with open("index.html", "w", encoding="utf-8") as f:
 </head>
 <body>
   <h1>深度 AI 研究所</h1>
-  <p>企業 AI 應用知識庫 — 自動同步存檔</p>
+  <p>企業 AI 應用知識庫 — 永久自動同步存檔（共 {len(all_posts)} 篇）</p>
   <ul>
 {list_items}
   </ul>
