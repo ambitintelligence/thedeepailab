@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install curl_cffi feedparser
+        run: pip install requests
       - name: Fetch Substack RSS and build HTML
         run: python sync.py
       - name: Commit new posts
@@ -26,3 +26,4 @@ jobs:
           git add .
           git diff --quiet && git diff --staged --quiet || git commit -m "Sync latest Substack posts"
           git push
+
