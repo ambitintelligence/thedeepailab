@@ -1,46 +1,54 @@
+from email.utils import parsedate_to_datetime
 import html
+import json
 import os
 import re
-from datetime import datetime
-import requests
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
 
 # Construct URLs safely
-api_host = "api." + "rss2json" + ".com"
-API_URL = f"https://{api_host}/v1/api.json"
-
 substack_host = "thedeepailab." + "substack" + ".com"
 SUBSTACK_FEED = f"https://{substack_host}/feed"
+SUBSTACK_SITEMAP = f"https://{substack_host}/sitemap.xml"
+SUBSTACK_POST_API = f"https://{substack_host}/api/v1/posts"
 
 POSTS_DIR = "posts"
-os.makedirs(POSTS_DIR, exist_ok=True)
+CONTENT_ENCODED_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
+REQUEST_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; DeepAILabSync/1.0)"
+}
 
-response = requests.get(API_URL, params={"rss_url": SUBSTACK_FEED}, timeout=30)
-response.raise_for_status()
-data = response.json()
 
-if data.get("status") != "ok":
-    raise RuntimeError(f"Failed to fetch feed: {data}")
+def sanitize_slug(url):
+    """Extract raw slug from a Substack post URL and return a safe filename slug."""
+    raw_slug = url.rstrip("/").split("/")[-1]
+    safe_slug = re.sub(r"[^a-zA-Z0-9_-]", "", raw_slug) or "post"
+    return raw_slug, safe_slug
 
-# 1. Save or update posts from the latest RSS feed
-for item in data.get("items", []):
-    title = item.get("title", "Untitled")
-    link = item.get("link", "")
-    pub_date = item.get("pubDate", "")[:10]
-    html_body = item.get("content") or item.get("description") or "<p>No content available.</p>"
 
-    slug = link.rstrip("/").split("/")[-1]
-    slug = re.sub(r"[^a-zA-Z0-9_-]", "", slug) or "post"
-    filename = f"{slug}.html"
-    filepath = os.path.join(POSTS_DIR, filename)
+def parse_rss_date(pub_date_raw):
+    """Convert an RFC 2822 RSS pubDate string into YYYY-MM-DD."""
+    if not pub_date_raw:
+        return "0000-00-00"
+    try:
+        return parsedate_to_datetime(pub_date_raw).strftime("%Y-%m-%d")
+    except (TypeError, ValueError):
+        return pub_date_raw[:10]
 
+
+def write_post_html(filepath, title, link, pub_date, html_body):
+    """Write a single archived post HTML file."""
+    safe_title = html.escape(title)
+    safe_link = html.escape(link, quote=True)
     with open(filepath, "w", encoding="utf-8") as f:
         f.write(f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
-  <link rel="canonical" href="{link}">
+  <title>{safe_title}</title>
+  <link rel="canonical" href="{safe_link}">
   <style>
     body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }}
     img {{ max-width: 100%; height: auto; }}
@@ -49,43 +57,140 @@ for item in data.get("items", []):
 </head>
 <body>
   <a class="back" href="../index.html">← 返回文章列表 (Back)</a>
-  <h1>{title}</h1>
-  <p><small>{pub_date} · <a href="{link}" target="_blank">Substack 原文</a></small></p>
+  <h1>{safe_title}</h1>
+  <p><small>{pub_date} · <a href="{safe_link}" target="_blank">Substack 原文</a></small></p>
   <hr>
   {html_body}
 </body>
 </html>""")
 
-# 2. Scan ALL saved HTML files in posts/ so older articles are never lost
-all_posts = []
-for fname in os.listdir(POSTS_DIR):
-    if not fname.endswith(".html"):
-        continue
-    fpath = os.path.join(POSTS_DIR, fname)
-    with open(fpath, "r", encoding="utf-8") as f:
-        content = f.read()
 
-    # Extract title, date, and canonical Substack URL from the saved HTML
-    title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL)
-    date_match = re.search(r"<p><small>(\d{4}-\d{2}-\d{2})", content)
-    url_match = re.search(r'<link rel="canonical" href="(.*?)">', content)
+def fetch_text(url, timeout=30):
+    """Fetch URL content as UTF-8 text using standard library urllib."""
+    req = urllib.request.Request(url, headers=REQUEST_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8")
 
-    post_title = html.unescape(title_match.group(1).strip()) if title_match else fname.replace(".html", "")
-    post_date = date_match.group(1) if date_match else "0000-00-00"
-    post_url = url_match.group(1).strip() if url_match else f"https://{substack_host}/"
-    all_posts.append((post_date, post_title, fname, post_url))
 
-# Sort newest posts first
-all_posts.sort(key=lambda x: x[0], reverse=True)
+def fetch_feed_posts():
+    """Fetch recent posts directly from Substack's native RSS feed (no 10-item cap)."""
+    xml_text = fetch_text(SUBSTACK_FEED, timeout=30)
+    root = ET.fromstring(xml_text)
+    channel = root.find("channel")
+    if channel is None:
+        return []
 
-# 3. Rebuild index.html with the complete permanent archive
-list_items = "\n".join([
-    f'    <li><a href="posts/{fname}">{t}</a> <small>({d})</small></li>'
-    for d, t, fname, _url in all_posts
-])
+    posts = []
+    for item in channel.findall("item"):
+        title = html.unescape((item.findtext("title") or "Untitled").strip())
+        link = (item.findtext("link") or "").strip()
+        if not link:
+            continue
+        pub_date = parse_rss_date((item.findtext("pubDate") or "").strip())
+        html_body = (
+            item.findtext(CONTENT_ENCODED_TAG)
+            or item.findtext("description")
+            or "<p>No content available.</p>"
+        )
+        raw_slug, safe_slug = sanitize_slug(link)
+        posts.append({
+            "raw_slug": raw_slug,
+            "safe_slug": safe_slug,
+            "title": title,
+            "link": link,
+            "pub_date": pub_date,
+            "html_body": html_body,
+        })
+    return posts
 
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(f"""<!DOCTYPE html>
+
+def fetch_sitemap_urls():
+    """Fetch all post URLs listed in Substack's sitemap.xml."""
+    xml_text = fetch_text(SUBSTACK_SITEMAP, timeout=30)
+    root = ET.fromstring(xml_text)
+    urls = []
+    for el in root.iter():
+        if el.tag.endswith("loc") and el.text and "/p/" in el.text:
+            urls.append(el.text.strip())
+    return urls
+
+
+def fetch_post_by_slug(raw_slug, fallback_url):
+    """Fetch full post metadata and HTML body from Substack's public post API."""
+    raw_json = fetch_text(f"{SUBSTACK_POST_API}/{raw_slug}", timeout=30)
+    data = json.loads(raw_json)
+    title = (data.get("title") or "Untitled").strip()
+    link = (data.get("canonical_url") or fallback_url).strip()
+    pub_date = (data.get("post_date") or "")[:10] or "0000-00-00"
+    html_body = data.get("body_html")
+    if not html_body:
+        preview = data.get("truncated_body_text") or data.get("description") or ""
+        html_body = f"<p>{html.escape(preview)}</p>" if preview else "<p>No content available.</p>"
+    return title, link, pub_date, html_body
+
+
+def sync_posts():
+    """Sync latest RSS posts and backfill any missing historical posts from sitemap."""
+    os.makedirs(POSTS_DIR, exist_ok=True)
+
+    # 1. Save or update posts from native RSS feed
+    for post in fetch_feed_posts():
+        filepath = os.path.join(POSTS_DIR, f"{post['safe_slug']}.html")
+        write_post_html(
+            filepath,
+            post["title"],
+            post["link"],
+            post["pub_date"],
+            post["html_body"],
+        )
+
+    # 2. Backfill older posts from sitemap.xml that are not yet saved locally
+    for url in fetch_sitemap_urls():
+        raw_slug, safe_slug = sanitize_slug(url)
+        filepath = os.path.join(POSTS_DIR, f"{safe_slug}.html")
+        if os.path.exists(filepath):
+            continue
+        try:
+            title, link, pub_date, html_body = fetch_post_by_slug(raw_slug, url)
+            write_post_html(filepath, title, link, pub_date, html_body)
+            print(f"Backfilled historical post: {safe_slug}")
+            time.sleep(0.5)
+        except Exception as exc:
+            print(f"Warning: failed to backfill {raw_slug}: {exc}")
+
+
+def scan_saved_posts():
+    """Scan all saved HTML files in posts/ so older articles are never lost."""
+    all_posts = []
+    for fname in os.listdir(POSTS_DIR):
+        if not fname.endswith(".html"):
+            continue
+        fpath = os.path.join(POSTS_DIR, fname)
+        with open(fpath, "r", encoding="utf-8") as f:
+            content = f.read()
+
+        title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL)
+        date_match = re.search(r"<p><small>(\d{4}-\d{2}-\d{2})", content)
+        url_match = re.search(r'<link rel="canonical" href="(.*?)">', content)
+
+        post_title = html.unescape(title_match.group(1).strip()) if title_match else fname.replace(".html", "")
+        post_date = date_match.group(1) if date_match else "0000-00-00"
+        post_url = html.unescape(url_match.group(1).strip()) if url_match else f"https://{substack_host}/"
+        all_posts.append((post_date, post_title, fname, post_url))
+
+    all_posts.sort(key=lambda x: (x[0], x[2]), reverse=True)
+    return all_posts
+
+
+def rebuild_index_html(all_posts):
+    """Rebuild index.html with the complete permanent archive."""
+    list_items = "\n".join([
+        f'    <li><a href="posts/{fname}">{html.escape(t)}</a> <small>({d})</small></li>'
+        for d, t, fname, _url in all_posts
+    ])
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(f"""<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
@@ -139,5 +244,12 @@ def update_readme_latest_posts(posts, readme_path="README.md", limit=5):
             f.write(updated)
 
 
-# 4. Sync latest posts list in README.md automatically
-update_readme_latest_posts(all_posts)
+def main():
+    sync_posts()
+    all_posts = scan_saved_posts()
+    rebuild_index_html(all_posts)
+    update_readme_latest_posts(all_posts)
+
+
+if __name__ == "__main__":
+    main()
