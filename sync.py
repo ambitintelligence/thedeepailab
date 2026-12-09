@@ -1,3 +1,4 @@
+import argparse
 from email.utils import parsedate_to_datetime
 import html
 import json
@@ -24,6 +25,7 @@ SUBSTACK_SITEMAP = f"https://{substack_host}/sitemap.xml"
 SUBSTACK_POST_API = f"https://{substack_host}/api/v1/posts"
 
 POSTS_DIR = "posts"
+STATE_FILE = "sync_state.json"
 CONTENT_ENCODED_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -65,9 +67,9 @@ def fetch_text(url, params=None, timeout=30):
         raise HttpStatusError(exc.code, url, str(exc.reason)) from exc
 
 
-def sanitize_slug(url):
-    """Extract raw slug from a Substack post URL and return a safe filename slug."""
-    raw_slug = url.rstrip("/").split("/")[-1]
+def sanitize_slug(url_or_slug):
+    """Extract raw slug from a Substack URL or slug string and return (raw, safe)."""
+    raw_slug = url_or_slug.strip().rstrip("/").split("/")[-1]
     safe_slug = re.sub(r"[^a-zA-Z0-9_-]", "", raw_slug) or "post"
     return raw_slug, safe_slug
 
@@ -80,6 +82,39 @@ def parse_rss_date(pub_date_raw):
         return parsedate_to_datetime(pub_date_raw).strftime("%Y-%m-%d")
     except (TypeError, ValueError):
         return pub_date_raw[:10]
+
+
+def load_sync_state(state_path=STATE_FILE):
+    """Load saved slug -> lastmod mapping from disk."""
+    if not os.path.exists(state_path):
+        return {}
+    try:
+        with open(state_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def save_sync_state(state, state_path=STATE_FILE):
+    """Persist sorted slug -> lastmod mapping if changed."""
+    serialized = json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if os.path.exists(state_path):
+        with open(state_path, "r", encoding="utf-8") as f:
+            if f.read() == serialized:
+                return
+    with open(state_path, "w", encoding="utf-8") as f:
+        f.write(serialized)
+
+
+def read_saved_pub_date(filepath):
+    """Read YYYY-MM-DD publish date from an existing archived post HTML file."""
+    if not os.path.exists(filepath):
+        return "0000-00-00"
+    with open(filepath, "r", encoding="utf-8") as f:
+        content = f.read()
+    match = re.search(r"<p><small>(\d{4}-\d{2}-\d{2})", content)
+    return match.group(1) if match else "0000-00-00"
 
 
 def write_post_html(filepath, title, link, pub_date, html_body):
@@ -170,33 +205,46 @@ def fetch_feed_posts_rss2json():
 
 
 def fetch_feed_posts():
-    """Try direct Substack feed first; fall back to rss2json on 403/429."""
+    """Try direct Substack feed first; fall back to rss2json on 403/429.
+
+    Returns (posts, used_fallback).
+    """
     try:
-        return fetch_feed_posts_direct()
+        return fetch_feed_posts_direct(), False
     except HttpStatusError as exc:
         if exc.status_code in (403, 429):
             print(f"Direct feed blocked ({exc.status_code}); falling back to rss2json.")
-            return fetch_feed_posts_rss2json()
+            return fetch_feed_posts_rss2json(), True
         raise
 
 
-def fetch_sitemap_urls():
-    """Fetch all post URLs listed in Substack's sitemap.xml."""
+def fetch_sitemap_entries():
+    """Fetch all post (url, lastmod) pairs listed in Substack's sitemap.xml."""
     xml_text = fetch_text(SUBSTACK_SITEMAP, timeout=30)
     root = ET.fromstring(xml_text)
-    urls = []
-    for el in root.iter():
-        if el.tag.endswith("loc") and el.text and "/p/" in el.text:
-            urls.append(el.text.strip())
-    return urls
+    entries = []
+    for url_el in root.iter():
+        if not url_el.tag.endswith("url"):
+            continue
+        loc = None
+        lastmod = ""
+        for child in url_el:
+            if child.tag.endswith("loc") and child.text:
+                loc = child.text.strip()
+            elif child.tag.endswith("lastmod") and child.text:
+                lastmod = child.text.strip()
+        if loc and "/p/" in loc:
+            entries.append((loc, lastmod))
+    return entries
 
 
-def fetch_post_by_slug(raw_slug, fallback_url):
+def fetch_post_by_slug(raw_slug, fallback_url=None):
     """Fetch full post metadata and HTML body from Substack's public post API."""
+    fallback = fallback_url or f"https://{substack_host}/p/{raw_slug}"
     raw_json = fetch_text(f"{SUBSTACK_POST_API}/{raw_slug}", timeout=30)
     data = json.loads(raw_json)
     title = (data.get("title") or "Untitled").strip()
-    link = (data.get("canonical_url") or fallback_url).strip()
+    link = (data.get("canonical_url") or fallback).strip()
     pub_date = (data.get("post_date") or "")[:10] or "0000-00-00"
     html_body = data.get("body_html")
     if not html_body:
@@ -205,13 +253,43 @@ def fetch_post_by_slug(raw_slug, fallback_url):
     return title, link, pub_date, html_body
 
 
-def sync_posts():
-    """Sync latest RSS posts and backfill any missing historical posts from sitemap."""
+def refresh_specific_posts(targets):
+    """Force re-fetch and overwrite specific posts by slug or Substack URL."""
     os.makedirs(POSTS_DIR, exist_ok=True)
+    state = load_sync_state()
 
-    # 1. Save or update posts from RSS feed (direct, with rss2json fallback)
-    for post in fetch_feed_posts():
+    sitemap_lastmod = {}
+    try:
+        for url, lastmod in fetch_sitemap_entries():
+            _, s_slug = sanitize_slug(url)
+            if lastmod:
+                sitemap_lastmod[s_slug] = lastmod
+    except HttpStatusError:
+        pass
+
+    for target in targets:
+        raw_slug, safe_slug = sanitize_slug(target)
+        filepath = os.path.join(POSTS_DIR, f"{safe_slug}.html")
+        title, link, pub_date, html_body = fetch_post_by_slug(raw_slug)
+        write_post_html(filepath, title, link, pub_date, html_body)
+        if safe_slug in sitemap_lastmod:
+            state[safe_slug] = sitemap_lastmod[safe_slug]
+        print(f"Refreshed post: {safe_slug}")
+
+    save_sync_state(state)
+
+
+def sync_posts():
+    """Sync new RSS posts and backfill/update posts whose sitemap lastmod advanced."""
+    os.makedirs(POSTS_DIR, exist_ok=True)
+    state = load_sync_state()
+
+    # 1. Save new posts from RSS (also update recent top-10 when running via rss2json)
+    feed_posts, used_fallback = fetch_feed_posts()
+    for post in feed_posts:
         filepath = os.path.join(POSTS_DIR, f"{post['safe_slug']}.html")
+        if os.path.exists(filepath) and not used_fallback:
+            continue
         write_post_html(
             filepath,
             post["title"],
@@ -220,25 +298,45 @@ def sync_posts():
             post["html_body"],
         )
 
-    # 2. Backfill older posts from sitemap.xml that are not yet saved locally
+    # 2. Check sitemap.xml for missing posts or posts edited since last sync (lastmod)
     try:
-        sitemap_urls = fetch_sitemap_urls()
+        sitemap_entries = fetch_sitemap_entries()
     except HttpStatusError as exc:
-        print(f"Skipping sitemap backfill ({exc}); existing posts in {POSTS_DIR}/ are preserved.")
+        print(f"Skipping sitemap check ({exc}); existing posts in {POSTS_DIR}/ are preserved.")
         return
 
-    for url in sitemap_urls:
+    for url, lastmod in sitemap_entries:
         raw_slug, safe_slug = sanitize_slug(url)
         filepath = os.path.join(POSTS_DIR, f"{safe_slug}.html")
-        if os.path.exists(filepath):
-            continue
+        file_exists = os.path.exists(filepath)
+        prev_lastmod = state.get(safe_slug)
+
+        if not file_exists:
+            action = "Backfilled historical post"
+        elif prev_lastmod:
+            if not lastmod or lastmod <= prev_lastmod:
+                continue
+            action = "Updated modified post"
+        else:
+            # First time seeing this post in state (e.g. previously synced via rss2json)
+            saved_date = read_saved_pub_date(filepath)
+            if not lastmod or lastmod <= saved_date:
+                if lastmod:
+                    state[safe_slug] = lastmod
+                continue
+            action = "Updated modified post"
+
         try:
             title, link, pub_date, html_body = fetch_post_by_slug(raw_slug, url)
             write_post_html(filepath, title, link, pub_date, html_body)
-            print(f"Backfilled historical post: {safe_slug}")
+            if lastmod:
+                state[safe_slug] = lastmod
+            print(f"{action}: {safe_slug} (lastmod: {lastmod or 'n/a'})")
             time.sleep(0.5)
         except Exception as exc:
-            print(f"Warning: failed to backfill {raw_slug}: {exc}")
+            print(f"Warning: failed to sync {raw_slug}: {exc}")
+
+    save_sync_state(state)
 
 
 def scan_saved_posts():
@@ -327,7 +425,20 @@ def update_readme_latest_posts(posts, readme_path="README.md", limit=5):
 
 
 def main():
-    sync_posts()
+    parser = argparse.ArgumentParser(description="Sync Substack posts to GitHub Pages archive.")
+    parser.add_argument(
+        "--refresh",
+        nargs="+",
+        metavar="SLUG",
+        help="Force re-fetch one or more specific posts by slug or Substack URL.",
+    )
+    args = parser.parse_args()
+
+    if args.refresh:
+        refresh_specific_posts(args.refresh)
+    else:
+        sync_posts()
+
     all_posts = scan_saved_posts()
     rebuild_index_html(all_posts)
     update_readme_latest_posts(all_posts)
