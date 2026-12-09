@@ -1,3 +1,4 @@
+import html
 import os
 import re
 from datetime import datetime
@@ -64,13 +65,15 @@ for fname in os.listdir(POSTS_DIR):
     with open(fpath, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Extract title and date from the saved HTML
+    # Extract title, date, and canonical Substack URL from the saved HTML
     title_match = re.search(r"<title>(.*?)</title>", content, re.DOTALL)
     date_match = re.search(r"<p><small>(\d{4}-\d{2}-\d{2})", content)
+    url_match = re.search(r'<link rel="canonical" href="(.*?)">', content)
 
-    post_title = title_match.group(1).strip() if title_match else fname.replace(".html", "")
+    post_title = html.unescape(title_match.group(1).strip()) if title_match else fname.replace(".html", "")
     post_date = date_match.group(1) if date_match else "0000-00-00"
-    all_posts.append((post_date, post_title, fname))
+    post_url = url_match.group(1).strip() if url_match else f"https://{substack_host}/"
+    all_posts.append((post_date, post_title, fname, post_url))
 
 # Sort newest posts first
 all_posts.sort(key=lambda x: x[0], reverse=True)
@@ -78,7 +81,7 @@ all_posts.sort(key=lambda x: x[0], reverse=True)
 # 3. Rebuild index.html with the complete permanent archive
 list_items = "\n".join([
     f'    <li><a href="posts/{fname}">{t}</a> <small>({d})</small></li>'
-    for d, t, fname in all_posts
+    for d, t, fname, _url in all_posts
 ])
 
 with open("index.html", "w", encoding="utf-8") as f:
@@ -103,3 +106,38 @@ with open("index.html", "w", encoding="utf-8") as f:
   </ul>
 </body>
 </html>""")
+
+
+def update_readme_latest_posts(posts, readme_path="README.md", limit=5):
+    """Update the marked latest-posts block in README.md with newest posts."""
+    if not os.path.exists(readme_path):
+        return
+
+    start_marker = "<!-- LATEST_POSTS_START -->"
+    end_marker = "<!-- LATEST_POSTS_END -->"
+    with open(readme_path, "r", encoding="utf-8") as f:
+        readme_text = f.read()
+
+    if start_marker not in readme_text or end_marker not in readme_text:
+        return
+
+    latest_lines = "\n".join(
+        f"- `{d}` · [**{t}**]({url})"
+        for d, t, _fname, url in posts[:limit]
+    )
+    pattern = re.compile(
+        f"{re.escape(start_marker)}.*?{re.escape(end_marker)}",
+        re.DOTALL,
+    )
+    updated = pattern.sub(
+        lambda _m: f"{start_marker}\n{latest_lines}\n{end_marker}",
+        readme_text,
+        count=1,
+    )
+    if updated != readme_text:
+        with open(readme_path, "w", encoding="utf-8") as f:
+            f.write(updated)
+
+
+# 4. Sync latest posts list in README.md automatically
+update_readme_latest_posts(all_posts)
