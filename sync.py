@@ -4,10 +4,20 @@ import json
 import os
 import re
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+try:
+    import requests
+except ImportError:
+    requests = None
+
 # Construct URLs safely
+api_host = "api." + "rss2json" + ".com"
+RSS2JSON_API = f"https://{api_host}/v1/api.json"
+
 substack_host = "thedeepailab." + "substack" + ".com"
 SUBSTACK_FEED = f"https://{substack_host}/feed"
 SUBSTACK_SITEMAP = f"https://{substack_host}/sitemap.xml"
@@ -16,8 +26,43 @@ SUBSTACK_POST_API = f"https://{substack_host}/api/v1/posts"
 POSTS_DIR = "posts"
 CONTENT_ENCODED_TAG = "{http://purl.org/rss/1.0/modules/content/}encoded"
 REQUEST_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; DeepAILabSync/1.0)"
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "application/rss+xml, application/xml, application/json, text/html;q=0.9, */*;q=0.8",
+    "Accept-Language": "zh-TW,zh;q=0.9,en-US;q=0.8,en;q=0.7",
 }
+
+
+class HttpStatusError(RuntimeError):
+    """Unified HTTP error across requests and urllib."""
+
+    def __init__(self, status_code, url, message=""):
+        super().__init__(f"HTTP {status_code} for {url}: {message}")
+        self.status_code = status_code
+
+
+def fetch_text(url, params=None, timeout=30):
+    """Fetch URL content as UTF-8 text using requests if available, else urllib."""
+    if params:
+        query = urllib.parse.urlencode(params)
+        url = f"{url}?{query}"
+
+    if requests is not None:
+        resp = requests.get(url, headers=REQUEST_HEADERS, timeout=timeout)
+        if resp.status_code >= 400:
+            raise HttpStatusError(resp.status_code, url, resp.reason)
+        resp.encoding = resp.encoding or "utf-8"
+        return resp.text
+
+    req = urllib.request.Request(url, headers=REQUEST_HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        raise HttpStatusError(exc.code, url, str(exc.reason)) from exc
 
 
 def sanitize_slug(url):
@@ -65,15 +110,8 @@ def write_post_html(filepath, title, link, pub_date, html_body):
 </html>""")
 
 
-def fetch_text(url, timeout=30):
-    """Fetch URL content as UTF-8 text using standard library urllib."""
-    req = urllib.request.Request(url, headers=REQUEST_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8")
-
-
-def fetch_feed_posts():
-    """Fetch recent posts directly from Substack's native RSS feed (no 10-item cap)."""
+def fetch_feed_posts_direct():
+    """Fetch recent posts directly from Substack's native RSS feed (up to 20 items)."""
     xml_text = fetch_text(SUBSTACK_FEED, timeout=30)
     root = ET.fromstring(xml_text)
     channel = root.find("channel")
@@ -102,6 +140,44 @@ def fetch_feed_posts():
             "html_body": html_body,
         })
     return posts
+
+
+def fetch_feed_posts_rss2json():
+    """Fallback: fetch latest 10 posts via rss2json when Substack blocks runner IPs."""
+    raw_json = fetch_text(RSS2JSON_API, params={"rss_url": SUBSTACK_FEED}, timeout=30)
+    data = json.loads(raw_json)
+    if data.get("status") != "ok":
+        raise RuntimeError(f"Failed to fetch feed via rss2json: {data}")
+
+    posts = []
+    for item in data.get("items", []):
+        title = html.unescape((item.get("title") or "Untitled").strip())
+        link = (item.get("link") or "").strip()
+        if not link:
+            continue
+        pub_date = (item.get("pubDate") or "")[:10] or "0000-00-00"
+        html_body = item.get("content") or item.get("description") or "<p>No content available.</p>"
+        raw_slug, safe_slug = sanitize_slug(link)
+        posts.append({
+            "raw_slug": raw_slug,
+            "safe_slug": safe_slug,
+            "title": title,
+            "link": link,
+            "pub_date": pub_date,
+            "html_body": html_body,
+        })
+    return posts
+
+
+def fetch_feed_posts():
+    """Try direct Substack feed first; fall back to rss2json on 403/429."""
+    try:
+        return fetch_feed_posts_direct()
+    except HttpStatusError as exc:
+        if exc.status_code in (403, 429):
+            print(f"Direct feed blocked ({exc.status_code}); falling back to rss2json.")
+            return fetch_feed_posts_rss2json()
+        raise
 
 
 def fetch_sitemap_urls():
@@ -133,7 +209,7 @@ def sync_posts():
     """Sync latest RSS posts and backfill any missing historical posts from sitemap."""
     os.makedirs(POSTS_DIR, exist_ok=True)
 
-    # 1. Save or update posts from native RSS feed
+    # 1. Save or update posts from RSS feed (direct, with rss2json fallback)
     for post in fetch_feed_posts():
         filepath = os.path.join(POSTS_DIR, f"{post['safe_slug']}.html")
         write_post_html(
@@ -145,7 +221,13 @@ def sync_posts():
         )
 
     # 2. Backfill older posts from sitemap.xml that are not yet saved locally
-    for url in fetch_sitemap_urls():
+    try:
+        sitemap_urls = fetch_sitemap_urls()
+    except HttpStatusError as exc:
+        print(f"Skipping sitemap backfill ({exc}); existing posts in {POSTS_DIR}/ are preserved.")
+        return
+
+    for url in sitemap_urls:
         raw_slug, safe_slug = sanitize_slug(url)
         filepath = os.path.join(POSTS_DIR, f"{safe_slug}.html")
         if os.path.exists(filepath):
