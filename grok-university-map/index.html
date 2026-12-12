@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok University 課程地圖</title>
+<meta name="description" content="Grok University 22 項內容的課程地圖：橫向按身份分欄，縱向按先後分列。個人整理，非官方。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{
+  /* 深度 AI 研究所品牌色：輪播圖 #FCEDD8 / #D1500A / #222120 / #5B5752 / #F6E4CC；電子報 #FFF8F2 / #D24002 / #F0E9E3 / #DDD6D1 */
+  --bg:#FCEDD8; --panel:#FFF8F2; --ink:#222120; --muted:#5B5752; --rule:#DDD6D1;
+  --accent:#D1500A; --accent-deep:#B23F05; --accent-soft:#F6E4CC; --hi:#B23F05; --hi-soft:#F6E4CC;
+  --c-base:#7A4A2B; --c-bot:#2F6B4F; --c-fn:#7A3E6B; --c-dev:#B8450A; --c-adm:#4A4038;
+  --fn-bg:#F1E2EC; --badge:#7A4F08; --badge-bg:#FBE3B0;
+  --alt:#F6E4CC;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 64px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-deep);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+header.hero{margin-bottom:20px}
+.brandbar{background:var(--accent);color:#fff}
+.brandbar .bin{max-width:1240px;margin:0 auto;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.brandbar a{color:#fff;text-decoration:none}
+.brandbar a:hover{text-decoration:underline}
+.brandbar .handle{font-weight:600;letter-spacing:0}
+.credit{font-size:13px;color:var(--muted);margin:0 0 10px}
+.credit a{font-weight:600}
+@media (max-width:900px){.brandbar .bin{padding:6px 14px}}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent-deep);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+.hero p{margin:0 0 8px;max-width:56em}
+.hero .how{color:var(--muted);font-size:14.5px}
+.hero a.src{white-space:nowrap}
+
+.controls{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group>.lab{color:var(--muted);font-size:13px;margin-right:4px;font-weight:600}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 13px;font-size:13.5px;line-height:1.45}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.chip.toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fnrow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:10px;border-top:1px dashed var(--rule)}
+.fnrow[hidden]{display:none}
+.fnrow .chip[aria-pressed="true"]{background:var(--c-fn);border-color:var(--c-fn)}
+.advice{margin:12px 0 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:14.5px;border-radius:0 6px 6px 0}
+.advice.idle{background:transparent;border-left-color:var(--rule);color:var(--muted)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--muted);margin:14px 0 16px}
+.legend b{color:var(--ink);font-weight:600}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.type{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;border-radius:3px;padding:0 6px;white-space:nowrap}
+.type.course{background:#F6E4CC;color:#8A3A06}
+.type.article{background:#E2EBDD;color:#245A40}
+.type.webinar{background:#F1E2EC;color:#6E3560}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;border-radius:3px;padding:0 6px;background:var(--badge-bg);color:var(--badge);white-space:nowrap}
+.guess{display:inline-block;font-size:11.5px;line-height:1.4;padding:0 5px;border:1px dashed #8A6A3A;color:#6B4A12;border-radius:3px;white-space:nowrap}
+.lv{font-size:11.5px;color:var(--muted)}
+
+/* Desktop grid */
+.map{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.grid{display:grid;grid-template-columns:6.2rem repeat(5,minmax(0,1fr))}
+.corner{border-bottom:2px solid var(--rule)}
+.colhead{padding:12px 10px 10px;border-bottom:2px solid var(--rule);border-left:1px solid var(--rule);border-top:4px solid var(--cc);transition:opacity .15s}
+.colhead b{display:block;font-size:15px;line-height:1.35}
+.colhead small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
+.colhead .cnt{display:inline-block;margin-top:5px;font-size:11.5px;color:var(--cc);font-weight:600}
+.colhead .pick{display:none;margin-top:5px;margin-left:0;font-size:11.5px;font-weight:600;color:#fff;background:var(--hi);border-radius:3px;padding:0 6px}
+.colhead.rec .pick{display:inline-block}
+.rowlab{padding:12px 8px 12px 12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.rowlab b{display:block;color:var(--ink);font-size:14.5px}
+.rowlab .en{display:block;font-size:12px}
+.cell{padding:8px 7px;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:7px;min-height:56px;transition:opacity .15s,background .15s}
+.cell.rec{background:var(--alt)}
+.off{opacity:.62}
+.none{color:#C9B69E;font-size:18px;text-align:center;padding-top:6px;user-select:none}
+
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--cc);border-radius:6px;padding:7px 9px;line-height:1.4;transition:opacity .15s,box-shadow .15s,transform .1s}
+.card:hover{box-shadow:0 2px 8px rgba(80,45,10,.14);border-color:#C9B69E;border-left-color:var(--cc)}
+.card.est{border-style:dashed;border-left-style:solid}
+.card .fn{display:inline-block;font-size:11.5px;font-weight:700;color:var(--c-fn);background:var(--fn-bg);border-radius:3px;padding:0 6px;margin-bottom:3px}
+.card .t{display:block;font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+.card .m{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;margin-top:5px}
+.card.dimmed{opacity:.6}
+.card.fn-hit{box-shadow:0 0 0 2px var(--c-fn)}
+.card[aria-expanded="true"]{box-shadow:0 0 0 2px var(--hi)}
+.hidden{display:none!important}
+
+/* Stacked (narrow) */
+.stack{display:none}
+.stack .blk{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--cc);border-radius:10px;padding:12px 12px 6px;margin-bottom:14px;transition:opacity .15s}
+.stack .blk h2{font-size:17px;margin:0;line-height:1.35}
+.stack .blk .sub{color:var(--muted);font-size:12.5px;margin:2px 0 4px}
+.stack .dlab{font-size:13px;color:var(--muted);margin:10px 0 5px;border-top:1px dashed var(--rule);padding-top:8px}
+.stack .dlab b{color:var(--ink)}
+.stack .cells{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.stack .card .t{font-size:14.5px}
+.stack .blk .pick{display:none}
+.stack .blk.rec .pick{display:inline-block;font-size:11.5px;font-weight:600;color:#fff;background:var(--hi);border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.stack .empty-msg{color:var(--muted);font-size:13px;margin:8px 0}
+
+footer{margin-top:26px;color:var(--muted);font-size:13px}
+footer p{margin:0 0 4px}
+
+/* Detail dialog */
+dialog.detail{border:0;border-radius:12px;padding:0;max-width:600px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 16px 48px rgba(0,0,0,.25);max-height:calc(100dvh - 24px);overflow:auto}
+dialog.detail{background:var(--panel)}
+dialog.detail::backdrop{background:rgba(34,33,32,.5)}
+.dbody{padding:20px 24px 22px}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dwhere{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.dbody h2{font-size:21px;line-height:1.3;margin:0}
+.close{border:1px solid var(--rule);background:var(--panel);border-radius:999px;width:34px;height:34px;flex:none;font-size:18px;line-height:1}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.dtags .fn{font-size:11.5px;font-weight:700;color:var(--c-fn);background:var(--fn-bg);border-radius:3px;padding:0 6px}
+.dbody dl{display:grid;grid-template-columns:6.2em 1fr;gap:8px 14px;margin:14px 0 0;font-size:14.5px}
+.dbody dt{color:var(--muted)}
+.dbody dd{margin:0;overflow-wrap:anywhere}
+.note{margin:14px 0 0;padding:8px 12px;background:var(--alt);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:13.5px;color:var(--ink)}
+.acts{margin-top:18px}
+.btn{display:inline-block;background:var(--accent-deep);color:#fff;text-decoration:none;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.btn:hover{background:#8F3204}
+
+@media (max-width:900px){
+  .wrap{padding:20px 14px 48px}
+  h1{font-size:24px}
+  .map{background:transparent;border:0;overflow:visible}
+  .grid{display:none}
+  .stack{display:block}
+  .controls{padding:10px 12px}
+  dialog.detail{width:calc(100% - 20px)}
+  .dbody{padding:16px 16px 18px}
+  .dbody dl{grid-template-columns:1fr;gap:2px}
+  .dbody dd{margin-bottom:8px}
+}
+
+/* Social icons (top bar + footer) */
+.social{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;flex:none}
+.social a svg{width:18px;height:18px;display:block;fill:currentColor}
+.social a:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.social-top a{color:#fff}
+.social-top a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.social-foot a{color:var(--accent-deep);border:1px solid var(--rule);background:var(--panel)}
+.social-foot a:hover{background:var(--accent-soft);border-color:var(--accent-deep)}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px}
+footer .foottext{min-width:0}
+.social-foot{flex:none}
+@media (max-width:900px){
+  .brandbar .bin{gap:8px}
+  .social{gap:2px}
+  .social a{width:30px;height:30px}
+  .social a svg{width:17px;height:17px}
+  footer{flex-direction:column;align-items:stretch}
+  .social-foot{justify-content:flex-end}
+}
+@media (max-width:380px){
+  .brandbar .bin{padding-left:10px;padding-right:10px}
+  .brandbar .bin>a{font-size:12px}
+  .social a{width:28px;height:28px}
+  .social a svg{width:16px;height:16px}
+}
+
+/* Center subscribe link in top bar */
+.brandbar .bin{display:grid;grid-template-columns:1fr auto 1fr}
+.brandbar .brandname{justify-self:start;white-space:nowrap}
+.brandbar .social-top{justify-self:end}
+.brandbar .subscribe{justify-self:center;color:#fff;font-weight:600;letter-spacing:.02em;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;padding:0 8px}
+.brandbar .subscribe:hover{text-decoration-thickness:2px}
+@media (max-width:720px){
+  .brandbar .bin{grid-template-columns:1fr auto;grid-template-areas:"brand icons" "sub sub";row-gap:2px}
+  .brandbar .brandname{grid-area:brand}
+  .brandbar .social-top{grid-area:icons}
+  .brandbar .subscribe{grid-area:sub;padding:2px 0 3px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="bin"><a class="brandname" href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">深度 AI 研究所</a><a class="subscribe" href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱深度 AI 研究所電子報</a><nav class="social social-top" aria-label="深度 AI 研究所社交媒體"><a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener" aria-label="電子報 Substack" title="電子報 Substack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab" title="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a><a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab" title="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a><a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab" title="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a><a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab" title="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab" title="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a><a href="https://github.com/ambitintelligence/thedeepailab" target="_blank" rel="noopener" aria-label="GitHub 倉庫" title="GitHub 倉庫"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a></nav></div></div>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">個人整理 · 非官方頁面</span>
+  <p class="credit">整理：深度 AI 研究所 · <a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱深度 AI 研究所電子報</a></p>
+  <h1>Grok University 課程地圖</h1>
+  <p>想學 Grok 卻不知道從哪一項開始？這張圖把 <a class="src" href="https://learn.grok.com/" target="_blank" rel="noopener">Grok University</a> 目前的 22 項內容，按「你是哪一種人」和「先看哪一項」排好。這是個人整理，不是 Grok University 官方頁面。</p>
+  <p class="how">怎麼讀：<b>橫向</b>按身份或用途分成五欄；<b>縱向</b>由上而下是先後次序，按官方資料的 Level 標籤（AI Adoption Maturity Model 的級別：Tasking → Directing → Delegating → Orchestrating）排列。沒有官方 Level 的，依官方簡介和適合對象推估，並標上「推估」。<br>先在「你比較像」選一個身份，適合你的欄會突出顯示；點任何一張卡片，可以看到官方簡介、適合對象和官方頁面連結。</p>
+</header>
+
+<section aria-label="篩選">
+  <div class="controls">
+    <div class="group" role="group" aria-label="你比較像">
+      <span class="lab">你比較像</span>
+      <button class="chip" data-persona="all" aria-pressed="true">顯示全部</button>
+      <button class="chip" data-persona="new" aria-pressed="false">剛開始認識 AI</button>
+      <button class="chip" data-persona="daily" aria-pressed="false">用 Grok Bot 處理日常工作</button>
+      <button class="chip" data-persona="fn" aria-pressed="false">在特定職能工作</button>
+      <button class="chip" data-persona="dev" aria-pressed="false">寫程式</button>
+      <button class="chip" data-persona="admin" aria-pressed="false">負責導入或管理</button>
+    </div>
+    <div class="group" role="group" aria-label="其他">
+      <button class="chip toggle" id="startOnly" aria-pressed="false">只看起步</button>
+    </div>
+    <div class="fnrow" id="fnRow" role="group" aria-label="職能" hidden>
+      <span class="lab">你的職能</span>
+      <button class="chip" data-fn="all" aria-pressed="true">全部職能</button>
+      <button class="chip" data-fn="marketing" aria-pressed="false">市場推廣</button>
+      <button class="chip" data-fn="sales" aria-pressed="false">銷售</button>
+      <button class="chip" data-fn="support" aria-pressed="false">客服</button>
+      <button class="chip" data-fn="enterprise" aria-pressed="false">企業團隊</button>
+      <button class="chip" data-fn="edu" aria-pressed="false">教育</button>
+      <button class="chip" data-fn="finance" aria-pressed="false">金融</button>
+    </div>
+  </div>
+  <p class="advice idle" id="advice" aria-live="polite">目前顯示全部 22 項內容。選一個「你比較像」，適合你的欄會突出顯示，其他欄會變淡，但仍然看得到。</p>
+</section>
+
+<div class="legend" aria-label="圖例">
+  <span class="lg"><b>類型：</b></span>
+  <span class="lg"><span class="type course">線上課程</span>自己按進度上的課程</span>
+  <span class="lg"><span class="type article">文章</span>閱讀文章</span>
+  <span class="lg"><span class="type webinar">錄影 webinar</span>研討會錄影</span>
+  <span class="lg"><span class="guess">推估</span>官方沒有 Level，或放置位置與官方 Level 不同，由整理者判斷</span>
+  <span class="lg"><span class="badge">★ 有徽章</span>官方寫明通過測驗可取得課程徽章</span>
+  <span class="lg">虛線外框 = 推估放置</span>
+</div>
+
+<main>
+  <div class="map">
+    <div class="grid" id="grid"></div>
+    <div class="stack" id="stack"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="foottext">
+  <p>整理：深度 AI 研究所 · <a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱深度 AI 研究所電子報</a></p>
+  <p>資料來源：<a href="https://learn.grok.com/" target="_blank" rel="noopener">learn.grok.com</a>，整理日期 2026 年 12 月 12 日（香港時間）。課程名稱、簡介和適合對象保留官方英文原文。</p>
+  <p>官方沒有為各項內容寫明先修課程；欄位劃分和推估位置是整理者的建議，之後可能調整。</p>
+  </div>
+  <nav class="social social-foot" aria-label="深度 AI 研究所社交媒體"><a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener" aria-label="電子報 Substack" title="電子報 Substack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab" title="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a><a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab" title="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a><a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab" title="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a><a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab" title="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab" title="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a><a href="https://github.com/ambitintelligence/thedeepailab" target="_blank" rel="noopener" aria-label="GitHub 倉庫" title="GitHub 倉庫"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a></nav>
+</footer>
+</div>
+
+<dialog class="detail" id="detail" aria-labelledby="dTitle">
+  <div class="dbody">
+    <div class="dtop">
+      <div><p class="dwhere" id="dWhere"></p><h2 id="dTitle"></h2></div>
+      <button class="close" id="dClose" aria-label="關閉">×</button>
+    </div>
+    <div class="dtags" id="dTags"></div>
+    <dl>
+      <dt>官方簡介</dt><dd id="dDesc"></dd>
+      <dt>適合對象</dt><dd id="dWho"></dd>
+      <dt>Level 依據</dt><dd id="dLevel"></dd>
+    </dl>
+    <p class="note" id="dNote" hidden></p>
+    <div class="acts"><a class="btn" id="dLink" href="#" target="_blank" rel="noopener">前往官方頁面 ↗</a></div>
+  </div>
+</dialog>
+
+<script>
+const COLS = [
+  {id:'base', name:'AI 基礎', sub:'所有人的起點', color:'var(--c-base)'},
+  {id:'bot',  name:'Grok Bot 一般使用', sub:'日常工作用 Grok Bot', color:'var(--c-bot)'},
+  {id:'fn',   name:'職能應用', sub:'按職能分的 Grok Bot 用法', color:'var(--c-fn)'},
+  {id:'dev',  name:'開發者', sub:'Grok Build', color:'var(--c-dev)'},
+  {id:'admin',name:'管理員', sub:'導入與管理', color:'var(--c-adm)'}
+];
+const ROWS = [
+  {id:'tasking', zh:'起步', en:'Tasking'},
+  {id:'directing', zh:'應用', en:'Directing'},
+  {id:'delegating', zh:'進階', en:'Delegating'},
+  {id:'orchestrating', zh:'深入', en:'Orchestrating'}
+];
+const PERSONAS = {
+  all:   {cols:null, text:'目前顯示全部 22 項內容。選一個「你比較像」，適合你的欄會突出顯示，其他欄會變淡，但仍然看得到。'},
+  new:   {cols:['base'], text:'剛開始認識 AI：建議先看「AI 基礎」欄。'},
+  daily: {cols:['base','bot'], text:'用 Grok Bot 處理日常工作：建議看「AI 基礎」和「Grok Bot 一般使用」兩欄。'},
+  fn:    {cols:['base','bot','fn'], text:'在特定職能工作：建議看「AI 基礎」、「Grok Bot 一般使用」和「職能應用」三欄。可以再選你的職能，突出該職能的卡片。'},
+  dev:   {cols:['base','dev'], text:'寫程式：建議看「AI 基礎」和「開發者（Grok Build）」兩欄。'},
+  admin: {cols:['base','bot','admin'], text:'負責導入或管理：建議看「AI 基礎」、「Grok Bot 一般使用」和「管理員」三欄。'}
+};
+const FNS = {marketing:'市場推廣', sales:'銷售', support:'客服', enterprise:'企業團隊', edu:'教育', finance:'金融'};
+const TYPES = {course:'線上課程', article:'文章', webinar:'錄影 webinar'};
+
+const CURSOR_MAIN = '這項內容沿用 Cursor 的教材，內文主要以 Cursor 為主。';
+const DATA = [{"id": 1, "title": "AI Foundations", "type": "course", "col": "base", "row": "tasking", "est": true, "fn": null, "lvl": "", "badge": false, "desc": "See how an AI model produces a response, then choose models, spot hallucinations, read token costs, manage context, and hand work to agents.", "who": "Anyone getting started with AI models at work. New users who want a guided path from how a model responds to confident daily use, and existing users who want a structured tour of model choice, hallucinations, tokens, context, tool calling, and agents.", "basis": "官方資料沒有 Level 標籤。整理者依官方簡介和適合對象（剛開始在工作上使用 AI 模型的人）推估放在起步。", "url": "https://learn.grok.com/courses/ai-foundations"}, {"id": 2, "title": "AI Adoption Maturity Model", "type": "article", "col": "base", "row": "tasking", "est": true, "fn": null, "lvl": "", "badge": false, "desc": "5 levels of working with AI, from inline suggestions to orchestrating a team of agents.", "who": "官方未寫（文章頁沒有列出適合對象）", "basis": "官方資料沒有 Level 標籤。整理者依內容屬於 AI 基礎觀念推估放在起步。", "url": "https://learn.grok.com/learn/article/ai-adoption-maturity-model"}, {"id": 3, "title": "AI Durable Skills Framework", "type": "article", "col": "base", "row": "tasking", "est": true, "fn": null, "lvl": "", "badge": false, "desc": "The skills you need to work with AI tools and agents, and to think clearly when AI is part of the work.", "who": "官方未寫（文章頁沒有列出適合對象）", "basis": "官方資料沒有 Level 標籤。整理者依內容屬於 AI 基礎觀念推估放在起步。", "url": "https://learn.grok.com/learn/article/ai-durable-skills-framework"}, {"id": 7, "title": "Meet Grok Bot: Your Team of AI Agents", "type": "webinar", "col": "bot", "row": "tasking", "est": false, "fn": null, "lvl": "Tasking", "badge": false, "desc": "Learn to work with a team of Grok Bot agents, from routing work and adding skills to routines, action settings, and engineering personas.", "who": "Anyone starting with Grok Bot. The presenter frames the first demo as how \"anybody could use\" Grok Bot and the second as engineering, product, and development focused. She invites people who already have it installed to follow along.", "basis": "官方資料的 Level 標籤：Tasking。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/meet-grok-bot-your-team-of-ai-agents"}, {"id": 5, "title": "Getting Started With Grok Bot in 5 Steps", "type": "article", "col": "bot", "row": "tasking", "est": true, "fn": null, "lvl": "", "badge": false, "desc": "In 5 steps, your Bot goes from a name to a teammate that saves you time.", "who": "官方未寫（文章頁沒有列出適合對象）", "basis": "官方資料沒有 Level 標籤。整理者依名稱和簡介（用 5 個步驟開始使用 Grok Bot）推估放在起步。", "url": "https://learn.grok.com/learn/article/getting-started-with-grok-bot-in-5-steps"}, {"id": 4, "title": "Introduction to Grok Bot", "type": "course", "col": "bot", "row": "directing", "est": false, "fn": null, "lvl": "Directing、Delegating", "badge": true, "desc": "Put Grok Bot to work on real tasks, from your first focused bot and connected apps to skills, routines, approvals, and safe team habits.", "who": "Knowledge workers who move work across many apps such as Slack, email, Docs, calendars, and follow-ups. They want a teammate for real multi-step jobs, not only chat answers.", "basis": "官方資料的 Level 標籤：Directing、Delegating。同一項有兩個 Level，放在較早的一列。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/introduction-to-grok-bot"}, {"id": 6, "title": "Grok Bot Best Practices", "type": "article", "col": "bot", "row": "directing", "est": true, "fn": null, "lvl": "", "badge": false, "desc": "20 practical tips for getting real work done with Grok Bot.", "who": "官方未寫（文章頁沒有列出適合對象）", "basis": "官方資料沒有 Level 標籤。整理者依內容（20 個實用技巧）推估放在應用。", "url": "https://learn.grok.com/learn/article/grok-bot-best-practices"}, {"id": 8, "title": "Grok Bot for Marketing", "type": "course", "col": "fn", "row": "directing", "est": false, "fn": "marketing", "lvl": "Directing", "badge": true, "desc": "If you work in marketing and already delegate to one bot, you can split a launch across specialist bots.", "who": "Marketers in product marketing, performance marketing, content, web, or marketing operations who already brief and delegate to a single bot. They want specialist bots to carry real campaign work while they keep the calls on messaging and spend.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-marketing"}, {"id": 9, "title": "Grok Bot for GTM", "type": "webinar", "col": "fn", "row": "directing", "est": false, "fn": "sales", "lvl": "Directing", "badge": false, "desc": "Run your sales week with Grok Bot, from inbox and call prep to prospecting, forecasts, account planning, and teaching bots your workflow.", "who": "GTM and enterprise sales teams, and other knowledge workers who haven't had the kind of asynchronous agents engineers use with Grok Build. The presenter says those agents \"didn't really feel accessible to people like me or people like you\" before Grok Bot.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls"}, {"id": 10, "title": "Grok Bot for Customer Support", "type": "webinar", "col": "fn", "row": "directing", "est": false, "fn": "support", "lvl": "Directing", "badge": false, "desc": "Let Grok Bot take on support tickets, from answering and flagging tickets to alerting routines, approved refunds, and help article fixes.", "who": "Support teams who want to try Grok Bot on their ticket queue. David pitches the demo at people who work in a support org and notes that you don't need to be an engineer to use bots well. A short Grok Bot overview at the start covers viewers who missed the earlier livestream sessions.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-customer-support"}, {"id": 11, "title": "Grok Bot for Enterprise Teams", "type": "webinar", "col": "fn", "row": "directing", "est": false, "fn": "enterprise", "lvl": "Directing", "badge": false, "desc": "Put Grok Bot teammates to work across departments, from teaching browser tasks and routines to voice support calls and code fixes.", "who": "Department leads, operations, support, and go-to-market teams, and technical champions rolling out Grok Bot across a company. The presenter notes that the same patterns apply whether you work in a large enterprise, a startup, or a one-person team.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-enterprise-teams"}, {"id": 13, "title": "SpaceXSI for Higher Education", "type": "webinar", "col": "fn", "row": "directing", "est": false, "fn": "edu", "lvl": "Directing", "badge": false, "desc": "Use Grok Bot, Grok Voice, and Grok Build across campus, from student inbox triage and phone intake to ADA audits and website fixes.", "who": "University and college staff, administrators, student services teams, and campus IT leaders looking to save time across departments. The presenter notes that students following along can apply the same bot workflows to their own projects and studies.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/spacexsi-for-higher-education"}, {"id": 12, "title": "Grok Bot for Financial Services", "type": "webinar", "col": "fn", "row": "directing", "est": false, "fn": "finance", "lvl": "Directing、Delegating", "badge": false, "desc": "Build governed analyst workflows with Grok Bot, from personal research bots to admin-owned Team Bots for exposure, compliance, and IC memos.", "who": "Front-, middle-, and back-office teams, advisors, analysts, and technology or compliance leads at banks, wealth and asset managers, hedge funds, and insurers who want autonomous analyst workflows under firm-wide guardrails.", "basis": "官方資料的 Level 標籤：Directing、Delegating。同一項有兩個 Level，放在較早的一列。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-financial-services"}, {"id": 18, "title": "Coding Agents", "type": "course", "col": "dev", "row": "tasking", "est": true, "fn": null, "lvl": "Directing", "badge": false, "desc": "Learn how AI models and coding agents work, from tokens and context to exploring a codebase, building features, fixing bugs, and testing.", "who": "Developers who are starting to write code with AI agents and want a clear mental model of how models and agents work, plus practical habits for using them across the whole workflow.", "basis": "官方 Level 是 Directing，但官方寫的適合對象是「Developers who are starting to write code with AI agents」。整理者據此推估放在開發者的起步列。", "url": "https://learn.grok.com/courses/coding-agents", "note": "這項內容沿用 Cursor 的教材，內文主要以 Cursor 為主。"}, {"id": 16, "title": "Getting Started With Grok Build", "type": "course", "col": "dev", "row": "directing", "est": false, "fn": null, "lvl": "Directing、Delegating", "badge": true, "desc": "Hand real coding work to Grok Build, from picking a mode and using Auto to reviewing changes and setting rules.", "who": "This course serves developers and technical leads who are new to Grok Build.", "basis": "官方資料的 Level 標籤：Directing、Delegating。同一項有兩個 Level，放在較早的一列。放置位置按官方 Level。名稱雖然是 Getting Started，但官方 Level 是 Directing、Delegating，所以照官方放在應用列。", "url": "https://learn.grok.com/courses/getting-started-with-grok-build"}, {"id": 17, "title": "Directing Agents", "type": "course", "col": "dev", "row": "directing", "est": false, "fn": null, "lvl": "Directing", "badge": true, "desc": "Direct several agents at once in Grok Build, from giving each the right context to sharing rules, connecting tools, and splitting tasks.", "who": "This course serves developers who use Grok Build every day. Tech leads and engineering managers get the most from the team practice on shared skills, rules, and plugins.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/directing-agents"}, {"id": 19, "title": "Rules, Skills, and MCPs", "type": "webinar", "col": "dev", "row": "directing", "est": false, "fn": null, "lvl": "Directing", "badge": false, "desc": "Steer what agents produce, from choosing where a rule belongs to writing rules, managing skills, and connecting Model Context Protocol servers.", "who": "Developers who use Cursor agents and want more predictable results, and admins who set team-wide rules. The presenter frames it as \"how you can get the most out of your AI agents.\"", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/rules-skills-and-mcps", "note": "這項內容沿用 Cursor 的教材，內文主要以 Cursor 為主。"}, {"id": 20, "title": "Model Selection and Token Efficiency", "type": "webinar", "col": "dev", "row": "directing", "est": false, "fn": null, "lvl": "Directing", "badge": false, "desc": "Spend less on each agent run, from what drives token cost to choosing models, effort levels, Auto, and grounded prompts.", "who": "Developers who use Cursor every day and want to cut spend without slowing down, plus admins who set model defaults for a team. The presenter frames it around two groups hitting limits: enterprises burning through AI budgets and independent developers building with agents.", "basis": "官方資料的 Level 標籤：Directing。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/model-selection-token-efficiency", "note": "這項內容沿用 Cursor 的教材，內文主要以 Cursor 為主。"}, {"id": 14, "title": "Ship Code at Scale with Grok Bot and Cursor", "type": "webinar", "col": "dev", "row": "orchestrating", "est": false, "fn": null, "lvl": "Orchestrating、Delegating", "badge": false, "desc": "Move from slow engineering handoffs to multiplayer threads, from shared repro Team Bots and cloud environments to code-defined BDK bots.", "who": "Software engineers, platform teams, and engineering leaders who already use coding agents in single repositories and want to scale triage, bug reproduction, and review workflows across many repositories and teammates.", "basis": "官方資料的 Level 標籤：Orchestrating、Delegating。整理者把它放在深入（Orchestrating）一列。", "url": "https://learn.grok.com/courses/ship-code-at-scale-with-grok-bot-and-cursor"}, {"id": 21, "title": "Cloud Agents and Automations", "type": "webinar", "col": "dev", "row": "orchestrating", "est": false, "fn": null, "lvl": "Orchestrating、Delegating", "badge": false, "desc": "Move agent work to the cloud, from running agents in parallel and checking their changes to security agents and automations.", "who": "Engineers who already work with local agents in the IDE or the Agents Window and want agent work to keep going while they're away. Product managers and designers who launch cloud agents from Slack will also find it useful.", "basis": "官方資料的 Level 標籤：Orchestrating、Delegating。整理者把它放在深入（Orchestrating）一列。", "url": "https://learn.grok.com/courses/cloud-agents-and-automations-building-a-self-driving-codebase", "note": "這項內容的內文沒有提到 Grok。"}, {"id": 15, "title": "Grok Bot for Admins", "type": "webinar", "col": "admin", "row": "delegating", "est": false, "fn": null, "lvl": "Delegating", "badge": false, "desc": "Roll out Grok Bot safely across your organization, from MCP and network guardrails to cloud VM security, Team Bots, and spend limits.", "who": "IT administrators, security teams, and workspace owners rolling out or governing Grok Bot for an organization. The presenters focus on enterprise controls, pilot rollouts, and partnering with department leads on shared Team Bots.", "basis": "官方資料的 Level 標籤：Delegating。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-bot-for-admins"}, {"id": 22, "title": "Grok Build for Admins", "type": "webinar", "col": "admin", "row": "delegating", "est": false, "fn": null, "lvl": "Delegating", "badge": false, "desc": "Set up safe agent controls for your company, from sign-in and teams to model and spend limits, agent permissions, and usage data.", "who": "Admins setting up or tightening a Cursor or Grok Bot enterprise account. The presenter frames it for \"current and future admins\" and anyone interested in governance.", "basis": "官方資料的 Level 標籤：Delegating。放置位置按官方 Level。", "url": "https://learn.grok.com/courses/grok-build-for-admins"}];
+
+const state = {persona:'all', fn:'all', startOnly:false};
+
+function esc(s){return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function levelLabel(d){
+  if (d.est) return d.lvl ? '官方 ' + d.lvl + ' · 推估' : '推估';
+  return '官方 ' + d.lvl;
+}
+
+function cardHTML(d){
+  return '<button class="card' + (d.est ? ' est' : '') + '" data-id="' + d.id + '" aria-expanded="false" style="--cc:' + COLS.find(c=>c.id===d.col).color + '">'
+    + (d.fn ? '<span class="fn">' + FNS[d.fn] + '</span>' : '')
+    + '<span class="t">' + esc(d.title) + '</span>'
+    + '<span class="m"><span class="type ' + d.type + '">' + TYPES[d.type] + '</span>'
+    + (d.est ? '<span class="lv">' + (d.lvl ? '官方 ' + esc(d.lvl) + ' · ' : '') + '</span><span class="guess">推估</span>' : '<span class="lv">官方 ' + esc(d.lvl) + '</span>')
+    + (d.badge ? '<span class="badge">★ 有徽章</span>' : '')
+    + '</span></button>';
+}
+
+function items(col,row){ return DATA.filter(d => d.col===col && d.row===row); }
+
+function renderGrid(){
+  let h = '<div class="corner" style="grid-column:1;grid-row:1"></div>';
+  COLS.forEach((c,ci) => {
+    const n = DATA.filter(d => d.col===c.id).length;
+    h += '<div class="colhead" style="grid-column:' + (ci+2) + ';grid-row:1;--cc:' + c.color + '" data-col="' + c.id + '"><b>' + c.name + '</b><small>' + c.sub + '</small><span class="cnt">' + n + ' 項</span> <span class="pick">推薦給你</span></div>';
+  });
+  ROWS.forEach((r,ri) => {
+    h += '<div class="rowlab" style="grid-column:1;grid-row:' + (ri+2) + '" data-row="' + r.id + '"><b>' + r.zh + '</b><span class="en">' + r.en + '</span></div>';
+    COLS.forEach((c,ci) => {
+      const list = items(c.id, r.id);
+      h += '<div class="cell" style="grid-column:' + (ci+2) + ';grid-row:' + (ri+2) + '" data-col="' + c.id + '" data-row="' + r.id + '">' + (list.length ? list.map(cardHTML).join('') : '<span class="none" aria-hidden="true">·</span>') + '</div>';
+    });
+  });
+  document.getElementById('grid').innerHTML = h;
+}
+
+function renderStack(){
+  let h = '';
+  COLS.forEach(c => {
+    const n = DATA.filter(d => d.col===c.id).length;
+    h += '<section class="blk" data-col="' + c.id + '" style="--cc:' + c.color + '"><h2>' + c.name + '<span class="pick">推薦給你</span></h2><p class="sub">' + c.sub + ' · ' + n + ' 項</p>';
+    let any = false;
+    ROWS.forEach(r => {
+      const list = items(c.id, r.id);
+      if (!list.length) return;
+      any = true;
+      h += '<div class="rowpart" data-row="' + r.id + '"><div class="dlab"><b>' + r.zh + '</b> ' + r.en + '</div><div class="cells">' + list.map(cardHTML).join('') + '</div></div>';
+    });
+    if (!any) h += '<p class="empty-msg">沒有內容</p>';
+    h += '</section>';
+  });
+  document.getElementById('stack').innerHTML = h;
+}
+
+function apply(){
+  const p = PERSONAS[state.persona];
+  const rec = p.cols;
+  const filtered = state.persona !== 'all';
+  // columns
+  document.querySelectorAll('[data-col]').forEach(el => {
+    if (!el.classList.contains('colhead') && !el.classList.contains('cell') && !el.classList.contains('blk')) return;
+    const on = !rec || rec.includes(el.dataset.col);
+    el.classList.toggle('off', !on);
+    el.classList.toggle('rec', filtered && on);
+  });
+  // rows
+  document.querySelectorAll('[data-row]').forEach(el => {
+    const show = !state.startOnly || el.dataset.row === 'tasking';
+    el.classList.toggle('hidden', !show);
+    if (el.classList.contains('rowlab')) {
+      // grid row labels handled by CSS hidden
+    }
+  });
+  // function highlight
+  const fnOn = state.persona === 'fn' && state.fn !== 'all';
+  document.querySelectorAll('.card').forEach(card => {
+    const d = DATA.find(x => String(x.id) === card.dataset.id);
+    const miss = fnOn && d.col === 'fn' && d.fn !== state.fn;
+    card.classList.toggle('dimmed', miss);
+    card.classList.toggle('fn-hit', fnOn && d.col === 'fn' && d.fn === state.fn);
+  });
+  document.querySelectorAll('.stack .blk').forEach(blk => {
+    const parts = [...blk.querySelectorAll('.rowpart')];
+    const vis = parts.some(p => !p.classList.contains('hidden'));
+    blk.classList.toggle('hidden', state.startOnly && !vis);
+  });
+  document.getElementById('fnRow').hidden = state.persona !== 'fn';
+  let msg = p.text;
+  if (fnOn) msg += ' 目前突出「' + FNS[state.fn] + '」的卡片。';
+  if (state.startOnly) msg += ' 已開啟「只看起步」，只顯示起步（Tasking）一列。';
+  const adv = document.getElementById('advice');
+  adv.textContent = msg;
+  adv.classList.toggle('idle', !filtered && !state.startOnly);
+}
+
+// Controls
+document.querySelectorAll('[data-persona]').forEach(b => b.addEventListener('click', () => {
+  state.persona = b.dataset.persona;
+  if (state.persona !== 'fn') { state.fn = 'all'; document.querySelectorAll('[data-fn]').forEach(x => x.setAttribute('aria-pressed', x.dataset.fn==='all')); }
+  document.querySelectorAll('[data-persona]').forEach(x => x.setAttribute('aria-pressed', x===b));
+  apply();
+}));
+document.querySelectorAll('[data-fn]').forEach(b => b.addEventListener('click', () => {
+  state.fn = b.dataset.fn;
+  document.querySelectorAll('[data-fn]').forEach(x => x.setAttribute('aria-pressed', x===b));
+  apply();
+}));
+document.getElementById('startOnly').addEventListener('click', e => {
+  state.startOnly = !state.startOnly;
+  e.currentTarget.setAttribute('aria-pressed', state.startOnly);
+  apply();
+});
+
+// Detail
+const dlg = document.getElementById('detail');
+let lastCard = null;
+function openDetail(d, card){
+  lastCard = card;
+  document.querySelectorAll('.card').forEach(c => c.setAttribute('aria-expanded', c.dataset.id===String(d.id)));
+  const col = COLS.find(c => c.id===d.col), row = ROWS.find(r => r.id===d.row);
+  document.getElementById('dWhere').textContent = col.name + (col.id==='dev' ? '（Grok Build）' : '') + ' · ' + row.zh + ' ' + row.en;
+  document.getElementById('dTitle').textContent = d.title;
+  document.getElementById('dTags').innerHTML = (d.fn ? '<span class="fn">' + FNS[d.fn] + '</span>' : '')
+    + '<span class="type ' + d.type + '">' + TYPES[d.type] + '</span>'
+    + '<span class="lv">' + esc(levelLabel(d)) + '</span>'
+    + (d.est && d.lvl ? '<span class="guess">推估</span>' : '')
+    + (d.badge ? '<span class="badge">★ 有課程徽章</span>' : '');
+  document.getElementById('dDesc').textContent = d.desc;
+  document.getElementById('dWho').textContent = d.who || '官方未寫';
+  document.getElementById('dLevel').textContent = d.basis;
+  const note = document.getElementById('dNote');
+  note.hidden = !d.note; note.textContent = d.note || '';
+  const a = document.getElementById('dLink'); a.href = d.url;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open','');
+}
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card) { const d = DATA.find(x => String(x.id) === card.dataset.id); openDetail(d, card); }
+});
+function closeDetail(){ if (dlg.open) dlg.close(); }
+document.getElementById('dClose').addEventListener('click', closeDetail);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDetail(); });
+dlg.addEventListener('close', () => { document.querySelectorAll('.card').forEach(c => c.setAttribute('aria-expanded','false')); if (lastCard && document.body.contains(lastCard) && lastCard.offsetParent) lastCard.focus(); });
+
+// Allow deep-linking a state for review, e.g. ?persona=dev&start=1&open=18
+(function(){
+  const q = new URLSearchParams(location.search);
+  const pe = q.get('persona'); if (pe && PERSONAS[pe]) { const b = document.querySelector('[data-persona="' + pe + '"]'); b.click(); }
+  const fn = q.get('fn'); if (fn && state.persona==='fn' && (fn==='all' || FNS[fn])) document.querySelector('[data-fn="' + fn + '"]').click();
+  if (q.get('start') === '1') document.getElementById('startOnly').click();
+  renderGrid(); renderStack(); apply();
+  const op = q.get('open'); if (op) { const d = DATA.find(x => String(x.id) === op); if (d) openDetail(d, document.querySelector('.card[data-id="' + op + '"]')); }
+})();
+</script>
+</body>
+</html>
