@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI Academy 課程地圖</title>
+<meta name="description" content="OpenAI Academy 課程地圖：工作使用 AI、開發與建置、用 Codex 寫程式、領導 AI 導入、教學與學習。深度 AI 研究所整理，非官方。">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png" sizes="64x64">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+
+:root{
+  --bg:#FCEDD8; --panel:#FFF8F2; --ink:#222120; --muted:#5B5752; --rule:#DDD6D1;
+  --accent:#D1500A; --accent-deep:#B23F05; --accent-soft:#F6E4CC; --hi:#B23F05; --hi-soft:#F6E4CC;
+  --c-fund:#7A4A2B; --c-personal:#2F6B4F; --c-work:#1F4F73; --c-edu:#7A3E6B; --c-agent:#B8450A; --c-dev:#4A4038;
+  --fn-bg:#F1E2EC; --badge:#7A4F08; --badge-bg:#FBE3B0; --alt:#F6E4CC;
+  --group-bg:#F7FBFE; --group-bd:#8FB4CE; --group-ink:#1F4F73;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:28px 20px 64px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent-deep);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+.brandbar{background:var(--accent);color:#fff;position:sticky;top:0;z-index:30}
+.brandbar .bin{max-width:1480px;margin:0 auto;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.brandbar a{color:#fff;text-decoration:none}
+.brandbar a:hover{text-decoration:underline}
+.brandbar .brandname{font-weight:700}
+.brandbar .topright{display:flex;align-items:center;gap:8px;margin-left:auto}
+.brandbar .subbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;background:#FFF8F2;color:#B23F05;border:1px solid #FFF8F2;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;letter-spacing:.02em;line-height:1.4;text-decoration:none}
+.brandbar .subbtn:hover{background:#F6E4CC;border-color:#F6E4CC;text-decoration:none}
+.brandbar .subbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+.social{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;flex:none}
+.social a svg{width:18px;height:18px;display:block;fill:currentColor}
+.social-top a{color:#fff}
+.social-top a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+.social-foot a{color:var(--accent-deep);border:1px solid var(--rule);background:var(--panel)}
+.social-foot a:hover{background:var(--accent-soft);border-color:var(--accent-deep)}
+
+header.hero{margin-bottom:20px}
+.credit{font-size:13px;color:var(--muted);margin:0 0 10px}
+.credit a{font-weight:600}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent-deep);background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.eyebrow.draft{color:#6B4A12;border-style:dashed;border-color:#8A6A3A;margin-left:6px}
+h1{font-size:28px;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+.hero p{margin:0 0 8px;max-width:62em}
+.hero .how{color:var(--muted);font-size:14.5px}
+.draftnote{margin:12px 0 0;padding:8px 14px;border:1px dashed #8A6A3A;border-radius:8px;background:#FFF8F2;font-size:14px;color:#6B4A12}
+.draftnote b{color:#6B4A12}
+
+.controls{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-start;margin-bottom:14px}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.group>.lab{color:var(--muted);font-size:13px;margin-right:4px;font-weight:600}
+.chip{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:4px 13px;font-size:13.5px;line-height:1.45}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.advice{margin:12px 0 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:14.5px;border-radius:0 6px 6px 0}
+.advice.idle{background:transparent;border-left-color:var(--rule);color:var(--muted)}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 14px}
+.legend b{color:var(--ink)}
+.legend .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+
+.map{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:auto}
+.grid{display:grid;grid-template-columns:88px repeat(5,minmax(150px,1fr));min-width:980px}
+.corner,.colh,.rowlab,.cell{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.corner{background:var(--alt)}
+.colh{padding:12px 10px;background:var(--alt);position:sticky;top:0;z-index:2}
+.colh .name{font-weight:700;font-size:14.5px;line-height:1.35;color:var(--cc)}
+.colh .sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
+.rowlab{padding:12px 8px;background:var(--alt);font-weight:700;font-size:14px;position:sticky;left:0;z-index:1}
+.rowlab .en{display:none}
+.cell{padding:8px;vertical-align:top;min-height:72px}
+.cell .cells{display:flex;flex-direction:column;gap:7px}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--cc);border-radius:6px;padding:7px 9px;line-height:1.4;transition:opacity .15s,box-shadow .15s,transform .1s}
+.card:hover{box-shadow:0 2px 10px rgba(34,33,32,.12);transform:translateY(-1px)}
+.card .trow{display:flex;align-items:flex-start;gap:6px}
+.card .pico{width:16px;height:16px;flex:none;margin-top:2px;object-fit:contain;border-radius:2px}
+.card .t{display:block;font-weight:600;font-size:13.5px;flex:1;min-width:0}
+.card .m{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;margin-top:5px}
+.card .type,.guide-group .type{display:inline-block;font-size:11px;font-weight:700;border-radius:3px;padding:0 6px;background:#EEE8E0;color:#5B5752}
+.card .type.bite,.guide-group .type.bite{background:#E7F0FA;color:#1F4F73}
+.card .type.learn,.guide-group .type.learn{background:#F8EADF;color:#B8450A}
+.card .type.codelab,.guide-group .type.codelab{background:#EAF6EE;color:#2F6B4F}
+.card .type.lab,.guide-group .type.lab{background:#EAF6EE;color:#2F6B4F}
+.card .type.notebook,.guide-group .type.notebook{background:#F1E2EC;color:#7A3E6B}
+.card .type.path,.guide-group .type.path{background:#FBE3B0;color:#7A4F08}
+.card .lv{font-size:11.5px;color:var(--muted)}
+.card .guess,.guide-group .guess{display:inline-block;font-size:11px;font-weight:700;color:#7A4F08;background:var(--badge-bg);border-radius:3px;padding:0 6px}
+.card .srcpill,.guide-group .srcpill{display:inline-block;font-size:11px;font-weight:600;color:var(--muted);background:#F3EDE6;border-radius:3px;padding:0 6px}
+.card.dimmed,.guide-group.dimmed{opacity:.35}
+.card.est{background:#FFFcf7}
+
+.guide-group{display:block;width:100%;text-align:left;position:relative;background:var(--group-bg);border:1px dashed var(--group-bd);border-left:3px solid var(--group-ink);border-radius:6px;padding:7px 9px 22px;line-height:1.4;color:var(--ink);cursor:pointer}
+.guide-group:hover,.guide-group.open{box-shadow:0 2px 10px rgba(31,79,115,.18);border-color:var(--group-ink)}
+.guide-group .trow{display:flex;align-items:flex-start;gap:6px}
+.guide-group .pico{width:16px;height:16px;flex:none;margin-top:2px;object-fit:contain}
+.guide-group .t{display:block;font-weight:600;font-size:13.5px;flex:1}
+.guide-group .m{display:flex;flex-wrap:wrap;gap:3px 6px;align-items:center;margin-top:5px}
+.guide-group .hint{font-size:11.5px;color:var(--group-ink)}
+.guide-group .gcount{position:absolute;right:8px;bottom:5px;font-size:11.5px;font-weight:700;color:var(--group-ink)}
+
+.guide-fly{position:fixed;z-index:40;background:#fff;border:1px solid var(--group-bd);border-radius:10px;box-shadow:0 12px 32px rgba(34,33,32,.18);padding:10px;max-height:calc(100dvh - 16px);overflow:auto}
+.guide-fly[hidden]{display:none!important}
+.guide-fly .flyh{font-size:13px;font-weight:700;margin:0 2px 8px;color:var(--group-ink)}
+.guide-fly .flylist{display:flex;flex-direction:column;gap:7px}
+.guide-fly.cols2{width:min(560px,calc(100vw - 16px))}
+.guide-fly.cols2 .flylist{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.guide-fly:not(.cols2){width:min(320px,calc(100vw - 16px))}
+.guide-fly .card{background:var(--panel)}
+
+.stack{display:none}
+.stack .blk{background:var(--panel);border:1px solid var(--rule);border-top:4px solid var(--cc);border-radius:10px;padding:12px 12px 6px;margin-bottom:14px}
+.stack .blk h2{font-size:17px;margin:0;line-height:1.35}
+.stack .blk .sub{color:var(--muted);font-size:12.5px;margin:2px 0 4px}
+.stack .dlab{font-size:13px;color:var(--muted);margin:10px 0 5px;border-top:1px dashed var(--rule);padding-top:8px}
+.stack .dlab b{color:var(--ink)}
+.stack .cells{display:flex;flex-direction:column;gap:7px;margin-bottom:8px}
+.stack .empty-msg{color:var(--muted);font-size:13px;margin:8px 0}
+
+dialog.detail{border:1px solid var(--rule);border-radius:14px;padding:0;max-width:min(560px,calc(100vw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 16px 48px rgba(34,33,32,.22)}
+dialog.detail::backdrop{background:rgba(34,33,32,.45)}
+.dbody{padding:18px 18px 16px}
+.dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dwhere{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.dtop h2{margin:0;font-size:20px;line-height:1.35}
+.close{border:1px solid var(--rule);background:var(--panel);border-radius:999px;width:34px;height:34px;flex:none;font-size:18px;line-height:1}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.dtags{align-items:center}
+.dtags .type{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;border-radius:3px;padding:0 6px;white-space:nowrap;background:#EEE8E0;color:#5B5752}
+.dtags .type.course{background:#F6E4CC;color:#8A3A06}
+.dtags .type.setup{background:#EEE8E0;color:#5B5752}
+.dtags .type.module{background:#E7F0FA;color:#1F4F73}
+.dtags .type.bite{background:#E7F0FA;color:#1F4F73}
+.dtags .type.learn{background:#F8EADF;color:#B8450A}
+.dtags .type.codelab,.dtags .type.lab{background:#EAF6EE;color:#2F6B4F}
+.dtags .type.notebook{background:#F1E2EC;color:#7A3E6B}
+.dtags .type.path,.dtags .type.cert,.dtags .type.program{background:#FBE3B0;color:#7A4F08}
+.dtags .type.series{background:#E4EEF6;color:#1F4F73}
+.dtags .srcpill{display:inline-block;font-size:11px;line-height:1.4;font-weight:600;border-radius:3px;padding:0 5px;background:#ECE7E1;color:#5B5752;white-space:nowrap}
+.dtags .guess{display:inline-block;font-size:11.5px;line-height:1.4;padding:0 5px;border:1px dashed #8A6A3A;color:#6B4A12;border-radius:3px;white-space:nowrap;background:transparent}
+.dtags .lv{font-size:11.5px;color:var(--muted)}
+
+.dtags .pico{width:18px;height:18px;object-fit:contain;vertical-align:middle}
+dl{margin:0}
+dt{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:10px}
+dd{margin:3px 0 0;font-size:14.5px}
+.note{margin:12px 0 0;padding:8px 10px;background:var(--accent-soft);border-radius:6px;font-size:13.5px;color:#6B4A12}
+.acts{margin-top:16px;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;background:var(--accent-deep);color:#fff!important;text-decoration:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.btn:hover{background:var(--accent)}
+
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule)}
+footer .foottext{min-width:0;font-size:13px;color:var(--muted)}
+footer p{margin:0 0 4px}
+.social-foot{flex:none}
+
+@media (max-width:900px){
+  .brandbar .bin{padding:6px 14px;gap:8px}
+  .wrap{padding:20px 14px 48px}
+  h1{font-size:24px}
+  .grid{display:none}
+  .stack{display:block}
+  .map{border:none;background:transparent;overflow:visible}
+  footer{flex-direction:column;align-items:stretch}
+  .social-foot{justify-content:flex-end}
+}
+@media (max-width:560px){
+  .brandbar .topright{gap:4px}
+  .brandbar .subbtn{padding:3px 10px;font-size:12px}
+  .social a{width:28px;height:28px}
+  .social a svg{width:16px;height:16px}
+  .guide-fly.cols2{width:calc(100vw - 16px)}
+  .guide-fly.cols2 .flylist{grid-template-columns:1fr}
+}
+
+.card .type.setup,.guide-group .type.setup{background:#EEE8E0;color:#5B5752}
+.card .type.course,.guide-group .type.course{background:#F6E4CC;color:#8A3A06}
+.card .type.module,.guide-group .type.module{background:#E7F0FA;color:#1F4F73}
+.card .type.lab,.guide-group .type.lab{background:#EAF6EE;color:#2F6B4F}
+.card .type.build,.guide-group .type.build{background:#EAF6EE;color:#2F6B4F}
+.colh .sub a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+
+.guide-fly .flydesc{font-size:12.5px;color:var(--muted);margin:0 2px 8px;line-height:1.5}
+.guide-fly .flyfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 0;flex-wrap:wrap}
+.guide-fly .flylink{font-size:12.5px;font-weight:600}
+.guide-fly .flyinfo{font-size:12.5px;font-weight:600;border:1px solid var(--group-bd);background:var(--panel);color:var(--group-ink);border-radius:999px;padding:2px 10px}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="bin"><a class="brandname" href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">深度 AI 研究所</a><div class="topright"><nav class="social social-top" aria-label="深度 AI 研究所社交媒體"><a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab" title="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a><a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab" title="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a><a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab" title="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a><a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab" title="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab" title="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a><a href="https://github.com/ambitintelligence/thedeepailab" target="_blank" rel="noopener" aria-label="GitHub 倉庫" title="GitHub 倉庫"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a></nav><a class="subbtn" href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱電子報</a></div></div></div>
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">個人整理 · 非官方頁面</span>
+  <p class="credit">整理：<a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">深度 AI 研究所</a></p>
+  <h1>OpenAI Academy 課程地圖</h1>
+  <p>想在 <a class="src" href="https://academy.openai.com/pages/courses" target="_blank" rel="noopener">OpenAI Academy</a> 學 AI，卻不知道從哪一門開始？這張圖收錄 OpenAI Academy 課程目錄的 17 項：14 門有評量的課程，和 3 個新功能學習路徑。按「你想用 AI 做甚麼」分成五欄，再按入門、應用、深入排列。這是深度 AI 研究所的整理，不是 OpenAI 或 OpenAI Academy 的官方頁面。</p>
+  <p class="how">點卡片看簡介與官方頁面。3 個新功能學習路徑各收成一張虛線組卡，右下角寫「共 X 篇」：滑鼠移上去（手機點一下）會在旁邊列出路徑內的短課。程度按官方 Level：Introduction 入門、Intermediate 應用、Advanced 深入。3 個新功能學習路徑官方未寫程度，推估放入「應用」，並標「推估」。</p>
+</header>
+
+<div class="controls" role="group" aria-label="篩選">
+  <div class="group"><span class="lab">你比較像</span>
+    <button type="button" class="chip" data-persona="all" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-persona="work" aria-pressed="false">工作使用 AI</button>
+    <button type="button" class="chip" data-persona="dev" aria-pressed="false">開發與建置</button>
+    <button type="button" class="chip" data-persona="codex" aria-pressed="false">用 Codex 寫程式</button>
+    <button type="button" class="chip" data-persona="lead" aria-pressed="false">領導 AI 導入</button>
+    <button type="button" class="chip" data-persona="edu" aria-pressed="false">教學與學習</button>
+  </div>
+  <div class="group" role="group" aria-label="內容類型">
+    <span class="lab">內容類型</span>
+    <button type="button" class="chip" data-kind-filter="all" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-kind-filter="course" aria-pressed="false">課程</button>
+    <button type="button" class="chip" data-kind-filter="path" aria-pressed="false">新功能學習路徑</button>
+  </div>
+  <p class="advice idle" id="advice">選一個「你比較像」，適合你的欄會突出，其他欄會變淡，但仍然看得到。也可用「內容類型」只看課程或新功能學習路徑。</p>
+</div>
+
+<p class="legend"><span><span class="sw" style="background:var(--c-fund)"></span><b>工作使用 AI</b></span><span><span class="sw" style="background:var(--c-work)"></span><b>開發與建置</b></span><span><span class="sw" style="background:var(--c-dev)"></span><b>用 Codex 寫程式</b></span><span><span class="sw" style="background:var(--c-agent)"></span><b>領導 AI 導入</b></span><span><span class="sw" style="background:var(--c-edu)"></span><b>教學與學習</b></span><span>官方 Level＝Introduction／Intermediate／Advanced；標「推估」＝官方未寫程度，由整理者推估</span></p>
+
+<div class="map" id="map"></div>
+<div class="stack" id="stack"></div>
+
+<footer>
+  <div class="foottext">
+  <p>整理：深度 AI 研究所 · <a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱深度 AI 研究所電子報</a></p>
+  <p>資料來源：<a href="https://academy.openai.com/pages/courses" target="_blank" rel="noopener">OpenAI Academy 課程目錄</a>、各課程說明頁，以及 <a href="https://help.openai.com/en/articles/20001270-openai-academy-courses" target="_blank" rel="noopener">OpenAI Help Center：OpenAI Academy courses</a>。另見 <a href="https://openai.com/academy/" target="_blank" rel="noopener">OpenAI Academy</a> 介紹頁。整理日期 2026 年 12 月 13 日（香港時間）。名稱與簡介保留官方英文原文。</p>
+  <p>程度按官方 Level 對應：Introduction 入門、Intermediate 應用、Advanced 深入。3 個新功能學習路徑官方未寫程度，推估放入「應用」，並標「推估」。Build with Retrieval-Augmented Generation 的課程說明頁正文誤用了另一門課的內容，簡介改用課程目錄卡片上的官方說明。openai.com/academy 的指南文章、社群活動、影片和網誌不在這張圖內。欄位劃分是整理者的建議，之後可能調整。</p>
+  </div>
+  <nav class="social social-foot" aria-label="深度 AI 研究所社交媒體"><a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener" aria-label="電子報 Substack" title="電子報 Substack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab" title="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a><a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab" title="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a><a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab" title="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a><a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab" title="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab" title="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a><a href="https://github.com/ambitintelligence/thedeepailab" target="_blank" rel="noopener" aria-label="GitHub 倉庫" title="GitHub 倉庫"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a></nav>
+</footer>
+</div>
+
+<div class="guide-fly" id="guideFly" hidden role="region" aria-label="這一組的全部內容"></div>
+<dialog class="detail" id="detail" aria-labelledby="dTitle">
+  <div class="dbody">
+    <div class="dtop">
+      <div><p class="dwhere" id="dWhere"></p><h2 id="dTitle"></h2></div>
+      <button class="close" id="dClose" aria-label="關閉">×</button>
+    </div>
+    <div class="dtags" id="dTags"></div>
+    <dl>
+      <dt id="dDescLab">官方簡介</dt><dd id="dDesc"></dd>
+      <dt id="dWhoLab">適合對象</dt><dd id="dWho"></dd>
+      <dt>Level 依據</dt><dd id="dLevel"></dd>
+    </dl>
+    <p class="note" id="dNote" hidden></p>
+    <div class="acts"><a class="btn" id="dLink" href="#" target="_blank" rel="noopener">前往官方頁面 ↗</a></div>
+  </div>
+</dialog>
+<script>
+const COLS = [
+  {id:'work', name:'工作使用 AI', sub:'Apply AI at Work · Learn the latest', color:'var(--c-fund)'},
+  {id:'dev', name:'開發與建置', sub:'Build with AI · OpenAI API', color:'var(--c-work)'},
+  {id:'codex', name:'用 Codex 寫程式', sub:'Build with AI · Codex', color:'var(--c-dev)'},
+  {id:'lead', name:'領導 AI 導入', sub:'Lead AI Adoption', color:'var(--c-agent)'},
+  {id:'edu', name:'教學與學習', sub:'Teach and Learn with AI', color:'var(--c-edu)'}
+];
+const ROWS = [
+  {id:'intro', zh:'入門'},
+  {id:'apply', zh:'應用'},
+  {id:'deep', zh:'深入'}
+];
+const PERSONAS = {
+  all: {cols:null, text:'選一個「你比較像」，適合你的欄會突出，其他欄會變淡，但仍然看得到。也可用「內容類型」只看課程或新功能學習路徑。'},
+  work: {cols:['work'], text:'想在工作中使用 AI：建議看「工作使用 AI」欄。'},
+  dev: {cols:['dev'], text:'想用 OpenAI API 開發：建議看「開發與建置」欄。'},
+  codex: {cols:['codex'], text:'想用 Codex 寫程式：建議看「用 Codex 寫程式」欄。'},
+  lead: {cols:['lead'], text:'想推動 AI 導入：建議看「領導 AI 導入」欄。'},
+  edu: {cols:['edu'], text:'教學或學習用途：建議看「教學與學習」欄。'}
+};
+const TYPES = { course:'課程', path:'新功能學習路徑' };
+const ICON = 'icons/openai.png';
+const COURSES = [{"id": "OAI-001", "title": "AI Foundations", "col": "work", "row": "intro", "row_zh": "入門", "type": "course", "source": "Apply AI at Work", "lvl": "Introduction", "est": false, "basis": "官方 Level: Introduction → 入門", "desc": "Learn the fundamentals of AI, large language models, and ChatGPT through hands-on practice. You'll choose a real task you perform regularly and build core habits for giving clear instructions, providing context, reviewing outputs, and using AI responsibly.", "who": "This course is designed for people who are new to AI or want a stronger foundation for using AI effectively at work. No technical background is required.", "url": "https://academy.openai.com/public/courses/ai-foundations-dnq5w", "duration": "~70 minutes", "note": "", "order": 1}, {"id": "OAI-002", "title": "Applied AI Foundations", "col": "work", "row": "apply", "row_zh": "應用", "type": "course", "source": "Apply AI at Work", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to apply AI to recurring work. You'll choose a workflow you perform regularly, break it into steps, identify where AI can help, and build a practical plan for using AI throughout the process.", "who": "This course is designed for people who already have some experience using AI and want to apply it more consistently to their work.", "url": "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv", "duration": "~80 minutes", "note": "", "order": 2}, {"id": "OAI-003", "title": "Agents and Workflows", "col": "work", "row": "apply", "row_zh": "應用", "type": "course", "source": "Apply AI at Work", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "As AI systems become more capable, knowing how to direct, review, and improve their work becomes increasingly important. In this course, you'll learn how to work with agents by providing context, defining outputs, setting boundaries, reviewing results, and improving workflows over time.", "who": "This course is designed for learners who are comfortable using AI for individual tasks and workflows and want to explore more structured, agent-assisted work.", "url": "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc", "duration": "~90 minutes", "note": "", "order": 3}, {"id": "OAI-007", "title": "Scope AI Solutions", "col": "dev", "row": "apply", "row_zh": "應用", "type": "course", "source": "OpenAI API", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to identify AI opportunities within real workflows and decide which ideas are worth pursuing. You’ll compare potential improvement with what implementation would require, then turn the strongest candidate into a clear problem statement and solution plan.", "who": "This course is designed for software developers and hands-on technical practitioners who can write and debug code and work with APIs, but are newer to building end-to-end AI applications.", "url": "https://academy.openai.com/public/courses/scope-ai-solutions-kjplw", "duration": "~45 minutes", "note": "", "order": 10}, {"id": "OAI-008", "title": "Evaluate AI Applications", "col": "dev", "row": "apply", "row_zh": "應用", "type": "course", "source": "OpenAI API", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to use evaluations to measure how an AI system performs and whether changes make it better. You’ll build representative test cases, choose appropriate evaluation approaches, diagnose failures, and use results to improve quality and prevent regressions.", "who": "This course is designed for software developers and technical practitioners who are building AI applications and need dependable ways to measure quality, diagnose failures, and prevent regressions.", "url": "https://academy.openai.com/public/courses/evaluate-ai-applications-pxds7", "duration": "~70 minutes", "note": "", "order": 11}, {"id": "OAI-009", "title": "Design and Build Agentic Systems", "col": "dev", "row": "apply", "row_zh": "應用", "type": "course", "source": "OpenAI API", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to design agentic systems with clear roles, controlled tool access, and reliable handoffs. You’ll route work between agents, preserve ownership, and test multi-agent workflows against defined outcome and safety requirements.", "who": "This course is designed for software developers and technical practitioners who want to build agentic applications where every agent has a clear role and tool use stays within defined safety limits.", "url": "https://academy.openai.com/public/courses/design-and-build-agentic-systems-k5uke", "duration": "~110 minutes", "note": "", "order": 12}, {"id": "OAI-010", "title": "Build with Retrieval-Augmented Generation", "col": "dev", "row": "apply", "row_zh": "應用", "type": "course", "source": "OpenAI API", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Build retrieval pipelines and improve answer quality through evaluation.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/build-with-retrieval-augmented-generation-2v6xg", "duration": "100 minutes", "note": "官方課程說明頁的正文、適合對象和時長誤用了 Design and Build Agentic Systems 的內容。這裡的簡介改用課程目錄卡片上的官方說明；時長用 Help Center 所列的 100 min。", "order": 13}, {"id": "OAI-011", "title": "Optimize AI Application Performance", "col": "dev", "row": "apply", "row_zh": "應用", "type": "course", "source": "OpenAI API", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to use production evidence to judge how an AI system behaves under real traffic and whether an update is ready to release. You’ll compare system versions, spot regressions, and make deliberate trade-offs between quality, latency, throughput, reliability, and cost.", "who": "This course is designed for developers and technical practitioners responsible for deployed AI systems who need to monitor real-world behavior and balance quality, performance, reliability, and cost.", "url": "https://academy.openai.com/public/courses/optimize-ai-application-performance-1k50h", "duration": "~45 minutes", "note": "", "order": 14}, {"id": "OAI-012", "title": "Get Started with Codex", "col": "codex", "row": "apply", "row_zh": "應用", "type": "course", "source": "Codex", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to use Codex for well-scoped engineering work in a real repository. You’ll practice giving the right repository context, defining completion criteria, verifying code changes, and producing the evidence a reviewer needs.", "who": "This course is designed for software developers and hands-on technical practitioners who work in real codebases and understand standard development workflows, but may have no prior Codex experience.", "url": "https://academy.openai.com/public/courses/get-started-with-codex-jkhsq", "duration": "~80 minutes", "note": "", "order": 20}, {"id": "OAI-013", "title": "Extend Codex Workflows", "col": "codex", "row": "apply", "row_zh": "應用", "type": "course", "source": "Codex", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to turn effective individual Codex habits into repeatable team practices. You’ll create shared guidance and reusable skills, keep review evidence visible, and maintain clear ownership across parallel or longer-running work.", "who": "This course is designed for developers and technical leads who already use Codex and want to make those practices easier for the whole team to follow and review.", "url": "https://academy.openai.com/public/courses/extend-codex-workflows-4e61p", "duration": "~90 minutes", "note": "", "order": 21}, {"id": "OAI-014", "title": "Scale Codex Across Teams and Systems", "col": "codex", "row": "deep", "row_zh": "深入", "type": "course", "source": "Codex", "lvl": "Advanced", "est": false, "basis": "官方 Level: Advanced → 深入", "desc": "Learn how to coordinate Codex across complex engineering work without losing control of integration. You’ll divide large changes into clear workstreams, define the evidence each must produce, and bring parallel outputs back together safely.", "who": "This course is designed for experienced developers, platform engineers, and technical leads who use Codex on complex repositories and must keep parallel work from colliding when the pieces are integrated.", "url": "https://academy.openai.com/public/courses/scale-codex-across-teams-and-systems-jr83a", "duration": "~100 minutes", "note": "", "order": 22}, {"id": "OAI-015", "title": "AI Leadership", "col": "lead", "row": "apply", "row_zh": "應用", "type": "course", "source": "Lead AI Adoption", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "AI initiatives move forward when a promising idea is tied to real work and the person responsible knows what to do next. This course helps you decide which opportunities are worth backing and build a plan others can act on.", "who": "This course is designed for leaders who already use AI at work and understand its basic capabilities and limitations. It focuses on the decisions leaders need to make across an AI initiative, while building the technical understanding needed to guide the work from design through delivery.", "url": "https://academy.openai.com/public/courses/ai-leadership-kaf7k", "duration": "~3 hours", "note": "", "order": 30}, {"id": "OAI-016", "title": "AI for Educators", "col": "edu", "row": "apply", "row_zh": "應用", "type": "course", "source": "Teach and Learn with AI", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to use ChatGPT to develop teaching materials that align with learning objectives and student needs. You’ll ground work in your teaching context to  plan sessions, create activities or assessments, and apply professional judgment when reviewing outputs.", "who": "This course is designed for educators who already have some experience using ChatGPT and writing prompts. To get the most from it, complete AI Foundations first. No prior experience with Projects, Voice, or Work is required.", "url": "https://academy.openai.com/public/courses/ai-for-educators-lc8j1", "duration": "45 minutes", "note": "", "order": 40}, {"id": "OAI-017", "title": "AI for College Students", "col": "edu", "row": "apply", "row_zh": "應用", "type": "course", "source": "Teach and Learn with AI", "lvl": "Intermediate", "est": false, "basis": "官方 Level: Intermediate → 應用", "desc": "Learn how to use ChatGPT help you in all aspects of college life. You’ll be able to organize coursework, keep projects moving, and prepare for your job search.", "who": "This course is designed for higher education students who already have some experience using ChatGPT and writing prompts. No prior experience with Projects or Work is required.", "url": "https://academy.openai.com/public/courses/ai-for-college-students-gxgmr", "duration": "45 minutes", "note": "", "order": 41}, {"id": "OAI-018", "title": "November Part 1: Five new ways to use ChatGPT at work (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "Which ChatGPT update would make the biggest difference to your week? In this quick tour, you’ll meet a personal agent that can follow up while you’re in a meeting and see how a question about costs can become a chart you can adjust. In between, you’ll discover new ways to make a campaign image, a team website, and a presentation.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/november-part-1-five-new-ways-to-use-chatgpt-at-work-enterprise-release-drop-3xd2t", "duration": "", "note": "", "order": 400, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-019", "title": "Dots for Enterprise: Put your always-on agent to work (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "A dot is your personal agent in ChatGPT. It can keep working after you leave the conversation, using the apps you connect and the permissions you give it.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/dots-for-enterprise-put-your-always-on-agent-to-work-enterprise-release-drop-04z5u", "duration": "", "note": "", "order": 401, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-020", "title": "ChatGPT Images 2.6: Create a campaign visual and refine the details (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "Images 2.6 lets you create images faster in ChatGPT and gives you more control over which details change as you edit.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/chatgpt-images-2-6-create-a-campaign-visual-and-refine-the-details-enterprise-release-drop-ezvy9", "duration": "", "note": "", "order": 402, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-021", "title": "ChatGPT Sites: Turn scattered files into one searchable team resource (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "ChatGPT Sites turns a conversation and the files you choose into a website or app.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/chatgpt-sites-turn-scattered-files-into-one-searchable-team-resource-enterprise-release-drop-n66rb", "duration": "", "note": "", "order": 403, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-022", "title": "ChatGPT Slides: Turn your research into a deck your team can edit (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "ChatGPT Slides can turn a conversation into an editable presentation. In ChatGPT Space, you and your teammates can work on the same deck in real time.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/chatgpt-slides-turn-your-research-into-a-deck-your-team-can-edit-enterprise-release-drop-euhzv", "duration": "", "note": "", "order": 404, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-023", "title": "Intelligent UI: Explore “what if” questions right in your chat (Enterprise Release Drop)", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Enterprise Release Drop: November 2026」推估放入「應用」。", "desc": "With Intelligent UI, ChatGPT can put interactive charts and controls like sliders right in the answer.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/intelligent-ui-explore-what-if-questions-right-in-your-chat-enterprise-release-drop-buz54", "duration": "", "note": "", "order": 405, "group": "path-drop-nov", "groupTitle": "Enterprise Release Drop: November 2026"}, {"id": "OAI-024", "title": "Introduction to Astra and ChatGPT Work", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "This is a combo worth exploring. In this Course, you’ll learn how to combine our most powerful model in GPT-6 Astra with ChatGPT Work to go beyond simple prompts and tackle real-world projects. We’ll start with the basics before getting our hands dirty with quick overviews and meeting Acme Merch, our fictional clothing brand that we’ll be following through this Astra at Work series.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/introduction-to-astra-and-chatgpt-work-p3cxd", "duration": "10 minutes", "note": "", "order": 500, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-025", "title": "Setting up and personalizing ChatGPT Work", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "Each new task shouldn’t mean explaining your work all over again. This course shows how to give ChatGPT Work the company information, personal preferences and project instructions it needs before a task begins. You’ll see how to connect Google Drive and create a written project guide, while keeping project rules separate from settings that apply across your work.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/setting-up-and-personalizing-chatgpt-work-gsfmw", "duration": "15 minutes", "note": "", "order": 501, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-026", "title": "Choosing the right GPT-6 Astra reasoning level", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "Reasoning levels control the effort Astra spends working through an answer; deeper settings can take more time and use more of your plan’s allowance. We’ll use a common customer feedback problem to explore the intelligence vs. speed trade-off, then check the recommendation against the conversations behind it. You’ll learn what to look for beyond a longer answer.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/choosing-the-right-gpt-6-astra-reasoning-level-d0ckl", "duration": "15 minutes", "note": "", "order": 502, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-027", "title": "Connecting and using Apps and files", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "Bringing your approved apps and files into ChatGPT Work can save you the headache. In this Course, see how Astra uses Acme Merch’s connected files to update work already started without hitting pause. Or even remembering if it was FinalV3 or SendThisOneV4 that we actually needed.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/connecting-and-using-apps-and-files-fewaq", "duration": "15 minutes", "note": "", "order": 503, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-028", "title": "Creating documents, slides and spreadsheets", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "ChatGPT Work and GPT-6 Astra are the perfect pair for creating those artifacts without even opening another program. In this Course, you’ll learn how Astra and ChatGPT Work use company templates, product plans and supplier costs to create editable Word, PowerPoint and Excel files from the same proposal.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/creating-documents-slides-and-spreadsheets-9my6i", "duration": "15 minutes", "note": "", "order": 504, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-029", "title": "Analyzing data with Astra", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 1 · Enterprise Release Activation: October 2026」推估放入「應用」。", "desc": "We’ll use Data, ChatGPT Work’s new analysis tool, to compare sales, stock, returns and customer feedback in one interactive report. Even if you’re not a data whiz, this Course will teach you the basics of how to tap into Astra’s SOTA data capabilities. You’ll learn to inspect charts and supporting records, question the recommendation and decide what deserves more testing.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/analyzing-data-with-astra-ky2g0", "duration": "15 minutes", "note": "", "order": 505, "group": "path-astra-1", "groupTitle": "Astra at Work Part 1 · Enterprise Release Activation: October 2026"}, {"id": "OAI-030", "title": "Creating and refining images with ChatGPT Images", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 2 · Enterprise Release Activation: November 2026」推估放入「應用」。", "desc": "This course shows how to turn a written brief, reference files and customer feedback into an image your team can review. You’ll show the whole idea and a detail that matters, then build on the image without starting over. You’ll also check what the image can help you discuss—and what still needs a real-world test.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/creating-and-refining-images-with-chatgpt-images-8324n", "duration": "15 minutes", "note": "", "order": 600, "group": "path-astra-2", "groupTitle": "Astra at Work Part 2 · Enterprise Release Activation: November 2026"}, {"id": "OAI-031", "title": "Collaborate in real time with ChatGPT Sites", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 2 · Enterprise Release Activation: November 2026」推估放入「應用」。", "desc": "The plan is in a document. The costs are in a spreadsheet. The team’s questions are somewhere else. This course shows how to bring those materials into a Site where people can compare two plans, see what each includes and understand what changes when the budget changes. You’ll check the figures against their sources, explore views for different teams and refresh the Site after updating a source file.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/collaborate-in-real-time-with-chatgpt-sites-via7n", "duration": "15 minutes", "note": "", "order": 601, "group": "path-astra-2", "groupTitle": "Astra at Work Part 2 · Enterprise Release Activation: November 2026"}, {"id": "OAI-032", "title": "Preparing for decisions with ChatGPT Voice", "col": "work", "row": "apply", "row_zh": "應用", "type": "path", "source": "Learn the latest", "lvl": "", "est": true, "basis": "官方未寫程度。所屬新功能學習路徑「Astra at Work Part 2 · Enterprise Release Activation: November 2026」推估放入「應用」。", "desc": "This course shows how to use ChatGPT Voice to revisit a proposal, ask for specific evidence and prepare useful talking points. You’ll guide a conversation with follow-up questions instead of asking for one long summary. You’ll also see how computer use, when enabled, can help retrieve a presentation or open a relevant page while you’re working from your phone.", "who": "官方未寫", "url": "https://academy.openai.com/public/courses/preparing-for-decisions-with-chatgpt-voice-hgt66", "duration": "15 minutes", "note": "", "order": 602, "group": "path-astra-2", "groupTitle": "Astra at Work Part 2 · Enterprise Release Activation: November 2026"}];
+const PATHS = {"path-drop-nov": {"id": "OAI-004", "title": "Enterprise Release Drop: November 2026", "desc": "What could ChatGPT take off your plate this week? Think about the client brief you rebuild every Monday, the campaign image you need in three sizes, or the budget question that sends you back to a spreadsheet. This Enterprise Release Drop shows five ways to tackle work like that, each with a short video and an example you can try. Feature access depends on your workspace settings.", "url": "https://academy.openai.com/public/courses/enterprise-release-drop-november-2026-31ou4"}, "path-astra-1": {"id": "OAI-005", "title": "Astra at Work Part 1 · Enterprise Release Activation: October 2026", "desc": "Get up to speed on OpenAI’s latest releases, and put the combination of GPT-6 Astra and ChatGPT to Work.", "url": "https://academy.openai.com/public/courses/astra-at-work-zpprq"}, "path-astra-2": {"id": "OAI-006", "title": "Astra at Work Part 2 · Enterprise Release Activation: November 2026", "desc": "You have a proposal. Now help your team picture it, compare the options and decide what comes next.", "url": "https://academy.openai.com/public/courses/enterprise-release-activation-november-2026-zg4fj"}};
+const byId = Object.fromEntries(COURSES.map(d => [d.id, d]));
+const GROUPS = {};
+COURSES.forEach(d => { if (!d.group) return; (GROUPS[d.group] = GROUPS[d.group] || []).push(d); });
+Object.keys(GROUPS).forEach(g => GROUPS[g].sort((a,b) => (a.order||0)-(b.order||0)));
+Object.keys(PATHS).forEach(g => {
+  const p = PATHS[g];
+  const kids = GROUPS[g] || [];
+  byId[p.id] = {id:p.id, title:p.title, col:'work', row:'apply', row_zh:'應用', type:'path', source:'Learn the latest', lvl:'', est:true,
+    basis:'官方未寫程度。推估放入「應用」：新功能學習路徑，介紹新推出的功能，屬應用。',
+    desc:p.desc, who:'官方未寫', url:p.url, duration:'', note:'這個路徑沒有評量，也沒有徽章。路徑內共 ' + kids.length + ' 個短課。', order:0};
+});
+
+const state = {persona:'all', kind:'all'};
+function matchesKind(d){ return state.kind === 'all' || d.type === state.kind; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shownDuration(d){
+  const s = String(d.duration || '').trim();
+  if (!s || s.startsWith('無') || s.startsWith('未提供') || s.startsWith('官方未寫')) return '';
+  return s;
+}
+function levelPill(d){
+  if (d.est) return '<span class="guess">推估</span>';
+  return d.lvl ? '<span class="lv">官方 ' + esc(d.lvl) + '</span>' : '';
+}
+function cardHTML(d){
+  const col = COLS.find(c => c.id === d.col);
+  return '<button class="card' + (d.est ? ' est' : '') + '" data-id="' + esc(d.id) + '" data-col="' + esc(d.col) + '" aria-expanded="false" style="--cc:' + col.color + '">'
+    + '<span class="trow"><img class="pico" src="' + ICON + '" alt="" width="16" height="16" loading="lazy"><span class="t">' + esc(d.title) + '</span></span>'
+    + '<span class="m"><span class="type ' + esc(d.type) + '">' + esc(TYPES[d.type] || d.type) + '</span>'
+    + '<span class="srcpill">' + esc(d.source) + '</span>'
+    + levelPill(d)
+    + (shownDuration(d) ? '<span class="lv">' + esc(shownDuration(d)) + '</span>' : '')
+    + '</span></button>';
+}
+function groupHTML(gid, list){
+  const sample = list[0];
+  const col = COLS.find(c => c.id === sample.col);
+  const p = PATHS[gid];
+  const title = (p && p.title) || sample.groupTitle || gid;
+  const est = list.some(d => d.est);
+  return '<button type="button" class="guide-group" data-group="' + esc(gid) + '" data-row="' + esc(sample.row) + '" data-col="' + esc(sample.col) + '" aria-expanded="false" aria-haspopup="true" style="--cc:' + col.color + '">'
+    + '<span class="trow"><img class="pico" src="' + ICON + '" alt="" width="16" height="16" loading="lazy"><span class="t">' + esc(title) + '</span></span>'
+    + '<span class="m"><span class="type path">' + esc(TYPES.path) + '</span>'
+    + '<span class="srcpill">' + esc(sample.source) + '</span>'
+    + (est ? '<span class="guess">推估</span>' : '')
+    + '<span class="hint">移上去看全部</span></span>'
+    + '<span class="gcount">共 ' + list.length + ' 篇</span>'
+    + '</button>';
+}
+function cellItems(col, row){
+  const list = COURSES.filter(d => d.col === col && d.row === row && matchesKind(d));
+  list.sort((a,b) => (a.order||0)-(b.order||0));
+  const seen = new Set();
+  const out = [];
+  list.forEach(d => {
+    if (d.group) {
+      if (seen.has(d.group)) return;
+      seen.add(d.group);
+      const g = (GROUPS[d.group] || []).filter(matchesKind).filter(x => x.col === col && x.row === row);
+      if (g.length >= 2) out.push({kind:'group', gid:d.group, list:g});
+      else g.forEach(x => out.push({kind:'card', d:x}));
+    } else out.push({kind:'card', d});
+  });
+  return out;
+}
+function cellHTML(col, row){
+  const items = cellItems(col, row);
+  if (!items.length) return '<div class="cells"></div>';
+  return '<div class="cells">' + items.map(it => it.kind === 'group' ? groupHTML(it.gid, it.list) : cardHTML(it.d)).join('') + '</div>';
+}
+function renderMap(){
+  let h = '<div class="grid"><div class="corner"></div>';
+  COLS.forEach(c => { h += '<div class="colh" style="--cc:' + c.color + '" data-col="' + c.id + '"><div class="name">' + esc(c.name) + '</div><div class="sub">' + esc(c.sub) + '</div></div>'; });
+  ROWS.forEach(r => {
+    h += '<div class="rowlab" data-row="' + r.id + '">' + esc(r.zh) + '</div>';
+    COLS.forEach(c => { h += '<div class="cell" data-col="' + c.id + '" data-row="' + r.id + '">' + cellHTML(c.id, r.id) + '</div>'; });
+  });
+  h += '</div>';
+  document.getElementById('map').innerHTML = h;
+
+  let s = '';
+  COLS.forEach(c => {
+    s += '<section class="blk" data-col="' + c.id + '" style="--cc:' + c.color + '"><h2>' + esc(c.name) + '</h2><p class="sub">' + esc(c.sub) + '</p>';
+    ROWS.forEach(r => {
+      const items = cellItems(c.id, r.id);
+      if (!items.length) return;
+      s += '<div class="dlab" data-row="' + r.id + '"><b>' + esc(r.zh) + '</b></div><div class="cells">';
+      s += items.map(it => it.kind === 'group' ? groupHTML(it.gid, it.list) : cardHTML(it.d)).join('');
+      s += '</div>';
+    });
+    s += '</section>';
+  });
+  document.getElementById('stack').innerHTML = s;
+  applyPersona();
+}
+function applyPersona(){
+  const p = PERSONAS[state.persona] || PERSONAS.all;
+  applyKindAdvice();
+  const active = p.cols;
+  document.querySelectorAll('.colh, .cell, .stack .blk, .card, .guide-group').forEach(el => {
+    if (!active) { el.classList.remove('dimmed'); el.style.opacity = ''; return; }
+    if (el.classList.contains('card') || el.classList.contains('guide-group')) {
+      const dcol = el.dataset.col || (byId[el.dataset.id] && byId[el.dataset.id].col);
+      el.classList.toggle('dimmed', dcol && !active.includes(dcol));
+    } else {
+      el.classList.toggle('dimmed', el.dataset.col && !active.includes(el.dataset.col));
+      el.style.opacity = (el.dataset.col && !active.includes(el.dataset.col)) ? '.45' : '';
+    }
+  });
+}
+function applyKindAdvice(){
+  const advice = document.getElementById('advice');
+  const p = PERSONAS[state.persona] || PERSONAS.all;
+  if (state.kind === 'all') {
+    advice.textContent = p.text;
+  } else {
+    const label = TYPES[state.kind] || state.kind;
+    const n = state.kind === 'path' ? Object.keys(PATHS).length : COURSES.filter(d => d.type === 'course').length;
+    advice.textContent = '目前只看「' + label + '」：顯示 ' + n + ' 項。' + (state.persona === 'all' ? '' : ' ' + p.text);
+  }
+  advice.classList.toggle('idle', state.persona === 'all' && state.kind === 'all');
+}
+document.querySelectorAll('[data-kind-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.kind = btn.dataset.kindFilter;
+    document.querySelectorAll('[data-kind-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    closeFly();
+    renderMap();
+  });
+});
+document.querySelectorAll('[data-persona]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.persona = btn.dataset.persona;
+    document.querySelectorAll('[data-persona]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    applyPersona();
+  });
+});
+
+const fly = document.getElementById('guideFly');
+let flyAnchor = null, flyTimer = null;
+function closeFly(){
+  clearTimeout(flyTimer);
+  fly.hidden = true; fly.innerHTML = '';
+  if (flyAnchor) { flyAnchor.classList.remove('open'); flyAnchor.setAttribute('aria-expanded','false'); }
+  flyAnchor = null;
+}
+function placeFly(anchor){
+  const r = anchor.getBoundingClientRect();
+  const gap = 8;
+  fly.style.left = '0px'; fly.style.top = '0px';
+  const fw = fly.offsetWidth, fh = fly.offsetHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let left = (r.right + gap + fw <= vw - 8) ? r.right + gap : (r.left - gap - fw >= 8 ? r.left - gap - fw : Math.max(8, Math.min(r.left, vw - fw - 8)));
+  let top = r.top;
+  if (top + fh > vh - 8) top = Math.max(8, vh - fh - 8);
+  if (top < 8) top = 8;
+  fly.style.left = left + 'px'; fly.style.top = top + 'px';
+}
+function openFly(anchor){
+  const list = (GROUPS[anchor.dataset.group] || []).filter(matchesKind).filter(d => !anchor.dataset.row || d.row === anchor.dataset.row).filter(d => !anchor.dataset.col || d.col === anchor.dataset.col);
+  if (!list.length) return;
+  clearTimeout(flyTimer);
+  if (flyAnchor && flyAnchor !== anchor) {
+    flyAnchor.classList.remove('open');
+    flyAnchor.setAttribute('aria-expanded','false');
+  }
+  flyAnchor = anchor;
+  anchor.classList.add('open');
+  anchor.setAttribute('aria-expanded','true');
+  const name = anchor.querySelector('.t').textContent;
+  const p = PATHS[anchor.dataset.group];
+  fly.classList.toggle('cols2', list.length >= 6);
+  fly.innerHTML = '<p class="flyh">' + esc(name) + ' · 共 ' + list.length + ' 篇</p><div class="flylist">' + list.map(cardHTML).join('') + '</div>'
+    + (p ? '<div class="flyfoot"><button type="button" class="flyinfo" data-id="' + esc(p.id) + '">看路徑簡介</button><a class="flylink" href="' + esc(p.url) + '" target="_blank" rel="noopener">前往路徑官方頁面 ↗</a></div>' : '');
+  fly.hidden = false;
+  placeFly(anchor);
+}
+function scheduleClose(){ clearTimeout(flyTimer); flyTimer = setTimeout(closeFly, 180); }
+document.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return;
+  const group = e.target.closest('.guide-group');
+  if (group) { openFly(group); return; }
+  if (e.target.closest('#guideFly')) { clearTimeout(flyTimer); return; }
+  if (flyAnchor) scheduleClose();
+});
+document.addEventListener('pointerout', e => {
+  if (e.pointerType === 'touch') return;
+  const to = e.relatedTarget;
+  if (flyAnchor && !(to && (fly.contains(to) || flyAnchor.contains(to)))) scheduleClose();
+});
+document.addEventListener('click', e => {
+  const group = e.target.closest('.guide-group');
+  if (group) {
+    e.preventDefault();
+    if (flyAnchor === group && !fly.hidden) closeFly();
+    else openFly(group);
+    return;
+  }
+  const card = e.target.closest('.card, .flyinfo');
+  if (card && card.dataset.id) {
+    e.preventDefault();
+    openDetail(card.dataset.id);
+    return;
+  }
+  if (!e.target.closest('#guideFly') && !e.target.closest('.guide-group')) closeFly();
+});
+window.addEventListener('scroll', () => { if (flyAnchor && !fly.hidden) placeFly(flyAnchor); }, true);
+window.addEventListener('resize', () => { if (flyAnchor && !fly.hidden) placeFly(flyAnchor); });
+
+const detail = document.getElementById('detail');
+function openDetail(id){
+  const d = byId[id];
+  if (!d) return;
+  closeFly();
+  const col = COLS.find(c => c.id === d.col);
+  document.getElementById('dWhere').textContent = col.name + ' · ' + d.row_zh;
+  document.getElementById('dTitle').textContent = d.title;
+  const levelText = d.est ? '' : (d.lvl ? ('官方 ' + d.lvl) : '');
+  document.getElementById('dTags').innerHTML =
+    '<img class="pico" src="' + ICON + '" alt="">'
+    + '<span class="type ' + esc(d.type) + '">' + esc(TYPES[d.type] || d.type) + '</span>'
+    + '<span class="srcpill">' + esc(d.source) + '</span>'
+    + (levelText ? '<span class="lv">' + esc(levelText) + '</span>' : '')
+    + (d.est ? '<span class="guess">推估</span>' : '')
+    + (shownDuration(d) ? '<span class="lv">' + esc(shownDuration(d)) + '</span>' : '');
+  document.getElementById('dDesc').textContent = d.desc || '官方未寫';
+  document.getElementById('dWho').textContent = d.who || '官方未寫';
+  document.getElementById('dLevel').textContent = d.basis || '官方未寫';
+  const note = document.getElementById('dNote');
+  if (d.note) { note.hidden = false; note.textContent = d.note; }
+  else { note.hidden = true; note.textContent = ''; }
+  document.getElementById('dLink').href = d.url;
+  detail.showModal();
+}
+document.getElementById('dClose').addEventListener('click', () => detail.close());
+detail.addEventListener('click', e => { if (e.target === detail) detail.close(); });
+
+renderMap();
+</script>
+</body>
+</html>
