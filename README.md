@@ -15,6 +15,9 @@
   <a href="https://ambitintelligence.github.io/thedeepailab/">
     <img src="https://img.shields.io/badge/GitHub%20Pages-%E7%B7%9A%E4%B8%8A%E6%96%87%E7%AB%A0%E5%AD%98%E6%AA%94-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages 文章存檔" />
   </a>
+  <a href="https://ambitintelligence.github.io/thedeepailab/grok-university-map/">
+    <img src="https://img.shields.io/badge/Grok%20University-%E8%AA%B2%E7%A8%8B%E5%9C%B0%E5%9C%96-D1500A?style=for-the-badge" alt="Grok University 課程地圖" />
+  </a>
   <a href="https://t.me/thedeepailab">
     <img src="https://img.shields.io/badge/Telegram-%E5%8A%A0%E5%85%A5%E5%8D%B3%E6%99%82%E9%80%9A%E7%9F%A5-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram 頻道" />
   </a>
@@ -32,11 +35,11 @@
 
 ## 🧭 為什麼要訂閱「深度 AI 研究所」？
 
-市面上不缺 AI 新聞，缺的是**「非工程師也看得懂、明天上班就能複製」**的實戰 SOP。
+市面上不缺 AI 新聞，缺的是<strong>「非工程師也看得懂、明天上班就能複製」</strong>的實戰 SOP。
 
 | 你的痛點 | 深度 AI 研究所給你的解法 |
 | :--- | :--- |
-| **不懂寫程式，看到技術教學就卻步** | 全程以行銷與營運視角拆解，主打**免程式碼（No-Code）**工具設定與工作流 |
+| **不懂寫程式，看到技術教學就卻步** | 全程以行銷與營運視角拆解，主打<strong>免程式碼（No-Code）</strong>工具設定與工作流 |
 | **試過很多 AI，卻只停留在聊天問答** | 教你寫出可複用的 **Skills、品牌語氣庫、跨 Agent 共享記憶層**，讓 AI 真正接手日常工作 |
 | **額度常爆表、工具換來換去重頭來** | 分享實測有效的**用量節流模型、團隊權限與備援配置**，把每一分算力花在刀口上 |
 | **不知道怎麼把 AI 變現或導入團隊** | 結合真實商業與營運經驗，拆解 **SEO 診斷、一人企業營運、微型事業工作流** |
@@ -74,10 +77,15 @@
 
 ---
 
-## 🚀 資源路線圖（Coming Soon）
+## 🚀 資源路線圖
 
-這個 GitHub Repository 不只是電子報的永久文章存檔庫，未來還將陸續開放更多實戰資源：
+這個 GitHub Repository 不只是電子報的永久文章存檔庫，也會陸續開放更多實戰資源：
 
+- [x] **[Grok University 課程地圖](https://ambitintelligence.github.io/thedeepailab/grok-university-map/)**：想學 Grok，卻不知道從哪一項開始？這張地圖把 [Grok University](https://learn.grok.com/) 目前的 22 項內容，按「你是哪一種人」和「先看哪一項」排好。
+  - 橫向分成五欄：AI 基礎、Grok Bot 一般使用、職能應用、開發者、管理員
+  - 縱向由上而下是先後次序，依據官方的 Level 標籤排列；官方沒有標 Level 的，會標明是整理者的推估
+  - 先選一個「你比較像」的身份，適合你的欄會突出顯示；點卡片可以看官方簡介和課程連結
+  - 這是深度 AI 研究所的個人整理，不是 Grok University 官方頁面。
 - [ ] **即插即用 Skills 技能包**：收錄文章示範的品牌語氣、內容改寫與營運 SOP Skills，下載即可匯入使用
 - [ ] **行銷與營運 Prompt 範本庫**：經過實戰驗證的商業提示詞結構與模組化範本
 - [ ] **深度實戰教材與工作坊資源**：系統化 AI 導入手冊與進階商業應用指南
@@ -100,6 +108,7 @@
 | <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /> | [**@deepai.lab**](https://www.instagram.com/deepai.lab/) | **圖文懶人包**：將複雜工作流整理成好吸收的視覺重點卡片 |
 | <img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /> | [**deepai.lab**](https://www.facebook.com/deepai.lab/) | **社群專頁**：精選文章重點導讀與企業 AI 應用案例討論 |
 | <img src="https://img.shields.io/badge/GitHub%20Pages-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" /> | [**文章存檔站**](https://ambitintelligence.github.io/thedeepailab/) | **永久存檔**：由 GitHub Actions 每 6 小時自動同步的文章索引 |
+| <img src="https://img.shields.io/badge/Grok%20University-D1500A?style=flat-square" alt="Grok University 課程地圖" /> | [**課程地圖**](https://ambitintelligence.github.io/thedeepailab/grok-university-map/) | **選課導覽**：按身份和先後次序整理 Grok University 的 22 項內容 |
 
 ---
 
@@ -110,6 +119,7 @@
 ├── README.md                 # 深度 AI 研究所門面與訂閱導覽（本頁）
 ├── index.html                # GitHub Pages 永久文章存檔首頁
 ├── posts/                    # 自動同步的 Substack 文章 HTML 存檔
+├── grok-university-map/      # Grok University 課程地圖的網頁檔案
 ├── sync.py                   # Substack RSS 自動同步腳本
 └── .github/workflows/sync.yml # 每 6 小時自動執行同步的 GitHub Actions
 ```
