@@ -81,11 +81,12 @@
 
 這個 GitHub Repository 不只是電子報的永久文章存檔庫，也會陸續開放更多實戰資源：
 
-- [x] **[Grok University 課程地圖](https://ambitintelligence.github.io/thedeepailab/grok-university-map/)**：想學 Grok，卻不知道從哪一項開始？這張地圖把 [Grok University](https://learn.grok.com/) 目前的 22 項內容，按「你是哪一種人」和「先看哪一項」排好。
+- [x] **[Grok University 課程地圖](https://ambitintelligence.github.io/thedeepailab/grok-university-map/)**：想學 Grok，卻不知道從哪一項開始？這張地圖把 [Grok University](https://learn.grok.com/) 目前的 22 項內容，以及 [Grok Bot Guides](https://grok.com/guides/bot) 的 35 篇實戰指南，按「你是哪一種人」和「先看哪一項」排好。
   - 橫向分成五欄：AI 基礎、Grok Bot 一般使用、職能應用、開發者、管理員
-  - 縱向由上而下是先後次序，依據官方的 Level 標籤排列；官方沒有標 Level 的，會標明是整理者的推估
-  - 先選一個「你比較像」的身份，適合你的欄會突出顯示；點卡片可以看官方簡介和課程連結
-  - 這是深度 AI 研究所的個人整理，不是 Grok University 官方頁面。
+  - 縱向由上而下是先後次序。Grok University 的內容依據官方的 Level 標籤排列；官方沒有標 Level 的內容，以及指南，會標明是整理者的推估
+  - 先選一個「你比較像」的身份，適合你的欄會突出顯示。也可以用「內容類型」只看課程或只看指南。點卡片可以看簡介和官方頁面連結
+  - 同一組有兩篇或以上的指南會收成一張，右下角寫「共 X 篇」。把滑鼠移上去，會向旁邊展開並列出這一組的全部指南；手機上則點一下展開
+  - 這是深度 AI 研究所的個人整理，不是 Grok University 或 Grok Bot Guides 官方頁面。
 - [ ] **即插即用 Skills 技能包**：收錄文章示範的品牌語氣、內容改寫與營運 SOP Skills，下載即可匯入使用
 - [ ] **行銷與營運 Prompt 範本庫**：經過實戰驗證的商業提示詞結構與模組化範本
 - [ ] **深度實戰教材與工作坊資源**：系統化 AI 導入手冊與進階商業應用指南
@@ -108,7 +109,7 @@
 | <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /> | [**@deepai.lab**](https://www.instagram.com/deepai.lab/) | **圖文懶人包**：將複雜工作流整理成好吸收的視覺重點卡片 |
 | <img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /> | [**deepai.lab**](https://www.facebook.com/deepai.lab/) | **社群專頁**：精選文章重點導讀與企業 AI 應用案例討論 |
 | <img src="https://img.shields.io/badge/GitHub%20Pages-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" /> | [**文章存檔站**](https://ambitintelligence.github.io/thedeepailab/) | **永久存檔**：由 GitHub Actions 每 6 小時自動同步的文章索引 |
-| <img src="https://img.shields.io/badge/Grok%20University-D1500A?style=flat-square" alt="Grok University 課程地圖" /> | [**課程地圖**](https://ambitintelligence.github.io/thedeepailab/grok-university-map/) | **選課導覽**：按身份和先後次序整理 Grok University 的 22 項內容 |
+| <img src="https://img.shields.io/badge/Grok%20University-D1500A?style=flat-square" alt="Grok University 課程地圖" /> | [**課程地圖**](https://ambitintelligence.github.io/thedeepailab/grok-university-map/) | **選課導覽**：按身份和先後次序整理 Grok University 的 22 項內容，以及 Grok Bot Guides 的 35 篇指南 |
 
 ---
 
@@ -119,7 +120,7 @@
 ├── README.md                 # 深度 AI 研究所門面與訂閱導覽（本頁）
 ├── index.html                # GitHub Pages 永久文章存檔首頁
 ├── posts/                    # 自動同步的 Substack 文章 HTML 存檔
-├── grok-university-map/      # Grok University 課程地圖的網頁檔案
+├── grok-university-map/      # Grok University 課程地圖的網頁檔案（含 Grok Bot Guides）
 ├── sync.py                   # Substack RSS 自動同步腳本
 └── .github/workflows/sync.yml # 每 6 小時自動執行同步的 GitHub Actions
 ```
