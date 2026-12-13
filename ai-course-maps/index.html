@@ -192,6 +192,11 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
   .brandbar .social a{width:28px;height:28px}
   .brandbar .social a svg{width:16px;height:16px}
 }
+
+.guide-fly .flytop{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:#fff;margin:0 0 8px}
+.guide-fly .flytop .flyh{margin:4px 0 0;flex:1;min-width:0}
+.guide-fly .flyclose{flex:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;width:34px;height:34px;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;padding:0}
+.guide-fly .flyclose:hover{background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -527,6 +532,15 @@ function renderChips(){
   chips("chips-level", LEVELS, "level", lvCounts);
   chips("chips-type", TYPES, "type", tyCounts);
 }
+
+document.getElementById('guideFly').addEventListener('click', e => {
+  const btn = e.target.closest('.flyclose');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  closeFly();
+});
+
 function closeFly(){
   clearTimeout(flyTimer);
   fly.hidden = true; fly.innerHTML = "";
@@ -555,7 +569,7 @@ function openFly(anchor, key, members){
   anchor.classList.add("open");
   anchor.setAttribute("aria-expanded","true");
   fly.classList.toggle("cols2", members.length >= 6);
-  fly.innerHTML = '<p class="flyh">'+esc(members[0].group)+' · 共 '+members.length+' 篇</p><div class="flylist">'
+  fly.innerHTML = '<div class="flytop"><p class="flyh">'+esc(members[0].group)+' · 共 '+members.length+' 篇</p><button type="button" class="flyclose" aria-label="關閉">×</button></div><div class="flylist">'
     + members.map(flyCardHTML).join("") + '</div>';
   fly.hidden = false;
   placeFly(anchor);
