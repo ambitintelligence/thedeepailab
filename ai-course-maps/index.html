@@ -184,19 +184,41 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
 .prog-presets .lab{min-width:4.5em;line-height:33px}
 .prog-preset-list{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
 
-@media (max-width:520px){
-  .brandbar .bin{flex-direction:column;align-items:flex-start;gap:6px;padding:6px 14px}
-  .brandbar .brandname{white-space:nowrap;flex:none}
-  .brandbar .topright{margin-left:0;justify-content:flex-start;width:100%;flex-wrap:wrap;gap:4px}
-  .brandbar .subbtn{padding:3px 10px;font-size:12px}
-  .brandbar .social a{width:28px;height:28px}
-  .brandbar .social a svg{width:16px;height:16px}
-}
+
 
 .guide-fly .flytop{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:#fff;margin:0 0 8px}
 .guide-fly .flytop .flyh{margin:4px 0 0;flex:1;min-width:0}
 .guide-fly .flyclose{flex:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;width:34px;height:34px;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;padding:0}
 .guide-fly .flyclose:hover{background:var(--accent-soft)}
+
+@media (max-width:900px){
+  .brandbar .bin{padding:6px 14px;gap:8px}
+  .social{gap:2px}
+  .social a{width:30px;height:30px}
+  .social a svg{width:17px;height:17px}
+}
+@media (max-width:560px){
+  .brandbar .topright{gap:4px}
+  .brandbar .subbtn{padding:3px 10px;font-size:12px}
+}
+@media (max-width:380px){
+  .brandbar .bin{padding-left:10px;padding-right:10px}
+  .brandbar .brandname{font-size:12px}
+  .social a{width:28px;height:28px}
+  .social a svg{width:16px;height:16px}
+}
+
+.brandbar .bin{flex-wrap:nowrap}
+.brandbar .brandname{white-space:nowrap;flex:none}
+.brandbar .topright{flex:none;flex-wrap:nowrap}
+@media (max-width:380px){
+  .brandbar .bin{padding-left:6px;padding-right:6px;gap:6px}
+}
+@media (max-width:359px){
+  .brandbar{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .brandbar .bin{width:max-content;min-width:360px}
+}
+
 </style>
 </head>
 <body>
@@ -533,11 +555,24 @@ function renderChips(){
   chips("chips-type", TYPES, "type", tyCounts);
 }
 
+
+let flyCloseGuardUntil = 0;
+function armFlyCloseGuard(){ flyCloseGuardUntil = Date.now() + 700; }
+function flyCloseGuarded(){ return Date.now() < flyCloseGuardUntil; }
+['click','pointerover','mouseover','focusin'].forEach(type => {
+  document.addEventListener(type, e => {
+    if (!flyCloseGuarded()) return;
+    if (e.target && e.target.closest && e.target.closest('.flyclose')) return;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+});
 document.getElementById('guideFly').addEventListener('click', e => {
   const btn = e.target.closest('.flyclose');
   if (!btn) return;
   e.preventDefault();
   e.stopPropagation();
+  armFlyCloseGuard();
   closeFly();
 });
 
