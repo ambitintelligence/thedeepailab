@@ -381,8 +381,8 @@ function matchesFilters(d){
   if (state.level && d.level_filter !== state.level) return false;
   if (state.type && d.type !== state.type) return false;
   if (state.q && !String(d.title).toLowerCase().includes(state.q)) return false;
-  if (state.preset === "agent") { if (!P.isAgentTool(d.url)) return false; }
-  else if (!P.matchesLearn(d.url, state.learn)) return false;
+  if (state.preset === "agent" && !P.isAgentTool(d.url)) return false;
+  if (!P.matchesLearn(d.url, state.learn)) return false;
   return true;
 }
 function filtered(){
