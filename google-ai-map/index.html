@@ -192,6 +192,11 @@ footer p{margin:0 0 4px}
   .brandbar .brandname{white-space:nowrap;flex:none}
   .brandbar .topright{margin-left:0;justify-content:flex-start;width:100%;flex-wrap:wrap}
 }
+
+.guide-fly .flytop{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;background:#fff;margin:0 0 8px}
+.guide-fly .flytop .flyh{margin:4px 0 0;flex:1;min-width:0}
+.guide-fly .flyclose{flex:none;border:1px solid var(--rule);background:var(--panel);border-radius:999px;width:34px;height:34px;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;padding:0}
+.guide-fly .flyclose:hover{background:var(--accent-soft)}
 </style>
 </head>
 <body>
@@ -461,6 +466,15 @@ document.querySelectorAll('[data-persona]').forEach(btn => {
 // Flyout
 const fly = document.getElementById('guideFly');
 let flyAnchor = null, flyTimer = null;
+
+document.getElementById('guideFly').addEventListener('click', e => {
+  const btn = e.target.closest('.flyclose');
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  closeFly();
+});
+
 function closeFly(){
   clearTimeout(flyTimer);
   fly.hidden = true; fly.innerHTML = '';
@@ -492,7 +506,7 @@ function openFly(anchor){
   anchor.setAttribute('aria-expanded','true');
   const name = anchor.querySelector('.t').textContent;
   fly.classList.toggle('cols2', list.length >= 6);
-  fly.innerHTML = '<p class="flyh">' + esc(name) + ' · 共 ' + list.length + ' 篇</p><div class="flylist">' + list.map(cardHTML).join('') + '</div>';
+  fly.innerHTML = '<div class="flytop"><p class="flyh">' + esc(name) + ' · 共 ' + list.length + ' 篇</p><button type="button" class="flyclose" aria-label="關閉">×</button></div><div class="flylist">' + list.map(cardHTML).join('') + '</div>';
   fly.hidden = false;
   placeFly(anchor);
 }
