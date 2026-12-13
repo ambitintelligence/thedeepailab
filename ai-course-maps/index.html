@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 課程地圖總覽</title>
-<meta name="description" content="五張 AI 課程小地圖的總覽：使用說明、入口按鈕，以及可篩選的卡片與大表。深度 AI 研究所整理，非官方。">
+<meta name="description" content="五張 AI 課程小地圖的總覽：使用說明、入口按鈕，以及可篩選的卡片與表格。深度 AI 研究所整理，非官方。">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root{
@@ -56,16 +56,21 @@ h1{font-size:28px;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
 .hero p{margin:0 0 8px;max-width:70em}
 .draftnote{margin:12px 0 0;padding:8px 14px;border:1px dashed #8A6A3A;border-radius:10px;background:#FBF3E3;color:#6B4A12;font-size:14px}
 
-.howto{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
-.howto h2{margin:0 0 8px;font-size:18px}
-.howto ol{margin:0;padding-left:1.3em}
-.howto li{margin:0 0 6px}
+.howto-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 18px}
+.howto-btn{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:700;color:var(--accent-deep);box-shadow:0 1px 0 rgba(34,33,32,.04)}
+.howto-btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.howto-dialog ol{margin:0;padding-left:1.3em}
+.howto-dialog li{margin:0 0 8px}
+.howto-dialog .dbody{padding:18px 20px 20px}
 
+.maps-head{margin:0 0 10px;font-size:18px;font-weight:700}
 .mapgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 28px}
-.mapbtn{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 14px;text-decoration:none;color:var(--ink);min-height:96px;box-shadow:0 1px 0 rgba(34,33,32,.04);transition:border-color .15s, transform .15s}
+.mapbtn{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:16px 14px;text-decoration:none;color:var(--ink);min-height:96px;box-shadow:0 1px 0 rgba(34,33,32,.04);transition:border-color .15s, transform .15s}
 .mapbtn:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none}
+.mapbtn-logo{width:28px;height:28px;object-fit:contain;flex:none;border-radius:6px}
 .mapbtn-name{font-weight:700;font-size:15px;line-height:1.35;color:var(--accent-deep)}
 .mapbtn-count{font-size:13px;color:var(--muted)}
+.mapbtn-text{display:flex;flex-direction:column;gap:4px;min-width:0}
 
 .catalog-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin:0 0 10px}
 .catalog-head h2{margin:0;font-size:20px}
@@ -163,11 +168,17 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
   .guide-fly.cols2 .flylist{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .mapgrid{grid-template-columns:1fr}
+  .maps-head{margin:0 0 8px;font-size:16px}
+  .mapgrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 22px}
+  .mapbtn{align-items:center;justify-content:center;min-height:56px;padding:10px 6px;border-radius:12px}
+  .mapbtn-logo{width:28px;height:28px}
+  .mapbtn-text{display:none}
   .cards{grid-template-columns:1fr}
   h1{font-size:24px}
   .dbody dl{grid-template-columns:1fr}
 }
+
+.foot-privacy{margin-top:6px}
 </style>
 </head>
 <body>
@@ -177,28 +188,36 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
   <span class="eyebrow">個人整理 · 非官方頁面</span>
   <p class="credit">整理：<a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">深度 AI 研究所</a></p>
   <h1>AI 課程地圖總覽</h1>
-  <p>這裡把五張來源地圖收成一個入口：Grok University、Claude Academy、Google AI、Microsoft AI、OpenAI Academy。小地圖各自的欄位與程度維持原樣；總覽另外用共用「用途」方便跨來源比較。</p>
+  <p>這裡把五張來源地圖收成一個入口：Grok University、Claude Academy、Google AI、Microsoft AI、OpenAI Academy。小地圖各自的欄位與程度維持原樣；總覽另外用「用途」方便跨來源比較。</p>
 </header>
 
-<section class="howto" aria-labelledby="howto-title">
-  <h2 id="howto-title">使用說明</h2>
-  <ol>
-    <li>先按下面五個大按鈕，進入各張小地圖；小地圖保留原來的欄位與程度。</li>
-    <li>預設以卡片瀏覽全部課程；同組課程會收成一張組卡（右下「共 X 篇」）。游標移上或點一下組卡，側欄會列出組內全部；點單卡可看官方簡介。</li>
-    <li>要用關鍵字或跨來源用途找課，點篩選標籤：來源地圖、共用用途、程度、內容類型，或搜尋課程名稱。需要逐欄比較時，可切換到「大表」。</li>
-    <li>「原地圖分類」與「程度」保留各小地圖原文；「共用用途」是整理者加的跨圖分類，之後可能調整。</li>
-    <li>可用單卡或詳情的「已上課／星星」記下進度；「進度備份」可匯出或匯入進度碼。總覽上方有情境快捷標籤。</li>
-  </ol>
-</section>
+<div class="howto-bar">
+  <button type="button" class="howto-btn" id="howtoOpenBtn" aria-haspopup="dialog" aria-controls="howtoDialog">使用說明</button>
+</div>
+<dialog class="detail howto-dialog" id="howtoDialog" aria-labelledby="howto-title">
+  <div class="dbody">
+    <div class="dtop">
+      <div><h2 id="howto-title">使用說明</h2></div>
+      <button type="button" class="close" id="howtoClose" aria-label="關閉">×</button>
+    </div>
+    <ol>
+      <li>先按下面五個大按鈕，進入各張小地圖；小地圖保留原來的欄位與程度。</li>
+      <li>預設以卡片瀏覽全部課程；同組課程會收成一張組卡（右下「共 X 篇」）。游標移上或點一下組卡，側欄會列出組內全部；點單卡可看官方簡介。</li>
+      <li>要用關鍵字或跨來源用途找課，點篩選標籤：來源地圖、用途、程度、內容類型，或搜尋課程名稱。需要逐欄比較時，可切換到「表格」。</li>
+      <li>「原地圖分類」與「程度」保留各小地圖原文；「用途」是整理者加的跨圖分類，之後可能調整。</li>
+      <li>可用單卡或詳情的「已上課／星星」記下進度；「進度備份」可匯出或匯入進度碼。總覽上方有情境快捷標籤。</li>
+    </ol>
+  </div>
+</dialog>
 
 <section aria-labelledby="maps-title">
-  <h2 id="maps-title" class="visually-hidden" style="position:absolute;left:-9999px">五張小地圖</h2>
+  <h2 id="maps-title" class="maps-head">課程來源地圖</h2>
   <div class="mapgrid">
-<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/grok-university-map/" target="_blank" rel="noopener"><span class="mapbtn-name">Grok University 課程地圖</span><span class="mapbtn-count">57 項</span></a>
-<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/claude-academy-map/" target="_blank" rel="noopener"><span class="mapbtn-name">Claude Academy 課程地圖</span><span class="mapbtn-count">30 項</span></a>
-<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/google-ai-map/" target="_blank" rel="noopener"><span class="mapbtn-name">Google AI 生態學習地圖</span><span class="mapbtn-count">294 項</span></a>
-<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/" target="_blank" rel="noopener"><span class="mapbtn-name">Microsoft AI 生態學習地圖</span><span class="mapbtn-count">204 項</span></a>
-<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/openai-academy-map/" target="_blank" rel="noopener"><span class="mapbtn-name">OpenAI Academy 課程地圖</span><span class="mapbtn-count">29 項</span></a>
+<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/grok-university-map/" target="_blank" rel="noopener" aria-label="Grok University 課程地圖，57 項"><img class="mapbtn-logo" src="icons/grok.svg" alt="" width="28" height="28"><span class="mapbtn-text"><span class="mapbtn-name">Grok University 課程地圖</span><span class="mapbtn-count">57 項</span></span></a>
+<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/claude-academy-map/" target="_blank" rel="noopener" aria-label="Claude Academy 課程地圖，30 項"><img class="mapbtn-logo" src="icons/claude.svg" alt="" width="28" height="28"><span class="mapbtn-text"><span class="mapbtn-name">Claude Academy 課程地圖</span><span class="mapbtn-count">30 項</span></span></a>
+<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/google-ai-map/" target="_blank" rel="noopener" aria-label="Google AI 生態學習地圖，294 項"><img class="mapbtn-logo" src="icons/google-g.svg" alt="" width="28" height="28"><span class="mapbtn-text"><span class="mapbtn-name">Google AI 生態學習地圖</span><span class="mapbtn-count">294 項</span></span></a>
+<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/" target="_blank" rel="noopener" aria-label="Microsoft AI 生態學習地圖，204 項"><img class="mapbtn-logo" src="icons/microsoft.svg" alt="" width="28" height="28"><span class="mapbtn-text"><span class="mapbtn-name">Microsoft AI 生態學習地圖</span><span class="mapbtn-count">204 項</span></span></a>
+<a class="mapbtn" href="https://ambitintelligence.github.io/thedeepailab/openai-academy-map/" target="_blank" rel="noopener" aria-label="OpenAI Academy 課程地圖，29 項"><img class="mapbtn-logo" src="icons/openai.png" alt="" width="28" height="28"><span class="mapbtn-text"><span class="mapbtn-name">OpenAI Academy 課程地圖</span><span class="mapbtn-count">29 項</span></span></a>
   </div>
 </section>
 
@@ -208,7 +227,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
     <div class="catalog-tools">
       <div class="viewtoggle" role="group" aria-label="顯示方式">
         <button type="button" id="view-cards" aria-pressed="true">卡片</button>
-        <button type="button" id="view-table" aria-pressed="false">大表</button>
+        <button type="button" id="view-table" aria-pressed="false">表格</button>
       </div>
       <span class="countpill" id="count">顯示 614 / 614</span><span class="countpill prog-stats" id="progStats">已上過 0 堂 · 已收藏 0 堂</span>
     </div>
@@ -228,17 +247,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
       <div class="chips" id="chips-source"></div>
     </div>
     <div class="filter-row">
-      <span class="filter-label purpose-help-wrap">共用用途
-        <button type="button" class="purpose-help-btn" id="purposeHelpBtn" aria-expanded="false" aria-controls="purposeHelpPanel" title="共用用途說明">?</button>
-        <div class="purpose-help-panel" id="purposeHelpPanel" role="region" aria-label="共用用途說明">
-          <p><b>認識 AI 基礎</b>先了解 AI 是什麼、能做什麼。</p>
-          <p><b>個人使用</b>日常自己使用 AI。</p>
-          <p><b>工作使用</b>辦公與職能上的 AI 用法。</p>
-          <p><b>教學與組織</b>教學、學校或組織裡的 AI 學習。</p>
-          <p><b>寫程式與開發</b>寫程式、做產品或做代理。</p>
-          <p><b>導入與管理</b>企業導入、管理與治理。</p>
-        </div>
-      </span>
+      <span class="filter-label">用途</span>
       <div class="chips" id="chips-purpose"></div>
     </div>
     <div class="filter-row">
@@ -278,7 +287,7 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
           <th class="prog-th">★</th>
           <th>課程名稱</th>
           <th>來源地圖</th>
-          <th>共用用途</th>
+          <th>用途</th>
           <th>原地圖分類</th>
           <th>程度</th>
           <th>內容類型</th>
@@ -294,8 +303,9 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--rule);display
 <footer>
   <div class="foottext">
     <p>整理：深度 AI 研究所 · <a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱深度 AI 研究所電子報</a></p>
-    <p>資料來源：已發佈的五張小地圖（Grok University、Claude Academy、Google AI、Microsoft AI、OpenAI Academy）及其官方課程頁。整理日期 2026 年 12 月 13 日（香港時間）。名稱保留官方原文。共用用途與欄位劃分是整理者的建議，之後可能調整。</p>
+    <p>資料來源：已發佈的五張小地圖（Grok University、Claude Academy、Google AI、Microsoft AI、OpenAI Academy）及其官方課程頁。整理日期 2026 年 12 月 13 日（香港時間）。名稱保留官方原文。用途與欄位劃分是整理者的建議，之後可能調整。</p>
     <p>這頁是總覽，不是上述機構的官方頁面。小地圖路徑維持不變。</p>
+    <p class="foot-privacy">學習進度與收藏僅存於本機瀏覽器，本站不收集任何個人資料。</p>
   </div>
   <nav class="social social-foot" aria-label="深度 AI 研究所社交媒體"><a href="https://thedeepailab.substack.com/" target="_blank" rel="noopener" aria-label="電子報 Substack" title="電子報 Substack"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a><a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab" title="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a><a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab" title="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a><a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab" title="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a><a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab" title="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a><a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab" title="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a><a href="https://github.com/ambitintelligence/thedeepailab" target="_blank" rel="noopener" aria-label="GitHub 倉庫" title="GitHub 倉庫"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3z"/></svg></a></nav>
 </footer>
@@ -697,18 +707,21 @@ document.getElementById("chips-learn").addEventListener("click", e => {
 });
 document.getElementById("progBackupBtn").addEventListener("click", () => P.openBackupModal());
 (function(){
-  const helpBtn = document.getElementById("purposeHelpBtn");
-  const panel = document.getElementById("purposeHelpPanel");
-  helpBtn.addEventListener("click", e => {
-    e.stopPropagation();
-    const open = panel.classList.toggle("open");
-    helpBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.addEventListener("click", e => {
-    if (!panel.classList.contains("open")) return;
-    if (e.target.closest(".purpose-help-wrap")) return;
-    panel.classList.remove("open"); helpBtn.setAttribute("aria-expanded","false");
-  });
+  const howto = document.getElementById("howtoDialog");
+  const openBtn = document.getElementById("howtoOpenBtn");
+  const closeBtn = document.getElementById("howtoClose");
+  if (!howto || !openBtn || !closeBtn) return;
+  function openHowto(){
+    if (typeof howto.showModal === "function") howto.showModal();
+    else howto.setAttribute("open","");
+  }
+  function closeHowto(){
+    if (typeof howto.close === "function") howto.close();
+    else howto.removeAttribute("open");
+  }
+  openBtn.addEventListener("click", openHowto);
+  closeBtn.addEventListener("click", closeHowto);
+  howto.addEventListener("click", e => { if (e.target === howto) closeHowto(); });
 })();
 function hubFlyState(){
   const panel = document.getElementById("guideFly");

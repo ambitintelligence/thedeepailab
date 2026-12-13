@@ -394,7 +394,7 @@
     function refreshExport() {
       var c = counts();
       document.getElementById("progBackupSum").textContent =
-        "本機已上課 " + c.completed + " 堂 · 已收藏 " + c.bookmarked + " 堂。資料只存在這個瀏覽器。";
+        "進度與收藏紀錄僅儲存在你目前使用的瀏覽器本機中（本站不會收集或上傳你的個人資料）。若清除瀏覽器資料或更換裝置，建議先匯出進度碼備份。";
       document.getElementById("progExportCode").value = toProgressCode();
       document.getElementById("progExportMsg").textContent = "";
       document.getElementById("progImportMsg").textContent = "";
