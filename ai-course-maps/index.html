@@ -604,7 +604,7 @@ function onChip(e){
   const key = btn.dataset.key;
   const val = btn.dataset.value;
   state[key] = state[key] === val ? "" : val;
-  if (state.preset) {
+  if (state.preset && state.preset !== "agent") {
     state.preset = "";
     document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed","false"));
   }
@@ -666,25 +666,32 @@ document.addEventListener("keydown", e => {
 
 function applyPreset(name){
   if (state.preset === name) {
-    state.preset=""; state.purpose=""; state.level=""; state.learn="all";
+    state.preset="";
+    if (name !== "agent") { state.purpose=""; state.level=""; state.learn="all"; }
     document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed","false"));
-    document.querySelectorAll("#chips-learn .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.value==="all"?"true":"false"));
+    if (name !== "agent") document.querySelectorAll("#chips-learn .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.value==="all"?"true":"false"));
+    render(); return;
+  }
+  document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset===name?"true":"false"));
+  if (name==="agent"){
+    state.preset = "agent";
     render(); return;
   }
   state.preset = name; state.source=""; state.type=""; state.q=""; fQ.value="";
-  document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed", b.dataset.preset===name?"true":"false"));
   if (name==="zero"){ state.purpose="認識 AI 基礎"; state.level="入門"; state.learn="all"; }
   else if (name==="work"){ state.purpose="工作使用"; state.level=""; state.learn="all"; }
   else if (name==="personal"){ state.purpose="個人使用"; state.level=""; state.learn="all"; }
-  else if (name==="agent"){ state.purpose=""; state.level=""; state.learn="all"; }
   document.querySelectorAll("#chips-learn .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.value==="all"?"true":"false"));
   render();
 }
 document.querySelectorAll(".prog-preset").forEach(btn => btn.addEventListener("click", () => applyPreset(btn.dataset.preset)));
 document.getElementById("chips-learn").addEventListener("click", e => {
   const btn = e.target.closest(".chip"); if (!btn) return;
-  state.learn = btn.dataset.value; state.preset="";
-  document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed","false"));
+  state.learn = btn.dataset.value;
+  if (state.preset !== "agent") {
+    state.preset="";
+    document.querySelectorAll(".prog-preset").forEach(b => b.setAttribute("aria-pressed","false"));
+  }
   document.querySelectorAll("#chips-learn .chip").forEach(b => b.setAttribute("aria-pressed", b===btn?"true":"false"));
   render();
 });
