@@ -1,0 +1,33 @@
+# 深度 AI 研究所（The Deep AI Lab）
+
+> 企業 AI 應用知識庫｜專為不懂編程的行銷與營運夥伴設計。提供免程式碼（No-Code）AI 工具實戰文章、工作流 SOP、提示詞結構與五大官方 AI 課程地圖。
+
+最後更新：2026-12-19（香港時間）。課程地圖為個人整理，非各官方機構正式頁面。
+
+## 主要入口
+
+- [深度 AI 研究所首頁](https://ambitintelligence.github.io/thedeepailab/): 資源總入口，整合五大官方 AI 課程地圖與文章搜尋。
+- [文章目錄](https://ambitintelligence.github.io/thedeepailab/posts/): 28 篇自動同步的 Substack 實戰文章永久存檔，支援關鍵字與主題篩選。
+- [Substack 電子報](https://thedeepailab.substack.com/): 每週 1～2 篇企業 AI 應用深度長文。
+
+## 五大官方 AI 課程地圖（共 633 項學習內容）
+
+- [AI 課程地圖總覽（633 項）](https://ambitintelligence.github.io/thedeepailab/ai-course-maps/): 跨平台整合五張來源地圖，支援用途分類、零基礎入門捷徑、卡片與大表切換，及免註冊本機學習進度記錄。
+- [Grok University 課程地圖（69 項）](https://ambitintelligence.github.io/thedeepailab/grok-university-map/): 整合 Grok University 22 項課程與 Grok Bot Guides 47 篇實戰指南（不含證書頁）。
+- [Claude Academy 課程地圖（30 項）](https://ambitintelligence.github.io/thedeepailab/claude-academy-map/): 整理 Claude Academy 30 門官方課程（不含 tutorials）。
+- [Google AI 生態學習地圖（297 項）](https://ambitintelligence.github.io/thedeepailab/google-ai-map/): 涵蓋 Google Skills、Grow with Google、Codelabs、GitHub Cookbook 與 Antigravity Learn。
+- [Microsoft AI 生態學習地圖（208 項）](https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/): 涵蓋 Microsoft Copilot、AI／ML／資料科學入門路徑與 AI-For-Beginners 補充課（X1–X4）。
+- [OpenAI Academy 課程地圖（29 項）](https://ambitintelligence.github.io/thedeepailab/openai-academy-map/): 整理 OpenAI Academy 課程目錄的 29 項課程與路徑子項。
+
+## 索引與中繼資料
+
+- [Sitemap](https://ambitintelligence.github.io/thedeepailab/sitemap.xml)
+- [GitHub Repository](https://github.com/ambitintelligence/thedeepailab)
+
+## 官方社群
+
+- Telegram: https://t.me/thedeepailab
+- X: https://x.com/thedeepailab
+- Threads: https://www.threads.com/@deepai.lab
+- Instagram: https://www.instagram.com/deepai.lab/
+- Facebook: https://www.facebook.com/deepai.lab/

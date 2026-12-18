@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/badge/Substack-%E5%85%8D%E8%B2%BB%E8%A8%82%E9%96%B1%E9%9B%BB%E5%AD%90%E5%A0%B1-FF6719?style=for-the-badge&logo=substack&logoColor=white" alt="訂閱 Substack 電子報" />
   </a>
   <a href="https://ambitintelligence.github.io/thedeepailab/">
-    <img src="https://img.shields.io/badge/GitHub%20Pages-%E7%B7%9A%E4%B8%8A%E6%96%87%E7%AB%A0%E5%AD%98%E6%AA%94-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages 文章存檔" />
+    <img src="https://img.shields.io/badge/GitHub%20Pages-%E8%B3%87%E6%BA%90%E7%B8%BD%E5%85%A5%E5%8F%A3-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages 資源總入口" />
   </a>
   <a href="https://ambitintelligence.github.io/thedeepailab/ai-course-maps/">
     <img src="https://img.shields.io/badge/AI%20%E8%AA%B2%E7%A8%8B%E5%9C%B0%E5%9C%96-%E7%B8%BD%E8%A6%BD-D1500A?style=for-the-badge" alt="AI 課程地圖總覽" />
@@ -73,7 +73,7 @@
 - `2026-11-27` · [**Grok Bot 只當聊天框用？做到這 12 個進階技巧，讓它像經理人一樣調度工作**](https://thedeepailab.substack.com/p/grok-bot-12-advanced-techniques)
 <!-- LATEST_POSTS_END -->
 
-> 📖 想看完整歷史文章？前往 [**Substack 電子報主頁**](https://thedeepailab.substack.com/) 或瀏覽 [**GitHub Pages 永久文章存檔站**](https://ambitintelligence.github.io/thedeepailab/)。
+> 📖 想看完整歷史文章？前往 [**Substack 電子報主頁**](https://thedeepailab.substack.com/) 或瀏覽 [**GitHub Pages 文章目錄**](https://ambitintelligence.github.io/thedeepailab/posts/) 或 [**資源總入口首頁**](https://ambitintelligence.github.io/thedeepailab/)。
 
 ---
 
@@ -81,14 +81,14 @@
 
 這個 GitHub Repository 不只是電子報的永久文章存檔庫，也會陸續開放更多實戰資源：
 
-- [x] <strong>[AI 課程地圖總覽](https://ambitintelligence.github.io/thedeepailab/ai-course-maps/)</strong>：想學 AI，卻不知道先看哪一張地圖？這頁把下面五張課程地圖收成一個入口。你可以先看簡短的使用說明，再按大按鈕進入其中一張小地圖；也可以在同一頁用卡片瀏覽全部 614 項，並按來源、共用用途、程度或內容類型篩選。需要逐欄比較時，可以切換到大表。
+- [x] <strong>[AI 課程地圖總覽](https://ambitintelligence.github.io/thedeepailab/ai-course-maps/)</strong>：想學 AI，卻不知道先看哪一張地圖？這頁把下面五張課程地圖收成一個入口。你可以先看簡短的使用說明，再按大按鈕進入其中一張小地圖；也可以在同一頁用卡片瀏覽全部 633 項，並按來源、共用用途、程度或內容類型篩選。需要逐欄比較時，可以切換到大表。
   - 預設是卡片。同一組有兩項或以上會收成一張組卡，右下角寫「共 X 篇」。把滑鼠移上去，會向旁邊展開並列出這一組的全部內容；手機上則點一下展開。點單卡可以看官方簡介和官方頁面連結。
   - 共用用途分成六類：認識 AI 基礎、個人使用、工作使用、教學與組織、寫程式與開發、導入與管理。各小地圖自己的欄位和程度維持原樣。
   - 這是深度 AI 研究所的個人整理，不是上述機構的官方頁面。
-  - <strong>[Grok University 課程地圖](https://ambitintelligence.github.io/thedeepailab/grok-university-map/)</strong>：想學 Grok，卻不知道從哪一項開始？這張地圖把 [Grok University](https://learn.grok.com/) 目前的 22 項內容，以及 [Grok Bot Guides](https://grok.com/guides/bot) 的 35 篇實戰指南，按「你是哪一種人」和「先看哪一項」排好。橫向分成五欄：AI 基礎、Grok Bot 一般使用、職能應用、開發者、管理員。
+  - <strong>[Grok University 課程地圖](https://ambitintelligence.github.io/thedeepailab/grok-university-map/)</strong>：想學 Grok，卻不知道從哪一項開始？這張地圖把 [Grok University](https://learn.grok.com/) 目前的 22 項內容，以及 [Grok Bot Guides](https://grok.com/guides/bot) 的 47 篇實戰指南，按「你是哪一種人」和「先看哪一項」排好。橫向分成五欄：AI 基礎、Grok Bot 一般使用、職能應用、開發者、管理員。
   - <strong>[Claude Academy 課程地圖](https://ambitintelligence.github.io/thedeepailab/claude-academy-map/)</strong>：整理 Claude Academy 的 30 門課程，按使用情境和程度排列。
-  - <strong>[Google AI 生態學習地圖](https://ambitintelligence.github.io/thedeepailab/google-ai-map/)</strong>：整理 Google AI 生態的學習內容，共 294 項，包括 Gemini、Antigravity 和其他相關教材。
-  - <strong>[Microsoft AI 生態學習地圖](https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/)</strong>：整理 Microsoft AI 生態的學習內容，共 204 項，包括 AI 基礎、生成式 AI、AI 代理、工具連接和用 AI 寫程式。
+  - <strong>[Google AI 生態學習地圖](https://ambitintelligence.github.io/thedeepailab/google-ai-map/)</strong>：整理 Google AI 生態的學習內容，共 297 項，包括 Gemini、Antigravity 和其他相關教材。
+  - <strong>[Microsoft AI 生態學習地圖](https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/)</strong>：整理 Microsoft AI 生態的學習內容，共 208 項，包括 AI 基礎、生成式 AI、AI 代理、工具連接和用 AI 寫程式。
   - <strong>[OpenAI Academy 課程地圖](https://ambitintelligence.github.io/thedeepailab/openai-academy-map/)</strong>：整理 OpenAI Academy 課程目錄的 17 項內容，其中 14 項是課程，3 項是新功能學習路徑。路徑裡的短課會逐項列出，所以地圖上共 29 項。
 - [ ] **即插即用 Skills 技能包**：收錄文章示範的品牌語氣、內容改寫與營運 SOP Skills，下載即可匯入使用
 - [ ] **行銷與營運 Prompt 範本庫**：經過實戰驗證的商業提示詞結構與模組化範本
@@ -111,7 +111,7 @@
 | <img src="https://img.shields.io/badge/Threads-000000?style=flat-square&logo=threads&logoColor=white" alt="Threads" /> | [**@deepai.lab**](https://www.threads.com/@deepai.lab) | **日常交流**：行銷營運視角的 AI 思考、快速技巧與互動問答 |
 | <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram" /> | [**@deepai.lab**](https://www.instagram.com/deepai.lab/) | **圖文懶人包**：將複雜工作流整理成好吸收的視覺重點卡片 |
 | <img src="https://img.shields.io/badge/Facebook-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /> | [**deepai.lab**](https://www.facebook.com/deepai.lab/) | **社群專頁**：精選文章重點導讀與企業 AI 應用案例討論 |
-| <img src="https://img.shields.io/badge/GitHub%20Pages-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" /> | [**文章存檔站**](https://ambitintelligence.github.io/thedeepailab/) | **永久存檔**：由 GitHub Actions 每 6 小時自動同步的文章索引 |
+| <img src="https://img.shields.io/badge/GitHub%20Pages-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" /> | [**文章目錄**](https://ambitintelligence.github.io/thedeepailab/posts/) | **永久存檔**：由 GitHub Actions 每 6 小時自動同步的文章索引 |
 | <img src="https://img.shields.io/badge/AI%20%E8%AA%B2%E7%A8%8B%E5%9C%B0%E5%9C%96-D1500A?style=flat-square" alt="AI 課程地圖總覽" /> | <strong>[課程地圖總覽](https://ambitintelligence.github.io/thedeepailab/ai-course-maps/)</strong> | <strong>選課導覽</strong>：從總覽進入 Grok University、Claude Academy、Google AI、Microsoft AI 和 OpenAI Academy 五張課程地圖，也可以在同一頁篩選全部課程 |
 
 ---
@@ -121,7 +121,10 @@
 ```text
 .
 ├── README.md                 # 深度 AI 研究所門面與訂閱導覽（本頁）
-├── index.html                # GitHub Pages 永久文章存檔首頁
+├── index.html                # GitHub Pages 資源總入口首頁
+├── sitemap.xml               # 搜尋引擎 Sitemap
+├── llms.txt                  # AI 搜尋引擎（GEO）結構化導覽
+├── sync_state.json           # Substack 文章同步狀態紀錄
 ├── posts/                    # 自動同步的 Substack 文章 HTML 存檔
 ├── ai-course-maps/           # AI 課程地圖總覽
 ├── grok-university-map/      # Grok University 課程地圖的網頁檔案（含 Grok Bot Guides）
@@ -130,6 +133,7 @@
 ├── microsoft-ai-map/         # Microsoft AI 生態學習地圖
 ├── openai-academy-map/       # OpenAI Academy 課程地圖
 ├── sync.py                   # Substack RSS 自動同步腳本
+├── scripts/check_maps.py     # 低 token 本機稽核與 GEO/SEO 檢查腳本
 └── .github/workflows/sync.yml # 每 6 小時自動執行同步的 GitHub Actions
 ```
 
