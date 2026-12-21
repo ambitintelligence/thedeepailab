@@ -66,11 +66,11 @@
 ## 🆕 最新電子報文章
 
 <!-- LATEST_POSTS_START -->
+- `2026-12-21` · [**套用正確思維模式，讓自動化產生真正意義**](https://thedeepailab.substack.com/p/let-automation-be-meaningful)
 - `2026-12-18` · [**SpaceXSI 內部心得公開：五個 Grok Bot 分擔會計部工作**](https://thedeepailab.substack.com/p/how-spacexsi-build-grok-bot-accounting)
 - `2026-12-14` · [**經營社群不用再打五份工：建立你的 Agent 團隊**](https://thedeepailab.substack.com/p/agent-social-media-team-grok-bot)
 - `2026-12-11` · [**Google Antigravity 2.0 知識工作模式入門：讓 AI 直接進駐電腦辦公**](https://thedeepailab.substack.com/p/google-antigravity-for-knowledge-work)
 - `2026-12-04` · [**換 AI 代理不用重講一遍：把 Notion 設成跨 Agent 共享記憶層**](https://thedeepailab.substack.com/p/notion-ai-agent-shared-memory)
-- `2026-11-27` · [**Grok Bot 只當聊天框用？做到這 12 個進階技巧，讓它像經理人一樣調度工作**](https://thedeepailab.substack.com/p/grok-bot-12-advanced-techniques)
 <!-- LATEST_POSTS_END -->
 
 > 📖 想看完整歷史文章？前往 [**Substack 電子報主頁**](https://thedeepailab.substack.com/) 或瀏覽 [**GitHub Pages 文章目錄**](https://ambitintelligence.github.io/thedeepailab/posts/) 或 [**資源總入口首頁**](https://ambitintelligence.github.io/thedeepailab/)。
