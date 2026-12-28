@@ -208,8 +208,8 @@
     var star = isBookmarked(url);
     // Use span[role=button] so controls can sit inside card <button> without invalid nested buttons
     return '<span class="prog-ctrls" data-prog-url="' + esc(id) + '">'
-      + '<span role="button" tabindex="0" class="prog-check' + (done ? " is-on" : "") + '" data-prog="done" data-url="' + esc(url) + '" title="標記已上" aria-label="標記已上" aria-pressed="' + (done ? "true" : "false") + '">'
-      + (done ? "✓ 已上" : "未上") + "</span>"
+      + '<span role="button" tabindex="0" class="prog-check' + (done ? " is-on" : "") + '" data-prog="done" data-url="' + esc(url) + '" title="標記已完成" aria-label="標記已完成" aria-pressed="' + (done ? "true" : "false") + '">'
+      + (done ? "✓ 已完成" : "未完成") + "</span>"
       + '<span role="button" tabindex="0" class="prog-star' + (star ? " is-on" : "") + '" data-prog="star" data-url="' + esc(url) + '" title="星星收藏" aria-label="星星收藏" aria-pressed="' + (star ? "true" : "false") + '">'
       + (star ? "★" : "☆") + "</span>"
       + "</span>";
@@ -219,7 +219,7 @@
     var st = groupStats(urls);
     if (!st.total) return "";
     return '<span class="prog-group-meta">'
-      + '<span class="prog-group-done">已上 ' + st.done + "/" + st.total + "</span>"
+      + '<span class="prog-group-done">已完成 ' + st.done + "/" + st.total + "</span>"
       + (st.starred ? '<span class="prog-group-star" title="組內有收藏">★</span>' : "")
       + "</span>";
   }
@@ -233,7 +233,7 @@
     var done = isCompleted(url);
     var star = isBookmarked(url);
     return '<button type="button" class="prog-detail-done' + (done ? " is-on" : "") + '" data-prog="done" data-url="' + esc(url) + '">'
-      + (done ? "✓ 已上課" : "標記已上課") + "</button>"
+      + (done ? "✓ 已完成" : "標記已完成") + "</button>"
       + '<button type="button" class="prog-detail-star' + (star ? " is-on" : "") + '" data-prog="star" data-url="' + esc(url) + '" title="星星收藏" aria-label="星星收藏">'
       + (star ? "★ 已收藏" : "☆ 收藏") + "</button>";
   }
@@ -247,8 +247,8 @@
       var on = isCompleted(url);
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      if (btn.classList.contains("prog-detail-done")) btn.textContent = on ? "✓ 已上課" : "標記已上課";
-      else if (btn.classList.contains("prog-check")) btn.textContent = on ? "✓ 已上" : "未上";
+      if (btn.classList.contains("prog-detail-done")) btn.textContent = on ? "✓ 已完成" : "標記已完成";
+      else if (btn.classList.contains("prog-check")) btn.textContent = on ? "✓ 已完成" : "未完成";
     });
     scope.querySelectorAll('[data-prog="star"]').forEach(function (btn) {
       var url = btn.getAttribute("data-url");
@@ -439,7 +439,7 @@
         var payload = fromProgressCode(text);
         var r = mergeImport(payload);
         refreshExport();
-        msg.textContent = "匯入完成：新增加已上課 " + r.addedCompleted + " 筆、收藏 " + r.addedBookmarked + " 筆。現有已上課 " + r.completed + "、收藏 " + r.bookmarked + "。";
+        msg.textContent = "匯入完成：新增加已完成 " + r.addedCompleted + " 筆、收藏 " + r.addedBookmarked + " 筆。現有已完成 " + r.completed + "、收藏 " + r.bookmarked + "。";
       } catch (err) {
         msg.classList.add("err");
         msg.textContent = "無法匯入：內容無效。本機進度未被改動。";
@@ -476,7 +476,7 @@
 
   function statsText() {
     var c = counts();
-    return "已上過 " + c.completed + " 堂 · 已收藏 " + c.bookmarked + " 堂";
+    return "已完成 " + c.completed + " 項 · 已收藏 " + c.bookmarked + " 項";
   }
 
   // Cross-tab sync
