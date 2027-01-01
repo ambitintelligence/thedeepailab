@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>深度 AI 研究所｜企業 AI 應用知識庫</title>
-<meta name="description" content="深度 AI 研究所：企業 AI 應用知識庫。整合 653 項五大官方 AI 課程地圖與 30 篇實戰文章存檔，專為行銷與營運人員整理。">
+<meta name="description" content="深度 AI 研究所：企業 AI 應用知識庫。整合 653 項五大官方 AI 課程地圖與實戰文章存檔，專為行銷與營運人員整理。">
 <link rel="canonical" href="https://ambitintelligence.github.io/thedeepailab/">
 <link rel="alternate" type="text/plain" href="./llms.txt" title="LLMs.txt">
 <meta property="og:title" content="深度 AI 研究所｜企業 AI 應用知識庫">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="深度 AI 研究所 The Deep AI Lab">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ambitintelligence.github.io/thedeepailab/ai-course-maps/og-cover.png">
-
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"深度 AI 研究所","url":"https://ambitintelligence.github.io/thedeepailab/"},{"@type":"WebSite","name":"深度 AI 研究所","url":"https://ambitintelligence.github.io/thedeepailab/"},{"@type":"CollectionPage","name":"企業 AI 應用知識庫","url":"https://ambitintelligence.github.io/thedeepailab/","isPartOf":{"@type":"WebSite","name":"深度 AI 研究所"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -250,26 +250,25 @@
   }
   .course-open:hover{color:var(--burnt);text-decoration:underline}
   .course-open:focus-visible{outline:3px solid var(--burnt);outline-offset:2px;border-radius:4px}
-  /* preview rows: same height in all three cards — title reserves two
-     lines and clamps with an ellipsis, meta stays on one line */
-  .path .course-open{
-    font-size:16px;padding-right:30px;
+  /* preview titles take their natural height: a short name occupies
+     one line with no reserved blank line under it, a long name clamps
+     at two lines with an ellipsis, and the meta line follows straight
+     after. The clamp sits on an inner span, not the button, so the
+     title stays top-aligned with the icon beside it. The three cards
+     stay equal height through the grid stretch, and each card is a
+     flex column with the button pushed to the bottom (margin-top:auto
+     on .path-btn), so the buttons line up however tall each preview
+     list is. */
+  .path .course-open{font-size:16px;padding-right:30px}
+  .path .course-open .clamp{
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    min-height:calc(1.45em * 2);
   }
   .path .marks{position:absolute;right:0;top:3px;margin:0}
-  @media (min-width:901px){
-    .path .preview-note{min-height:calc(1.55em * 2)}
-  }
   /* narrower three-column widths: intro and count pill can wrap to two
      lines in some cards, so reserve two lines in all three */
   @media (min-width:901px) and (max-width:1150px){
     .path .who{min-height:calc(1.55em * 2)}
     .path .path-count{min-height:52px}
-  }
-  /* single column: no reserved blank lines */
-  @media (max-width:900px){
-    .path .course-open{min-height:0}
   }
   .marks{display:inline-flex;gap:6px;margin-left:8px;vertical-align:2px}
   .marks:empty{display:none}
@@ -278,6 +277,29 @@
     background:var(--orange-soft);color:var(--burnt);font-size:11.5px;font-weight:700;
     padding:1px 9px;border-radius:999px;white-space:nowrap;
   }
+  /* source platform icon before homepage path course names, in the
+     previews and the expanded lists: the same five icons as the
+     course overview, in a fixed small box so the title wraps beside
+     it instead of under it, aligned with the first text line */
+  .course-name{display:flex;align-items:flex-start;gap:7px;min-width:0}
+  .course-name .course-open{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  /* icon box is exactly one title line tall (16px x 1.45) with the
+     18px glyph centred in it, so icon and first line share a centre
+     whether the title takes one line or two */
+  .course-name .path-ico{width:18px;height:1.45em}
+  .course-name .path-ico svg,.course-name .path-ico img{
+    width:18px;height:18px;flex:0 0 auto;
+  }
+  .course-list .course-name .marks{margin:2px 0 0}
+  .course-list .first-badge{margin:3px 0 0;flex:0 0 auto}
+  /* same icon before the course detail card title, slightly larger */
+  #course-dialog-title{display:flex;align-items:flex-start;gap:9px}
+  /* same first-line centring at the dialog title size (23px x 1.4) */
+  #course-dialog-title .path-ico{width:22px;height:1.4em}
+  #course-dialog-title .path-ico svg,#course-dialog-title .path-ico img{
+    width:22px;height:22px;flex:0 0 auto;
+  }
+  .dialog-title-text{min-width:0;overflow-wrap:anywhere}
 
   /* course detail pop-up card */
   .course-dialog{
@@ -310,7 +332,12 @@
     background:var(--cream-2);color:var(--ink-2);font-size:12.5px;font-weight:700;
     padding:4px 12px;border-radius:999px;
   }
-  .dialog-tag.purpose{background:var(--orange);color:#fff}
+  /* purpose tag uses the same live-map category colours (--pbg/--pink,
+     set per course in openCourse) as the card edge and purpose pill */
+  .dialog-tag.purpose{background:var(--pbg,var(--orange-soft));color:var(--pink,var(--burnt))}
+  /* daily-work subcategory tag: same six colours as the filter pills
+     and course cards (--sbg/--sink set per subcategory in JS) */
+  .dialog-tag.subcat{background:var(--sbg,var(--cream-2));color:var(--sink,var(--ink-2))}
   .dialog-desc{margin:0 0 16px;font-size:15px;color:var(--ink-2);line-height:1.7}
   .dialog-desc:empty{display:none}
   .dialog-meta{
@@ -369,6 +396,12 @@
     padding:22px 18px;text-decoration:none;display:block;
   }
   .map:hover{border-color:var(--orange);background:var(--card-hover)}
+  /* icon + count + unit: count and unit share a baseline, the icon
+     centres against the count line instead of riding on the baseline */
+  .count-row{display:flex;align-items:baseline}
+  .count-row .src-ico{align-self:center;margin-right:9px}
+  .count-row .unit{margin-left:4px}
+  .map .src-ico{width:26px;height:26px}
   .map .count{font-size:34px;font-weight:900;line-height:1;color:var(--burnt)}
   .map .unit{font-size:14px;font-weight:700;color:var(--burnt)}
   .map h3{margin:10px 0 2px;font-size:16px;font-weight:700;line-height:1.4}
@@ -498,6 +531,564 @@
     padding:3px 14px;font-weight:700;color:var(--burnt);
   }
 
+
+  /* ---------- page switch ---------- */
+  .page-switch{
+    background:var(--cream-2);border-bottom:1px solid var(--line);
+  }
+  .page-switch-in{
+    max-width:1180px;margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .page-switch .switch-label{font-size:14px;font-weight:700;color:var(--ink-2)}
+  .switch-group{
+    display:inline-flex;background:var(--card);border:1.5px solid var(--line);
+    border-radius:999px;padding:4px;gap:4px;
+  }
+  .switch-btn{
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    background:transparent;color:var(--ink-2);border:none;border-radius:999px;
+    padding:9px 22px;min-height:44px;
+  }
+  .switch-btn[aria-pressed="true"]{background:var(--burnt);color:#fff}
+  .switch-btn:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .page[hidden]{display:none}
+
+  /* ---------- course overview ---------- */
+  .ov-head{padding:44px 0 8px}
+  .ov-head h1{font-size:clamp(32px,4.4vw,46px);font-weight:900;line-height:1.2;margin:16px 0 10px}
+  .ov-head h1 .hl{color:var(--burnt)}
+  .ov-head .lede{font-size:17px;color:var(--ink-2);margin:0;max-width:44em}
+  .ov-sources{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:26px 0 6px}
+  .ov-source{
+    font:inherit;text-align:left;cursor:pointer;
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:18px;
+  }
+  .ov-source:hover{border-color:var(--orange)}
+  .ov-source[aria-pressed="true"]{border-color:var(--burnt);background:var(--orange-soft)}
+  .ov-source:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .ov-source .count{font-size:30px;font-weight:900;line-height:1;color:var(--burnt)}
+  .ov-source .unit{font-size:14px;font-weight:700;color:var(--burnt)}
+  .ov-source .name{display:block;margin-top:8px;font-size:15.5px;font-weight:700;line-height:1.4}
+  .ov-source .hint{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
+
+  .filter-panel{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:22px;margin:22px 0 8px;
+  }
+  .ov-search{position:relative;margin-bottom:20px}
+  .ov-search input{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);
+    background:var(--cream);border:2px solid var(--line);border-radius:999px;
+    padding:13px 48px 13px 22px;min-height:52px;outline:none;
+  }
+  .ov-search input:focus{border-color:var(--orange)}
+  .ov-search input::-webkit-search-cancel-button{display:none}
+  .filter-group{margin-bottom:18px}
+  .filter-group:last-child{margin-bottom:0}
+  .filter-group h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--burnt)}
+  .filter-group .group-note{font-weight:500;color:var(--ink-2);font-size:13px;margin-left:8px}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap}
+  .fpill{
+    font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+    background:var(--cream);color:var(--ink-2);
+    border:1.5px solid var(--line);border-radius:999px;
+    padding:9px 18px;min-height:42px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .fpill .n{font-size:12.5px;font-weight:700;color:var(--burnt)}
+  .fpill:hover{border-color:var(--orange);color:var(--burnt)}
+  .fpill[aria-pressed="true"]{background:var(--burnt);border-color:var(--burnt);color:#fff}
+  .fpill[aria-pressed="true"] .n{color:var(--orange-soft)}
+  .fpill:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .fpill.quick{background:transparent;border:1.5px dashed var(--orange);color:var(--burnt)}
+  .fpill.quick:hover{background:var(--orange-soft)}
+  .fpill.quick[aria-pressed="true"]{background:var(--orange);border:1.5px solid var(--orange);color:#fff}
+  .subcat-box{
+    background:var(--cream);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;margin:-4px 0 18px;
+  }
+  .subcat-box[hidden]{display:none}
+  .subcat-box h3{margin:0 0 10px;font-size:15px;font-weight:800;color:var(--burnt)}
+  .subcat-box .fpill{background:var(--card)}
+  .subcat-box .fpill[aria-pressed="true"]{background:var(--burnt)}
+  /* six daily-work subcategories, one muted colour each (light ground,
+     dark ink) to sit with the purpose colours and the warm cream /
+     orange brand: dusty blue, raspberry, violet, teal, olive, golden
+     brown. Unselected is the light tint; selected fills solid with the
+     ink colour, white text and a tick, so the state reads at a glance. */
+  .fpill.subcat{
+    background:var(--sbg);color:var(--sink);
+    border-color:var(--sink);
+    border-color:color-mix(in srgb,var(--sink) 45%,transparent);
+  }
+  .fpill.subcat .n{color:var(--sink);opacity:.75}
+  .fpill.subcat:hover{
+    color:var(--sink);border-color:var(--sink);
+    box-shadow:inset 0 0 0 1px var(--sink);
+  }
+  .fpill.subcat[aria-pressed="true"]{
+    background:var(--sink);border-color:var(--sink);color:#fff;
+    box-shadow:inset 0 0 0 1px var(--sink);
+  }
+  .fpill.subcat[aria-pressed="true"]::before{content:"✓";font-weight:900}
+  .fpill.subcat[aria-pressed="true"] .n{color:#fff;opacity:.85}
+  .advanced-toggle{
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;width:100%;
+    background:transparent;color:var(--burnt);border:2px solid var(--burnt);
+    border-radius:999px;padding:11px 22px;min-height:48px;margin-top:4px;
+  }
+  .advanced-toggle:hover{background:var(--orange-soft)}
+  .advanced-toggle:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .advanced-box{margin-top:20px}
+  .advanced-box[hidden]{display:none}
+
+  /* 清除篩選 sits beside the search box and 進度備份 beside the
+     progress totals, the same entries as on the live course map */
+  .ov-search-row{display:flex;gap:10px;align-items:stretch;margin-bottom:20px}
+  .ov-search-row .ov-search{flex:1 1 auto;min-width:0;margin-bottom:0}
+  .clear-filters-btn{
+    font:inherit;font-weight:800;font-size:15px;cursor:pointer;flex:0 0 auto;
+    background:transparent;color:var(--burnt);border:2px solid var(--burnt);
+    border-radius:999px;padding:11px 22px;min-height:52px;white-space:nowrap;
+  }
+  .clear-filters-btn:hover{background:var(--orange-soft)}
+  .clear-filters-btn[data-active="true"]{background:var(--burnt);color:#fff}
+  .clear-filters-btn[data-active="true"]:hover{background:var(--orange);border-color:var(--orange)}
+  .clear-filters-btn:focus-visible,.backup-btn:focus-visible,
+  .backup-actions button:focus-visible,.backup-actions label:focus-within{
+    outline:3px solid var(--burnt);outline-offset:2px;
+  }
+  .backup-btn{
+    font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
+    background:var(--card);color:var(--burnt);border:2px solid var(--burnt);
+    border-radius:999px;padding:9px 20px;min-height:44px;white-space:nowrap;
+  }
+  .backup-btn:hover{background:var(--orange-soft)}
+  .backup-sum{margin:0 0 16px;font-size:14.5px;color:var(--ink-2);line-height:1.7}
+  .backup-sum b{color:var(--burnt)}
+  .backup-sec{
+    background:var(--cream);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;margin:0 0 14px;
+  }
+  .backup-sec:last-child{margin-bottom:0}
+  .backup-sec h4{margin:0 0 6px;font-size:16px;font-weight:800;color:var(--burnt)}
+  .backup-sec p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+  .backup-sec textarea{
+    width:100%;min-height:76px;resize:vertical;
+    font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--ink);background:var(--card);
+    border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+  }
+  .backup-sec textarea:focus{border-color:var(--orange);outline:none}
+  .backup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .backup-actions button,.backup-actions label{
+    font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
+    background:transparent;color:var(--burnt);border:2px solid var(--burnt);
+    border-radius:999px;padding:10px 20px;min-height:46px;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .backup-actions button:hover,.backup-actions label:hover{background:var(--orange-soft)}
+  .backup-actions .primary{background:var(--burnt);color:#fff}
+  .backup-actions .primary:hover{background:var(--orange);border-color:var(--orange)}
+  .backup-msg{margin:10px 0 0 !important;font-weight:700;color:var(--burnt) !important}
+  .backup-msg:empty{display:none}
+  .backup-msg.err{color:#a13d2d !important}
+  @media (max-width:560px){
+    .clear-filters-btn{padding:11px 16px;font-size:14.5px}
+    .backup-actions button,.backup-actions label{width:100%}
+    .backup-sec{padding:14px}
+    .backup-sec textarea{min-height:60px}
+  }
+
+  .ov-toolbar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin:22px 0 14px;
+  }
+  .ov-count{font-size:15.5px;font-weight:500;color:var(--ink-2)}
+  .ov-count b{color:var(--burnt);font-size:17px}
+  .ov-tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ov-tools label{font-size:14px;font-weight:700;color:var(--ink-2)}
+  .ov-tools select{
+    font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:9px 16px;min-height:44px;cursor:pointer;
+  }
+  .view-group{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+  .view-btn{
+    font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;
+    background:transparent;color:var(--ink-2);border:none;border-radius:999px;
+    padding:8px 18px;min-height:40px;
+  }
+  .view-btn[aria-pressed="true"]{background:var(--burnt);color:#fff}
+  .view-btn:focus-visible,.ov-tools select:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+
+  .selected-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+  .selected-row[hidden]{display:none}
+  .selected-row .sel-label{font-size:14px;font-weight:700;color:var(--ink-2)}
+  .sel-tag{
+    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    background:var(--orange-soft);color:var(--burnt);
+    border:1.5px solid var(--orange);border-radius:999px;
+    padding:7px 14px;min-height:38px;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .sel-tag:hover{background:var(--cream-2)}
+  /* selected subcategory keeps its own colour, same as its filter pill */
+  .sel-tag.subcat{background:var(--sbg);color:var(--sink);border-color:var(--sink)}
+  .sel-tag.subcat:hover{box-shadow:inset 0 0 0 1px var(--sink)}
+  .sel-tag:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .clear-all{
+    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    background:transparent;color:var(--burnt);border:none;
+    text-decoration:underline;padding:8px 6px;min-height:38px;
+  }
+
+  /* Table is the default view: seven aligned columns with a header
+     row on desktop (course, source icon + name, purpose, level,
+     duration, star, done), series folded into group rows in the same
+     continuous flow with no gap between rows, only horizontal
+     divider lines; columns separate by alignment and whitespace,
+     no vertical cell borders.
+     Filtering or searching ungroups in JS, so rows are then
+     individual courses. Header and rows share one column template
+     so every field lines up for comparison. */
+  .ov-table-wrap{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .ov-table-wrap[hidden],.ov-grid[hidden]{display:none}
+  .ov-table-head,.ov-table-row,.ov-group-head{
+    display:grid;align-items:center;gap:0;
+    grid-template-columns:minmax(0,1fr) 148px 168px 80px 104px 46px 92px;
+    padding:10px 14px;border-left:4px solid transparent;
+  }
+  .ov-table-head>span,.ov-table-row>span,.ov-group-head>span{min-width:0;padding:0 10px}
+  .ov-table-head>span:first-child,.ov-table-row>span:first-child,.ov-group-head>span:first-child{padding-left:0}
+  .ov-table-head>span:last-child,.ov-table-row>span:last-child,.ov-group-head>span:last-child{padding-right:0}
+  .ov-table-head{
+    background:var(--cream);border-bottom:2px solid var(--line);
+    font-size:13px;font-weight:800;color:var(--burnt);
+    padding-top:12px;padding-bottom:12px;
+  }
+  .ov-table-head .col-star,.ov-table-head .col-done{text-align:center}
+  .ov-table-row{
+    border-bottom:1px solid var(--line);
+    border-left-color:var(--pc,var(--orange));
+    background:var(--card);cursor:pointer;
+  }
+  .ov-table-row:last-child{border-bottom:none}
+  .ov-table-row:hover{background:var(--card-hover)}
+  .ov-table-title{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  /* desktop source column already carries icon + name, so the title
+     icon only shows once that column folds away on narrower widths */
+  .ov-table-title .src-ico{display:none;width:18px;height:21px}
+  .ov-table-title .src-ico svg,.ov-table-title .src-ico img,
+  .ov-group-title .src-ico svg,.ov-group-title .src-ico img{
+    width:18px;height:18px;flex:0 0 auto;
+  }
+  .ov-table-row h3{margin:0;min-width:0;font-size:15px;line-height:1.4}
+  .ov-table-row .course-open{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;overflow-wrap:anywhere;
+  }
+  .ov-table-series{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#7a4f08}
+  .ov-table-row .col-source{
+    display:flex;align-items:center;gap:7px;min-width:0;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+  }
+  .ov-table-row .col-source .src-ico{width:17px;height:17px}
+  .ov-table-row .col-source .src-name{overflow:hidden;text-overflow:ellipsis}
+  .ov-table-row .col-purpose{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+  .ov-table-row .col-level{white-space:nowrap}
+  .ov-table-duration{font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+  .ov-table-row .col-star{display:flex;justify-content:center}
+  .ov-table-row .col-done{display:flex;justify-content:center}
+  .ov-table-row .ov-star{width:38px;height:38px;margin-left:0;font-size:17px}
+  .ov-table-row .ov-done{min-height:38px;padding:7px 13px;margin-left:0;white-space:nowrap}
+
+  /* A series is not a card inside the table: the group head is one
+     more row of the same table, sharing the column template, padding
+     and surface above. No margin, no radius, no boxed stats or toggle
+     button inside it; a light tint, a bold series name and the
+     disclosure arrow mark it out, and one horizontal divider line
+     separates it from the rows above and below. The left edge keeps
+     the first member's purpose colour, as on every course row.
+     Item count, starred count and done count sit as plain text in
+     the duration, star and done columns, under their headers. */
+  .ov-group{margin:0;padding:0;border:none;background:transparent}
+  .ov-group-head{
+    font:inherit;width:100%;margin:0;border-radius:0;
+    text-align:left;cursor:pointer;color:var(--ink);
+    background:#fdf0dc;
+    border-top:none;border-right:none;
+    border-bottom:1px solid var(--line);
+    border-left-color:var(--pc,var(--orange));
+  }
+  .ov-group-head:hover{background:#fbe3c2}
+  .ov-group-head:focus-visible{outline:3px solid var(--burnt);outline-offset:-3px}
+  /* last unit in the table: the wrap border is the closing line, so
+     a collapsed group head adds no second line under it */
+  .ov-group:last-child:not(.is-expanded) .ov-group-head{border-bottom:none}
+  .ov-group-title{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .ov-group-arrow{
+    flex:0 0 auto;width:18px;height:21px;text-align:center;
+    color:var(--burnt);font-size:13px;font-weight:900;line-height:21px;
+    transition:transform .15s ease;
+  }
+  .ov-group.is-expanded .ov-group-arrow{transform:rotate(90deg)}
+  .ov-group-title .src-ico{display:none;width:18px;height:21px}
+  .ov-group-title-text{min-width:0;display:block}
+  .ov-group-name{
+    display:block;font-size:15px;font-weight:800;line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  .ov-group-sub{display:block;margin-top:2px;font-size:12px;font-weight:700;color:#7a4f08}
+  .ov-group-head .col-source{
+    display:flex;align-items:center;gap:7px;min-width:0;
+    font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+  }
+  .ov-group-head .col-source .src-ico{width:17px;height:17px}
+  .ov-group-head .col-source .src-name{overflow:hidden;text-overflow:ellipsis}
+  .ov-group-head .col-purpose{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+  .ov-group-more{font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .ov-group-head .col-level{white-space:nowrap}
+  .ov-group-total{font-size:13.5px;font-weight:800;color:var(--ink-2);white-space:nowrap}
+  .ov-group-head .col-star,.ov-group-head .col-done{
+    text-align:center;font-size:13.5px;font-weight:800;color:var(--ink-2);
+    white-space:nowrap;
+  }
+  .ov-group-head .col-star.has{color:var(--burnt)}
+  .ov-group-head .col-done.has{color:#2f6b4f}
+  /* expanded members continue on the same table surface: no panel
+     background, no dashed edge, titles indented to sit under the
+     series name while every other column stays aligned */
+  .ov-group-members{margin:0;padding:0;background:transparent;border-bottom:1px solid var(--line)}
+  .ov-group:last-child .ov-group-members{border-bottom:none}
+  .ov-group-members .ov-table-row>.ov-table-title{padding-left:27px}
+  /* card view keeps its group card: mark, name, tags, boxed stats */
+  .ov-group-main{min-width:0;display:block}
+  .ov-group-mark{display:block;font-size:11.5px;font-weight:800;color:#7a4f08;line-height:1.35}
+  .ov-group-card .ov-group-name,.ov-group-panel .ov-group-name{font-size:16px}
+  .ov-group-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .ov-group-stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .ov-group-stat{
+    display:inline-flex;align-items:center;white-space:nowrap;
+    background:#fff;border:1px solid #e0c9a8;color:#7a4f08;
+    border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;
+  }
+  .ov-group-stat.done{color:#2f6b4f;border-color:#bcd8c6;background:#eef7f0}
+  .ov-group-stat.star{color:var(--burnt);border-color:#efc49d;background:#fff8ec}
+  .ov-group-toggle{
+    white-space:nowrap;font-size:13px;font-weight:800;color:var(--burnt);
+    border:1.5px solid var(--burnt);border-radius:999px;padding:7px 13px;background:transparent;
+  }
+
+  /* card view keeps the live overview card scale: auto-fill columns
+     from 260px, 12px gaps, 12px/13px padding, 118px minimum height */
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  /* category colour edge, as on the live course map: --pc is set per
+     course from its purpose, --pbg/--pink colour the purpose pill */
+  .ov-card{
+    background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--pc,var(--orange));border-radius:12px;
+    padding:12px 13px;display:flex;flex-direction:column;height:100%;min-height:118px;cursor:pointer;
+  }
+  .ov-card:hover{
+    border-top-color:var(--orange);border-right-color:var(--orange);
+    border-bottom-color:var(--orange);background:var(--card-hover);
+  }
+  .ov-card-top{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+  .ov-src{font-size:12.5px;font-weight:800;color:var(--burnt)}
+  .src-ico{
+    flex:0 0 auto;width:20px;height:20px;display:inline-flex;
+    align-items:center;justify-content:center;overflow:visible;
+  }
+  .src-ico svg,.src-ico img{
+    width:100%;height:100%;display:block;object-fit:contain;overflow:visible;
+  }
+  .src-ico[data-brand="Google AI"] svg,.src-ico[data-map-icon="Google AI"] svg{transform:scale(1.1)}
+  .src-ico[data-brand="Grok University"] svg,.src-ico[data-map-icon="Grok University"] svg{transform:scale(1.06)}
+  .src-ico[data-brand="Microsoft AI"] svg,.src-ico[data-map-icon="Microsoft AI"] svg{transform:scale(1.06)}
+  .ov-source .src-ico{width:26px;height:26px}
+  .purpose-pill{
+    display:inline-block;background:var(--pbg,var(--orange-soft));
+    color:var(--pink,var(--burnt));font-size:12px;font-weight:700;
+    padding:2px 9px;border-radius:999px;white-space:nowrap;
+  }
+  /* subcategory pill on course cards / list rows: same six colours */
+  .subcat-pill{
+    display:inline-block;background:var(--sbg,var(--cream-2));
+    color:var(--sink,var(--ink-2));font-size:12px;font-weight:700;
+    padding:2px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .ov-group-tags .purpose-pill,.ov-group-tags .subcat-pill{font-size:11.5px;padding:1px 8px}
+  .fpill .cat-dot{
+    flex:0 0 auto;width:10px;height:10px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.7);
+  }
+  .ov-level{
+    background:var(--orange);color:#fff;font-size:11.5px;font-weight:700;
+    padding:2px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .ov-group-tags .ov-level{background:var(--cream-2);color:var(--ink-2)}
+  .ov-star{
+    margin-left:auto;width:36px;height:36px;flex:0 0 auto;
+    border:1.5px solid var(--line);border-radius:50%;cursor:pointer;
+    background:var(--cream);color:var(--ink-2);font-size:17px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ov-star[aria-pressed="true"]{color:var(--orange);border-color:var(--orange);background:var(--orange-soft)}
+  .ov-star:focus-visible,.ov-done:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .ov-card h3{margin:0 0 8px;font-size:14.5px;font-weight:700;line-height:1.35}
+  .ov-card .course-open{overflow-wrap:anywhere}
+  .ov-card .ov-purpose{
+    margin:0 0 10px;font-size:12.5px;color:var(--ink-2);
+    display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  }
+  .ov-card-foot{
+    margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    border-top:1px solid var(--line);padding-top:9px;
+  }
+  .ov-meta{font-size:12.5px;color:var(--ink-2)}
+  .ov-done{
+    margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    background:transparent;color:var(--burnt);border:2px solid var(--burnt);
+    border-radius:999px;padding:6px 12px;min-height:38px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  /* group card in card view, plus its expanded member panel */
+  .ov-group-card{
+    font:inherit;text-align:left;color:var(--ink);cursor:pointer;width:100%;
+    background:#fff6ec;border:1px dashed #e0c9a8;
+    border-left:3px solid var(--pc,var(--orange));border-radius:12px;
+    padding:12px 13px;display:flex;flex-direction:column;min-height:118px;height:100%;
+  }
+  .ov-group-card:hover{border-color:var(--orange);background:#fdeed3}
+  .ov-group-card:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .ov-group-card .ov-group-name{font-size:14.5px}
+  .ov-group-card .ov-group-stats{justify-content:flex-start;margin-top:9px}
+  .ov-group-card-foot{
+    margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .ov-group-card-foot .ov-group-toggle{margin-left:auto;padding:6px 12px;font-size:12.5px}
+  .ov-group-panel{
+    grid-column:1/-1;background:#fffaf0;border:1px dashed #e0c9a8;
+    border-left:3px solid var(--pc,var(--orange));border-radius:12px;padding:14px;
+  }
+  .ov-group-panel-head{
+    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+    border-bottom:1px dashed #e0c9a8;padding-bottom:12px;margin-bottom:12px;
+  }
+  .ov-group-panel-head .ov-group-main{flex:1 1 260px}
+  .ov-group-panel-head>.src-ico{align-self:center}
+  .ov-group-panel-head .ov-group-stats{justify-content:flex-start}
+  .ov-group-panel .ov-group-toggle{
+    font:inherit;cursor:pointer;background:transparent;
+  }
+  .ov-group-panel .ov-group-toggle:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
+  .ov-group-member-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;
+  }
+  .ov-done:hover{background:var(--orange-soft)}
+  .ov-done[aria-pressed="true"]{background:var(--burnt);color:#fff}
+
+  .ov-empty{
+    text-align:center;padding:52px 22px;background:var(--card);
+    border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .ov-empty h3{margin:0 0 10px;font-size:19px;font-weight:800}
+  .ov-empty p{margin:0 auto 20px;font-size:15px;color:var(--ink-2);max-width:36em}
+  .ov-empty .empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .ov-empty button{
+    font:inherit;font-weight:700;cursor:pointer;border-radius:999px;
+    padding:11px 24px;min-height:48px;font-size:15px;
+  }
+  .ov-empty .fix-btn{background:var(--burnt);color:#fff;border:2px solid var(--burnt)}
+  .ov-empty .fix-btn:hover{background:var(--orange);border-color:var(--orange)}
+  .ov-empty .reset-btn{background:transparent;color:var(--burnt);border:2px solid var(--burnt)}
+  .ov-empty .reset-btn:hover{background:var(--orange-soft)}
+  .ov-more-row{text-align:center;margin-top:28px}
+
+  /* overview bottom matter, following the live course map: curation
+     footnote, folded FAQ and a folded static course index */
+  .ov-bottom{margin:36px 0 8px;display:grid;gap:16px}
+  .ov-footnote,.ov-faq,.ov-index{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;color:var(--ink-2);font-size:14px;line-height:1.75;
+  }
+  .ov-footnote p{margin:0 0 8px}
+  .ov-footnote p:last-child{margin-bottom:0}
+  .ov-footnote strong{color:var(--ink)}
+  .ov-footnote a,.ov-index a{color:var(--burnt);font-weight:700}
+  .ov-footnote a:hover,.ov-index a:hover{text-decoration:underline}
+  .ov-faq summary,.ov-index summary{
+    cursor:pointer;font-size:16px;font-weight:800;color:var(--ink);
+    min-height:44px;display:flex;align-items:center;
+  }
+  .ov-faq summary:focus-visible,.ov-index summary:focus-visible{
+    outline:3px solid var(--burnt);outline-offset:3px;border-radius:6px;
+  }
+  .ov-faq-body{margin-top:6px}
+  .ov-faq-body p{margin:0 0 14px}
+  .ov-faq-body p:last-child{margin-bottom:0}
+  .ov-faq-body strong{color:var(--ink)}
+  .ov-index-body{margin-top:10px;font-size:13px;line-height:1.65;columns:2;column-gap:40px}
+  .ov-index-body h3{
+    margin:18px 0 8px;color:var(--ink);font-size:15px;break-after:avoid;
+  }
+  .ov-index-body h3:first-child{margin-top:4px}
+  .ov-index-body ul{padding-left:18px;margin:0}
+  .ov-index-body li{margin:0 0 5px;break-inside:avoid;overflow-wrap:anywhere}
+  @media (max-width:760px){
+    .ov-footnote,.ov-faq,.ov-index{padding:17px 16px}
+    .ov-index-body{columns:1}
+  }
+
+  /* narrower widths: header goes, secondary columns (source name,
+     duration) fold away; the source icon stays beside the title, and
+     purpose and level move to a second line under the title */
+  @media (max-width:1023px){
+    .ov-table-head{display:none}
+    .ov-table-row,.ov-group-head{
+      grid-template-columns:minmax(0,1fr) 38px auto;
+      grid-template-areas:"title star done" "purpose level level";
+      row-gap:7px;column-gap:8px;
+    }
+    .ov-table-row>span,.ov-group-head>span{padding:0}
+    .ov-table-title,.ov-group-title{grid-area:title}
+    .ov-table-title .src-ico,.ov-group-title .src-ico{display:inline-flex}
+    .ov-table-row .col-source,.ov-table-row .col-duration,
+    .ov-group-head .col-source,.ov-group-head .col-duration{display:none}
+    .ov-table-row .col-purpose{grid-area:purpose;padding-left:29px}
+    /* group purpose line sits under the series name, past arrow + icon */
+    .ov-group-head .col-purpose{grid-area:purpose;padding-left:56px}
+    .ov-table-row .col-level,.ov-group-head .col-level{grid-area:level;justify-self:start}
+    .ov-table-row .col-star,.ov-group-head .col-star{grid-area:star}
+    .ov-table-row .col-done,.ov-group-head .col-done{grid-area:done}
+    .ov-group-members .ov-table-row>.ov-table-title{padding-left:18px}
+    .ov-group-members .ov-table-row .col-purpose{padding-left:47px}
+  }
+  @media (max-width:900px){
+    .ov-sources{grid-template-columns:repeat(2,1fr)}
+    .ov-source:last-child{grid-column:span 2}
+    .page-switch-in{padding:10px 18px}
+    .ov-head{padding:32px 0 4px}
+    .filter-panel{padding:18px}
+    .ov-tools{margin-left:0}
+  }
+  @media (max-width:640px){
+    .switch-btn{padding:9px 16px;font-size:14.5px}
+    .fpill{min-height:42px}
+    .ov-grid,.ov-group-member-grid{grid-template-columns:1fr}
+    .ov-table-row,.ov-group-head{padding:10px;gap:7px 8px}
+    .ov-group-card .ov-group-name,.ov-group-panel .ov-group-name{font-size:15px}
+    .ov-group-toggle{padding:6px 10px;font-size:12.5px}
+    .ov-group-panel{padding:12px 10px}
+    .view-btn{padding:8px 13px}
+  }
+
   /* ---------- mobile ---------- */
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;gap:30px;padding:38px 0 30px}
@@ -546,14 +1137,14 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
+    .ov-group-arrow{transition:none}
   }
 </style>
 </head>
 <body style="background:#faedd9">
-
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="https://ambitintelligence.github.io/thedeepailab/">
+    <a class="brand" href="./">
       <span class="brand-name">深度 <em>AI</em> 研究所</span>
     </a>
     <nav class="topnav" aria-label="社交媒體與訂閱">
@@ -577,7 +1168,6 @@
     </nav>
   </div>
 </header>
-
 <main class="wrap" style="background:#faedd9">
 
   <!-- hero -->
@@ -592,14 +1182,14 @@
         <a class="btn btn-ghost" href="#articles">找實戰文章</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>653</b><span>項官方學習內容</span></div>
+        <div class="stat"><b data-course-total>653</b><span>項官方學習內容</span></div>
         <div class="stat"><b>30</b><span>篇實戰文章存檔</span></div>
         <div class="stat"><b>免費</b><span>Substack 電子報</span></div>
       </div>
     </div>
     <div class="asset-card">
       <a class="asset" href="./ai-course-maps/">
-        <span class="asset-num">653</span>
+        <span class="asset-num" data-course-total>653</span>
         <span>
           <h3>AI 課程地圖</h3>
           <p>Grok、Claude、Google、Microsoft、OpenAI 五大官方來源，一次看清</p>
@@ -607,7 +1197,7 @@
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="asset" href="./posts/">
-        <span class="asset-num">30</span>
+        <span class="asset-num" data-post-total>30</span>
         <span>
           <h3>實戰文章存檔</h3>
           <p>工作流、SOP 與實測筆記，全部可以搜尋與按主題篩選</p>
@@ -635,8 +1225,8 @@
 
   <!-- learning paths, split by the course map's own purpose tags -->
   <section aria-labelledby="paths-h">
-    <div class="sec-head"><h2 id="paths-h">我應該先學哪個 AI 課程？</h2></div>
-    <p class="sec-note">按課程地圖的用途標籤分三條路線，每條都是不同的課程。撳「查看清單」會在這一頁打開該路線的清單；撳課程名會打開詳情卡，可以收藏，或者標記已完成，之後回來也找得到。</p>
+    <div class="sec-head"><h2 id="paths-h">不知道先看哪一篇？</h2></div>
+    <p class="sec-note">按課程地圖的用途標籤分三條路線，每條都是不同的課程。點擊「查看清單」會在此頁打開該路線的清單；點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成，之後回來也找得到。</p>
     <p class="progress-line" id="progress-line" role="status"></p>
     <div class="paths">
       <div class="path">
@@ -644,7 +1234,7 @@
         <p class="who">未用過 AI，想先建立概念</p>
         <p class="path-count">共 <b>26</b> 項 · 認識 AI 基礎 × 入門</p>
         <ol data-preview="beginner"></ol>
-        <p class="preview-note">建議先看首三項，其餘 23 項在清單裡按次序排好。</p>
+        <p class="preview-note">建議先看首三項，其餘 23 項在清單裡按次序排列。</p>
         <button type="button" class="path-btn" data-path="beginner" aria-expanded="false" aria-controls="path-panel">查看 26 項清單 ↓</button>
       </div>
       <div class="path">
@@ -652,7 +1242,7 @@
         <p class="who">想把 AI 用進寫作、研究、內容、數據與協作</p>
         <p class="path-count">建議 <b>20</b> 項 · 其餘全部 90 項</p>
         <ol data-preview="work"></ol>
-        <p class="preview-note">用途標籤「工作使用」合共 110 項，建議的 20 項排在前面，其餘 90 項在清單裡可展開。</p>
+        <p class="preview-note">用途標籤「工作使用」共 110 項，建議的 20 項排在前面，其餘 90 項在清單裡可展開。</p>
         <button type="button" class="path-btn" data-path="work" aria-expanded="false" aria-controls="path-panel">查看 110 項清單 ↓</button>
       </div>
       <div class="path">
@@ -678,61 +1268,45 @@
         <button type="button" class="rest-toggle" id="rest-toggle" aria-expanded="false" aria-controls="rest-wrap"></button>
         <div id="rest-wrap" hidden>
           <h4 class="rest-head" id="rest-head"></h4>
-          <p class="rest-note">按程度排：入門先，應用與進階在後。建議的 20 項看完，再按需要挑這裡的項目。</p>
+          <p class="rest-note">按程度排列：入門在前，應用與進階在後。建議的 20 項看完，再按需要挑這裡的項目。</p>
           <ol class="course-list" id="rest-list"></ol>
         </div>
       </div>
-      <p class="path-panel-foot">撳課程名打開詳情卡，官方連結在卡裡面。想看其他程度與用途，可以去<a href="./ai-course-maps/">課程地圖總覽</a>再篩選。</p>
+      <p class="path-panel-foot">點擊課程名稱打開詳情卡，官方連結在卡內。想查看其他程度與用途，可前往<a href="./ai-course-maps/">課程地圖總覽</a>再篩選。</p>
     </div>
 
-    <dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
-      <div class="course-dialog-card">
-        <button type="button" class="dialog-close" id="dialog-close" aria-label="關閉詳情卡">✕</button>
-        <p class="dialog-where" id="dialog-where"></p>
-        <h3 id="course-dialog-title"></h3>
-        <div class="dialog-tags" id="dialog-tags"></div>
-        <p class="dialog-desc" id="dialog-desc"></p>
-        <dl class="dialog-meta" id="dialog-meta"></dl>
-        <div class="dialog-actions">
-          <button type="button" class="dialog-toggle" id="dialog-star" aria-pressed="false"></button>
-          <button type="button" class="dialog-toggle" id="dialog-done" aria-pressed="false"></button>
-          <a class="dialog-official" id="dialog-official" href="#" target="_blank" rel="noopener">前往官方課程頁 ↗</a>
-        </div>
-        <p class="dialog-note">收藏與已完成會存在這部裝置的瀏覽器，重新整理頁面也會保留。</p>
-      </div>
-    </dialog>
   </section>
 
   <!-- maps -->
   <section aria-labelledby="maps-h">
     <div class="sec-head">
       <h2 id="maps-h">五大官方 AI 課程地圖</h2>
-      <a class="more" href="./ai-course-maps/">課程總覽（653 項）→</a>
+      <a class="more" href="./ai-course-maps/" data-course-total-label>課程總覽（653 項）→</a>
     </div>
     <p class="sec-note">官方學習內容整理成地圖，可以按用途與程度篩選，進度記錄在本機，免註冊。深度 AI 研究所整理，非官方。</p>
     <div class="maps">
-      <a class="map" href="https://ambitintelligence.github.io/thedeepailab/grok-university-map/">
-        <span class="count">83</span> <span class="unit">項</span>
+      <a class="map" href="./grok-university-map/">
+        <span class="count-row"><span class="src-ico" data-map-icon="Grok University" aria-hidden="true"></span><span class="count">83</span><span class="unit">項</span></span>
         <h3>Grok University</h3>
         <p>課程與 Grok Bot 指南</p>
       </a>
-      <a class="map" href="https://ambitintelligence.github.io/thedeepailab/claude-academy-map/">
-        <span class="count">32</span> <span class="unit">項</span>
+      <a class="map" href="./claude-academy-map/">
+        <span class="count-row"><span class="src-ico" data-map-icon="Claude Academy" aria-hidden="true"></span><span class="count">32</span><span class="unit">項</span></span>
         <h3>Claude Academy</h3>
         <p>Claude 官方課程</p>
       </a>
-      <a class="map" href="https://ambitintelligence.github.io/thedeepailab/google-ai-map/">
-        <span class="count">301</span> <span class="unit">項</span>
+      <a class="map" href="./google-ai-map/">
+        <span class="count-row"><span class="src-ico" data-map-icon="Google AI" aria-hidden="true"></span><span class="count">301</span><span class="unit">項</span></span>
         <h3>Google AI 生態</h3>
         <p>Gemini、Antigravity 與雲端課程</p>
       </a>
-      <a class="map" href="https://ambitintelligence.github.io/thedeepailab/microsoft-ai-map/">
-        <span class="count">208</span> <span class="unit">項</span>
+      <a class="map" href="./microsoft-ai-map/">
+        <span class="count-row"><span class="src-ico" data-map-icon="Microsoft AI" aria-hidden="true"></span><span class="count">208</span><span class="unit">項</span></span>
         <h3>Microsoft AI 生態</h3>
         <p>Copilot、Azure 與開發課程</p>
       </a>
-      <a class="map" href="https://ambitintelligence.github.io/thedeepailab/openai-academy-map/">
-        <span class="count">29</span> <span class="unit">項</span>
+      <a class="map" href="./openai-academy-map/">
+        <span class="count-row"><span class="src-ico" data-map-icon="OpenAI Academy" aria-hidden="true"></span><span class="count">29</span><span class="unit">項</span></span>
         <h3>OpenAI Academy</h3>
         <p>ChatGPT 與 OpenAI 課程</p>
       </a>
@@ -745,7 +1319,7 @@
       <h2 id="articles-h">實戰文章存檔</h2>
       <a class="more" href="./posts/">前往完整文章目錄 →</a>
     </div>
-    <p class="sec-note">搜尋與主題篩選會查全部 30 篇，點文章卡上的標籤也可以篩選。</p>
+    <p class="sec-note">搜尋與主題篩選會查全部 30 篇，點擊文章卡上的標籤也可以篩選。</p>
 
     <div class="search-row">
       <div class="search-box">
@@ -765,7 +1339,6 @@
     <div class="show-all-row" id="show-all-row">
       <button class="show-all" type="button" id="show-all">顯示全部 30 篇</button>
     </div>
-
     <div id="sync-home-data" hidden>
       <div id="home-search-src">
 <!-- HOME_SEARCH_START -->
@@ -826,7 +1399,22 @@
   </section>
 
 </main>
-
+<dialog class="course-dialog" id="course-dialog" aria-labelledby="course-dialog-title">
+      <div class="course-dialog-card">
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="關閉詳情卡">✕</button>
+        <p class="dialog-where" id="dialog-where"></p>
+        <h3 id="course-dialog-title"></h3>
+        <div class="dialog-tags" id="dialog-tags"></div>
+        <p class="dialog-desc" id="dialog-desc"></p>
+        <dl class="dialog-meta" id="dialog-meta"></dl>
+        <div class="dialog-actions">
+          <button type="button" class="dialog-toggle" id="dialog-star" aria-pressed="false"></button>
+          <button type="button" class="dialog-toggle" id="dialog-done" aria-pressed="false"></button>
+          <a class="dialog-official" id="dialog-official" href="#" target="_blank" rel="noopener">前往官方課程頁 ↗</a>
+        </div>
+        <p class="dialog-note">收藏與已完成會存在這部裝置的瀏覽器，重新整理頁面也會保留。</p>
+      </div>
+    </dialog>
 <footer>
   <div class="footer-in">
     <div class="footer-brand">
@@ -878,192 +1466,16 @@
     <span class="sample-note">深度 AI 研究所 · The Deep AI Lab</span>
   </div>
 </footer>
-
 <script src="./ai-course-maps/progress.js"></script>
 <script>
 (function(){
-  var PATH_ORDER = {
-  "beginner": [
-    "https://learn.grok.com/courses/ai-foundations",
-    "https://academy.openai.com/public/courses/ai-foundations-dnq5w",
-    "https://academy.claude.com/courses/ai-fluency-framework-foundations",
-    "https://academy.claude.com/courses/ai-capabilities-and-limitations",
-    "https://www.skills.google/course_templates/536",
-    "https://grow.google/ai-essentials/",
-    "https://www.coursera.org/learn/google-ai-fundamentals",
-    "https://www.skills.google/course_templates/539",
-    "https://www.skills.google/course_templates/1860",
-    "https://www.skills.google/course_templates/541",
-    "https://www.coursera.org/professional-certificates/google-ai",
-    "https://learn.grok.com/learn/article/ai-durable-skills-framework",
-    "https://www.skills.google/course_templates/946",
-    "https://microsoft.github.io/AI-For-Beginners/#/lessons/0-course-setup/setup.md",
-    "https://microsoft.github.io/AI-For-Beginners/#/lessons/1-Intro/README.md",
-    "https://microsoft.github.io/AI-For-Beginners/#/lessons/2-Symbolic/README.md",
-    "https://microsoft.github.io/AI-For-Beginners/#/lessons/3-NeuralNetworks/03-Perceptron/README.md",
-    "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/1-intro-to-ML/README.md",
-    "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/2-history-of-ML/README.md",
-    "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/3-fairness/README.md",
-    "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/4-techniques-of-ML/README.md",
-    "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/01-defining-data-science/README.md",
-    "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/02-ethics/README.md",
-    "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/03-defining-data/README.md",
-    "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/04-stats-and-probability/README.md",
-    "https://microsoft.github.io/Data-Science-For-Beginners/#/2-Working-With-Data/07-python/README.md"
-  ],
-  "workSuggested": [
-    "https://academy.claude.com/courses/claude-101",
-    "https://www.skills.google/course_templates/1674",
-    "https://grow.google/ai-for-small-businesses/",
-    "https://www.coursera.org/learn/google-ai-for-brainstorming-and-planning",
-    "https://www.coursera.org/learn/google-ai-for-research-and-insights",
-    "https://www.coursera.org/learn/google-ai-for-writing-and-communicating",
-    "https://www.coursera.org/learn/google-ai-for-content-creation",
-    "https://www.coursera.org/learn/google-ai-for-data-analysis",
-    "https://www.skills.google/course_templates/888",
-    "https://academy.claude.com/courses/introduction-to-claude-cowork",
-    "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv",
-    "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc",
-    "https://antigravity.google/docs/learn/knowledge-work/",
-    "https://grok.com/guides/bot/grok-bot-for-marketing",
-    "https://grok.com/guides/bot/grok-bot-for-seo-and-aeo",
-    "https://grok.com/guides/bot/grok-bot-for-support",
-    "https://grok.com/guides/bot/grok-bot-for-pms",
-    "https://antigravity.google/docs/learn/draft-a-launch-brief/",
-    "https://antigravity.google/docs/learn/build-interactive-quarterly-review/",
-    "https://academy.openai.com/public/courses/creating-documents-slides-and-spreadsheets-9my6i"
-  ],
-  "workRest": [
-    "https://academy.claude.com/courses/introduction-to-claude-tag",
-    "https://www.skills.google/course_templates/896",
-    "https://www.skills.google/course_templates/914",
-    "https://www.skills.google/course_templates/931",
-    "https://www.skills.google/course_templates/905",
-    "https://www.skills.google/course_templates/943",
-    "https://www.skills.google/course_templates/1783",
-    "https://www.skills.google/course_templates/1135",
-    "https://www.skills.google/course_templates/1179",
-    "https://www.skills.google/course_templates/1868",
-    "https://www.skills.google/course_templates/1349",
-    "https://www.skills.google/course_templates/1369",
-    "https://www.skills.google/course_templates/1357",
-    "https://www.skills.google/course_templates/1366",
-    "https://www.skills.google/course_templates/1363",
-    "https://www.skills.google/course_templates/1353",
-    "https://www.skills.google/course_templates/1371",
-    "https://www.skills.google/course_templates/1355",
-    "https://www.skills.google/course_templates/1350",
-    "https://www.skills.google/course_templates/1351",
-    "https://www.skills.google/course_templates/1367",
-    "https://www.skills.google/course_templates/1416",
-    "https://www.skills.google/course_templates/1419",
-    "https://www.skills.google/course_templates/1421",
-    "https://www.skills.google/course_templates/1433",
-    "https://www.skills.google/course_templates/1449",
-    "https://www.skills.google/course_templates/1480",
-    "https://www.skills.google/course_templates/1485",
-    "https://www.skills.google/course_templates/1467",
-    "https://www.skills.google/course_templates/1476",
-    "https://www.skills.google/course_templates/1488",
-    "https://www.skills.google/course_templates/1472",
-    "https://www.skills.google/course_templates/1494",
-    "https://www.skills.google/course_templates/1486",
-    "https://www.skills.google/course_templates/1473",
-    "https://www.skills.google/course_templates/1477",
-    "https://www.skills.google/course_templates/1498",
-    "https://www.skills.google/course_templates/1490",
-    "https://www.skills.google/course_templates/1491",
-    "https://www.skills.google/course_templates/1474",
-    "https://www.skills.google/course_templates/1492",
-    "https://www.skills.google/course_templates/1487",
-    "https://www.skills.google/course_templates/1484",
-    "https://www.skills.google/course_templates/1499",
-    "https://www.skills.google/course_templates/1495",
-    "https://www.skills.google/course_templates/1489",
-    "https://www.skills.google/course_templates/1479",
-    "https://www.skills.google/course_templates/1493",
-    "https://www.skills.google/course_templates/1852",
-    "https://grow.google/healthcare",
-    "https://learn.grok.com/courses/grok-bot-for-marketing",
-    "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls",
-    "https://learn.grok.com/courses/grok-bot-for-customer-support",
-    "https://learn.grok.com/courses/grok-bot-for-financial-services",
-    "https://grok.com/guides/bot/grok-bot-for-gtm",
-    "https://grok.com/guides/bot/grok-bot-for-sdrs",
-    "https://grok.com/guides/bot/grok-bot-for-post-sales",
-    "https://grok.com/guides/bot/grok-bot-for-founder-led-sales",
-    "https://grok.com/guides/bot/grok-bot-for-clay",
-    "https://grok.com/guides/bot/grok-bot-for-granola",
-    "https://grok.com/guides/bot/how-to-use-ai-for-sales-prospecting-to-scale-gtm-outbound",
-    "https://grok.com/guides/bot/account-research-team-for-sales-reps",
-    "https://grok.com/guides/bot/ai-buying-signals-outbound",
-    "https://grok.com/guides/bot/ai-lead-enrichment",
-    "https://grok.com/guides/bot/ai-sales-email-automation",
-    "https://grok.com/guides/bot/ai-sdr-agent-templates",
-    "https://grok.com/guides/bot/scale-outbound-prospecting",
-    "https://grok.com/guides/bot/grok-bot-for-performance-marketing",
-    "https://grok.com/guides/bot/grok-bot-for-video-editing",
-    "https://grok.com/guides/bot/hiring-team-bots-for-marketing",
-    "https://grok.com/guides/bot/grok-bot-for-managing-a-medical-editing-portal",
-    "https://grok.com/guides/bot/grok-bot-for-recruiting",
-    "https://grok.com/guides/bot/grok-bot-for-legal-ops",
-    "https://grok.com/guides/bot/grok-bot-for-linear",
-    "https://grok.com/guides/bot/designing-grok-bot-with-grok-bot",
-    "https://academy.openai.com/public/courses/november-part-1-five-new-ways-to-use-chatgpt-at-work-enterprise-release-drop-3xd2t",
-    "https://academy.openai.com/public/courses/dots-for-enterprise-put-your-always-on-agent-to-work-enterprise-release-drop-04z5u",
-    "https://academy.openai.com/public/courses/chatgpt-images-2-6-create-a-campaign-visual-and-refine-the-details-enterprise-release-drop-ezvy9",
-    "https://academy.openai.com/public/courses/chatgpt-sites-turn-scattered-files-into-one-searchable-team-resource-enterprise-release-drop-n66rb",
-    "https://academy.openai.com/public/courses/chatgpt-slides-turn-your-research-into-a-deck-your-team-can-edit-enterprise-release-drop-euhzv",
-    "https://academy.openai.com/public/courses/intelligent-ui-explore-what-if-questions-right-in-your-chat-enterprise-release-drop-buz54",
-    "https://academy.openai.com/public/courses/introduction-to-astra-and-chatgpt-work-p3cxd",
-    "https://academy.openai.com/public/courses/setting-up-and-personalizing-chatgpt-work-gsfmw",
-    "https://academy.openai.com/public/courses/choosing-the-right-gpt-6-astra-reasoning-level-d0ckl",
-    "https://academy.openai.com/public/courses/connecting-and-using-apps-and-files-fewaq",
-    "https://academy.openai.com/public/courses/analyzing-data-with-astra-ky2g0",
-    "https://academy.openai.com/public/courses/creating-and-refining-images-with-chatgpt-images-8324n",
-    "https://academy.openai.com/public/courses/collaborate-in-real-time-with-chatgpt-sites-via7n",
-    "https://academy.openai.com/public/courses/preparing-for-decisions-with-chatgpt-voice-hgt66",
-    "https://academy.claude.com/courses/ai-fluency-for-scientists"
-  ],
-  "manage": [
-    "https://learn.grok.com/learn/article/ai-adoption-maturity-model",
-    "https://www.skills.google/course_templates/1401",
-    "https://www.skills.google/course_templates/1587",
-    "https://academy.openai.com/public/courses/ai-leadership-kaf7k",
-    "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence",
-    "https://learn.grok.com/courses/grok-bot-for-enterprise-teams",
-    "https://www.skills.google/focuses/124709?parent=catalog",
-    "https://www.skills.google/course_templates/1600",
-    "https://www.skills.google/course_templates/1402",
-    "https://grok.com/guides/bot/grok-bot-for-admins",
-    "https://learn.grok.com/courses/grok-bot-for-admins",
-    "https://learn.grok.com/courses/grok-build-for-admins"
-  ]
-};
   var PATHS = {
-    beginner: { title: "零基礎入門清單", buttonLabel: "", basis: "", rest: [], courses: [] },
-    work: { title: "日常工作使用清單", buttonLabel: "", basis: "", rest: [], courses: [] },
-    manage: { title: "導入與管理清單", buttonLabel: "", basis: "", rest: [], courses: [] }
+    beginner: { title: "零基礎入門清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] },
+    work: { title: "日常工作使用清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] },
+    manage: { title: "導入與管理清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] }
   };
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-  }
-  function displayDuration(d){
-    d = String(d || "").trim();
-    if (!d || d === "無" || d.indexOf("無") === 0) return "";
-    return d;
-  }
-  function asCourse(c){
-    return {
-      title: c.title || "",
-      source: c.source || "",
-      purpose: c.purpose || "",
-      level: c.level_filter || c.level || "",
-      duration: displayDuration(c.duration),
-      type: c.type || "",
-      url: c.url || "",
-      desc: c.desc || ""
-    };
   }
   function meta(c){
     var parts = [c.source, c.level];
@@ -1071,73 +1483,19 @@
     if (c.type) parts.push(c.type);
     return parts.join(" · ");
   }
-  function ordered(list, order){
-    var by = {};
-    list.forEach(function(c){ if (c.url) by[c.url] = c; });
-    var out = [], seen = {};
-    order.forEach(function(url){
-      if (by[url] && !seen[url]){ seen[url] = 1; out.push(by[url]); }
-    });
-    list.forEach(function(c){
-      if (c.url && !seen[c.url]){ seen[c.url] = 1; out.push(c); }
-    });
-    return out;
-  }
-  function extractCourses(html){
-    var marker = "const COURSES = ";
-    var start = html.indexOf(marker);
-    if (start < 0) throw new Error("COURSES missing");
-    var i = html.indexOf("[", start);
-    var depth = 0, inStr = false, escCh = false;
-    for (var k = i; k < html.length; k++){
-      var ch = html.charAt(k);
-      if (inStr){
-        if (escCh) escCh = false;
-        else if (ch === "\\") escCh = true;
-        else if (ch === "\"") inStr = false;
-        continue;
-      }
-      if (ch === "\"") inStr = true;
-      else if (ch === "[") depth++;
-      else if (ch === "]"){
-        depth--;
-        if (depth === 0) return JSON.parse(html.slice(i, k + 1));
-      }
-    }
-    throw new Error("COURSES unclosed");
-  }
-  function applyPathCopy(){
-    var b = PATHS.beginner.courses.length;
-    var w = PATHS.work.courses.length;
-    var wr = PATHS.work.rest.length;
-    var m = PATHS.manage.courses.length;
-    var cards = document.querySelectorAll(".paths .path");
-    if (cards[0]){
-      cards[0].querySelector(".path-count").innerHTML = "共 <b>" + b + "</b> 項 · 認識 AI 基礎 × 入門";
-      cards[0].querySelector(".preview-note").textContent = "建議先看首三項，其餘 " + Math.max(b - 3, 0) + " 項在清單裡按次序排好。";
-      cards[0].querySelector(".path-btn").textContent = "查看 " + b + " 項清單 ↓";
-    }
-    if (cards[1]){
-      cards[1].querySelector(".path-count").innerHTML = "建議 <b>" + w + "</b> 項 · 其餘全部 " + wr + " 項";
-      cards[1].querySelector(".preview-note").textContent = "用途標籤「工作使用」合共 " + (w + wr) + " 項，建議的 " + w + " 項排在前面，其餘 " + wr + " 項在清單裡可展開。";
-      cards[1].querySelector(".path-btn").textContent = "查看 " + (w + wr) + " 項清單 ↓";
-    }
-    if (cards[2]){
-      cards[2].querySelector(".path-count").innerHTML = "共 <b>" + m + "</b> 項 · 用途標籤「導入與管理」";
-      cards[2].querySelector(".preview-note").textContent = m + " 項全部列出，建議先看首五項。";
-      cards[2].querySelector(".path-btn").textContent = "查看 " + m + " 項清單 ↓";
-    }
-    PATHS.beginner.buttonLabel = "查看 " + b + " 項清單 ↓";
-    PATHS.beginner.basis = "課程地圖「零基礎入門」篩選的全部結果（用途標籤：認識 AI 基礎，程度：入門），共 " + b + " 項，按入門先後排序，首五項標了「建議」。撳課程名會打開詳情卡，可以收藏，或者標記已完成。";
-    PATHS.work.buttonLabel = "查看 " + (w + wr) + " 項清單 ↓";
-    PATHS.work.basis = "用途標籤「工作使用」的全部 " + (w + wr) + " 項。建議先看這 " + w + " 項：由日常工具入手，涵蓋寫作、研究、內容、數據與協作，再到代理與工作流，首五項標了「建議」。其餘 " + wr + " 項在清單底部按「展開其餘全部」查看。撳課程名會打開詳情卡，可以收藏，或者標記已完成。";
-    PATHS.manage.buttonLabel = "查看 " + m + " 項清單 ↓";
-    PATHS.manage.basis = "用途標籤「導入與管理」的全部 " + m + " 項，按先看成熟度與入門、再看推行與管理的次序排，首五項標了「建議」。撳課程名會打開詳情卡，可以收藏，或者標記已完成。";
-  }
+
 
   var P = window.DeepAILabProgress;
   var KEY_DONE = "deepailab_completed_courses";
   var KEY_STAR = "deepailab_bookmarked_courses";
+  function normalizeId(url){
+    if (P && P.normalizeId) return P.normalizeId(url);
+    return String(url || "").trim().toLowerCase();
+  }
+  function readArr(key){
+    if (!P) return [];
+    return key === KEY_STAR ? P.getBookmarked() : P.getCompleted();
+  }
   function hasState(key, url){
     if (!P) return false;
     return key === KEY_STAR ? P.isBookmarked(url) : P.isCompleted(url);
@@ -1147,18 +1505,15 @@
     var result = key === KEY_STAR ? P.toggleBookmarked(url) : P.toggleCompleted(url);
     return !!(result && result.on);
   }
-  function progressCount(key){
-    if (!P) return 0;
-    return key === KEY_STAR ? P.getBookmarked().length : P.getCompleted().length;
-  }
 
+  // every course in the three paths, looked up by its official URL
   var BY_URL = {};
-  function rebuildIndex(){
-    BY_URL = {};
-    Object.keys(PATHS).forEach(function(k){
-      PATHS[k].courses.concat(PATHS[k].rest).forEach(function(c){ BY_URL[c.url] = c; });
-    });
-  }
+  // overview courses by URL, populated below; used for series names
+  // when a homepage path course opens the same detail card
+  var OV_BY_URL = {};
+  Object.keys(PATHS).forEach(function(k){
+    PATHS[k].courses.concat(PATHS[k].rest).forEach(function(c){ BY_URL[c.url] = c; });
+  });
 
   function marksHtml(c){
     var star = hasState(KEY_STAR, c.url);
@@ -1167,31 +1522,56 @@
     return (star ? '<span class="mark-star" title="已收藏" aria-label="已收藏">★</span>' : "")
       + (done ? '<span class="mark-done">✓ 已完成</span>' : "");
   }
-  function courseBtnHtml(c){
-    return '<button type="button" class="course-open" data-course-url="' + esc(c.url) + '">'
-      + esc(c.title) + "</button>"
-      + '<span class="marks" data-marks-for="' + esc(c.url) + '">' + marksHtml(c) + "</span>";
+  // source platform icon before the course name, reusing the course
+  // overview's five-icon set (OV_SOURCE_ICON, defined further down
+  // with the overview). The card previews render before that
+  // definition runs, so they get a placeholder span that is filled
+  // in right after the icon set is defined; lists opened later and
+  // the detail card get the icon directly. The icons are inline SVG
+  // plus one shared PNG, so repeating them adds no extra downloads.
+  function pathIconHtml(source){
+    if (typeof OV_SOURCE_ICON !== "undefined" && OV_SOURCE_ICON && OV_SOURCE_ICON[source]){
+      return '<span class="src-ico path-ico" data-brand="' + esc(source) + '" aria-hidden="true">'
+        + OV_SOURCE_ICON[source] + "</span>";
+    }
+    return '<span class="src-ico path-ico" data-brand="' + esc(source)
+      + '" data-path-icon="' + esc(source) + '" aria-hidden="true"></span>';
+  }
+  function courseBtnHtml(c, extraHtml, clampTitle){
+    return '<span class="course-name">' + pathIconHtml(c.source)
+      + '<button type="button" class="course-open" data-course-url="' + esc(c.url) + '">'
+      + (clampTitle ? '<span class="clamp">' + esc(c.title) + "</span>" : esc(c.title))
+      + "</button>"
+      + '<span class="marks" data-marks-for="' + esc(c.url) + '">' + marksHtml(c) + "</span>"
+      + (extraHtml || "") + "</span>";
   }
   function refreshMarks(){
     document.querySelectorAll("[data-marks-for]").forEach(function(el){
       var c = BY_URL[el.getAttribute("data-marks-for")];
       if (c) el.innerHTML = marksHtml(c);
     });
-    var starCount = progressCount(KEY_STAR);
-    var doneCount = progressCount(KEY_DONE);
+    var starCount = readArr(KEY_STAR).length;
+    var doneCount = readArr(KEY_DONE).length;
     var line = document.getElementById("progress-line");
+    if (!line) return;
     line.textContent = (starCount || doneCount)
       ? "你的進度：已收藏 " + starCount + " 項 · 已完成 " + doneCount + " 項（存在這部裝置的瀏覽器）"
       : "";
   }
+
   function fillPreviews(){
     document.querySelectorAll("[data-preview]").forEach(function(ol){
       var path = PATHS[ol.getAttribute("data-preview")];
       var courses = path ? path.courses.slice(0,3) : [];
       ol.innerHTML = courses.map(function(c){
-        return "<li>" + courseBtnHtml(c)
+        return "<li>" + courseBtnHtml(c, "", true)
           + '<span class="step-note">' + esc(meta(c)) + "</span></li>";
       }).join("");
+    });
+    document.querySelectorAll("[data-path-icon]").forEach(function(el){
+      if (typeof OV_SOURCE_ICON !== "undefined") {
+        el.innerHTML = OV_SOURCE_ICON[el.getAttribute("data-path-icon")] || "";
+      }
     });
   }
 
@@ -1225,8 +1605,7 @@
     basisEl.textContent = path.basis;
     listEl.innerHTML = path.courses.map(function(c, i){
       return '<li' + (i < 5 ? ' class="first-five"' : "") + ">"
-        + courseBtnHtml(c)
-        + (i < 5 ? '<span class="first-badge">建議</span>' : "")
+        + courseBtnHtml(c, i < 5 ? '<span class="first-badge">建議</span>' : "")
         + '<span class="course-meta">' + esc(meta(c)) + "</span></li>";
     }).join("");
     var restBlock = document.getElementById("rest-block");
@@ -1262,7 +1641,6 @@
   buttons.forEach(function(btn){
     btn.addEventListener("click", function(){
       var key = btn.getAttribute("data-path");
-      if (!PATHS[key] || !PATHS[key].courses.length) return;
       if (openKey === key) closePanel(false);
       else openPanel(key, btn);
     });
@@ -1272,7 +1650,7 @@
     var open = wrap.hidden;
     wrap.hidden = !open;
     this.setAttribute("aria-expanded", open ? "true" : "false");
-    var rest = PATHS[openKey] ? PATHS[openKey].rest.length : 0;
+    var rest = PATHS[openKey].rest.length;
     this.textContent = open
       ? "收起其餘全部（" + rest + " 項）↑"
       : "展開其餘全部（" + rest + " 項）↓";
@@ -1281,6 +1659,7 @@
     closePanel(true);
   });
 
+  // ---- course detail pop-up card ----
   var dialog = document.getElementById("course-dialog");
   var starBtn = document.getElementById("dialog-star");
   var doneBtn = document.getElementById("dialog-done");
@@ -1304,9 +1683,20 @@
     currentCourse = c;
     lastCourseBtn = btn || null;
     document.getElementById("dialog-where").textContent = c.source + " · " + c.purpose;
-    document.getElementById("course-dialog-title").textContent = c.title;
+    document.getElementById("course-dialog-title").innerHTML =
+      pathIconHtml(c.source)
+      + '<span class="dialog-title-text">' + esc(c.title) + "</span>";
+    // subcategory: overview courses carry _sub; homepage path courses
+    // may not, so derive it the same way when the purpose is work
+    var sub = c._sub || ((c.purpose === "工作使用" || c.purpose === "工作應用")
+      ? ovSubcat(c) : "");
+    var ovCourse = OV_BY_URL[url];
+    var group = c.group || (ovCourse && ovCourse.group) || "";
     document.getElementById("dialog-tags").innerHTML =
-      '<span class="dialog-tag purpose">' + esc(c.purpose) + "</span>"
+      '<span class="dialog-tag purpose" style="' + ovPurposeVars(c) + '">' + esc(c.purpose) + "</span>"
+      + (sub ? '<span class="dialog-tag subcat" style="' + ovSubcatVars(sub) + '">'
+          + esc(sub) + "</span>" : "")
+      + (group ? '<span class="dialog-tag">系列：' + esc(group) + "</span>" : "")
       + '<span class="dialog-tag">' + esc(c.source) + "</span>"
       + '<span class="dialog-tag">程度：' + esc(c.level) + "</span>";
     document.getElementById("dialog-desc").textContent = c.desc || "";
@@ -1348,6 +1738,7 @@
     refreshMarks();
   });
   document.getElementById("dialog-close").addEventListener("click", closeCourse);
+  // click on the backdrop (outside the card) closes
   dialog.addEventListener("click", function(e){
     if (e.target !== dialog) return;
     var r = dialog.getBoundingClientRect();
@@ -1359,24 +1750,200 @@
     currentCourse = null;
     if (lastCourseBtn) lastCourseBtn.focus();
   });
-  if (P && P.onChange){
-    P.onChange(function(){
-      refreshMarks();
-      syncDialogToggles();
-    });
-  }
   window.addEventListener("storage", function(e){
     if (e.key === KEY_DONE || e.key === KEY_STAR){
       refreshMarks();
       syncDialogToggles();
     }
   });
+  var OV_SOURCE_LABEL = {
+    "Grok University": "Grok University",
+    "Claude Academy": "Claude Academy",
+    "Google AI": "Google AI 生態",
+    "Microsoft AI": "Microsoft AI 生態",
+    "OpenAI Academy": "OpenAI Academy"
+  };
+  var OV_SOURCES = ["Grok University", "Claude Academy", "Google AI", "Microsoft AI", "OpenAI Academy"];
+  // source platform icons, as on the live course map
+  // (ai-course-maps/icons/): inline SVG, except OpenAI which ships
+  // as a PNG under assets/. Google is the complete four-colour G
+  // with padding inside its viewBox, so no edge is cropped.
+  var OV_SOURCE_ICON = {
+    "Grok University": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#000000" fill-rule="evenodd" d="M22.209 12C22.209 13.421 21.909 14.838 21.333 16.137C20.791 17.359 20.008 18.472 19.04 19.394C15.722 22.552 10.68 23.111 6.752 20.756C5.82 20.198 4.979 19.491 4.27 18.668C3.506 17.783 2.896 16.766 2.475 15.674C2.024 14.505 1.791 13.253 1.791 12C1.791 10.579 2.091 9.162 2.667 7.863C3.209 6.64 3.992 5.528 4.961 4.606C8.278 1.448 13.32 0.889 17.248 3.243C18.18 3.802 19.021 4.509 19.73 5.332C20.494 6.217 21.104 7.234 21.525 8.326C21.976 9.495 22.209 10.747 22.209 12ZM12.14 8.123L11.935 8.175L11.744 8.273L11.584 8.419L11.467 8.599L11.407 8.803L11.408 9.009L11.455 9.206L11.524 9.397L11.596 9.585L11.66 9.777L11.723 9.97L11.784 10.162L11.844 10.357L11.902 10.551L11.958 10.746L12.011 10.942L12.066 11.137L12.138 11.327L12.238 11.499L12.373 11.645L12.54 11.757L12.727 11.83L12.93 11.859L13.138 11.841L13.341 11.777L13.527 11.668L13.683 11.519L13.799 11.336L13.866 11.135L13.884 10.928L13.856 10.724L13.807 10.527L13.755 10.331L13.699 10.136L13.641 9.942L13.581 9.748L13.519 9.555L13.454 9.364L13.39 9.172L13.325 8.98L13.257 8.789L13.175 8.606L13.064 8.44L12.918 8.305L12.743 8.206L12.552 8.142L12.348 8.114ZM17.633 7.168L17.43 7.292L17.31 7.486L17.284 7.689L17.317 7.875L17.384 8.047L17.458 8.215L17.528 8.385L17.595 8.556L17.658 8.729L17.717 8.906L17.773 9.083L17.826 9.262L17.874 9.442L17.92 9.625L17.962 9.81L18.005 9.993L18.055 10.171L18.126 10.341L18.222 10.495L18.346 10.626L18.497 10.732L18.676 10.801L18.882 10.819L19.101 10.763L19.288 10.615L19.405 10.417L19.464 10.212L19.486 10.009L19.472 9.815L19.436 9.627L19.396 9.443L19.352 9.261L19.304 9.08L19.25 8.902L19.195 8.724L19.135 8.549L19.07 8.376L19.004 8.204L18.935 8.033L18.861 7.865L18.775 7.706L18.672 7.557L18.547 7.426L18.401 7.313L18.239 7.222L18.055 7.16L17.852 7.134Z" clip-rule="evenodd"/></svg>',
+    "Claude Academy": '<svg width="248" height="248" viewBox="0 0 248 248" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z" fill="#D97757"/> </svg>',
+    "Google AI": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-2.013 13.341-5.232l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>',
+    "Microsoft AI": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="7" height="7" x="1" y="1" fill="#F25022"/><rect width="7" height="7" x="8" y="1" fill="#7FBA00"/><rect width="7" height="7" x="1" y="8" fill="#00A4EF"/><rect width="7" height="7" x="8" y="8" fill="#FFB900"/></svg>',
+    "OpenAI Academy": '<img src="data:image/png;base64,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" alt="" width="128" height="128" loading="lazy" />'
+  };
+  function ovIcon(source){
+    return '<span class="src-ico" data-brand="' + esc(source) + '" aria-hidden="true">'
+      + (OV_SOURCE_ICON[source] || "") + "</span>";
+  }
+  // homepage five course-map entrance cards reuse the same icon set
+  document.querySelectorAll("[data-map-icon]").forEach(function(el){
+    el.innerHTML = OV_SOURCE_ICON[el.getAttribute("data-map-icon")] || "";
+  });
+  // homepage path previews rendered before this icon set existed:
+  // fill their placeholder icon spans now
+  document.querySelectorAll("[data-path-icon]").forEach(function(el){
+    el.innerHTML = OV_SOURCE_ICON[el.getAttribute("data-path-icon")] || "";
+  });
+  // purpose colours from the live course map; 工作應用 is a sample-page
+  // purpose the live map does not have yet, coloured to sit with the rest
+  var OV_PURPOSE_STYLE = {
+    "認識 AI 基礎": { bg: "#E7F0FA", ink: "#1F4F73" },
+    "個人使用": { bg: "#F1E2EC", ink: "#7A3E6B" },
+    "工作使用": { bg: "#F8EADF", ink: "#B8450A" },
+    "工作應用": { bg: "#F9E4DE", ink: "#A13D2D" },
+    "教學與組織": { bg: "#EAF6EE", ink: "#2F6B4F" },
+    "寫程式與開發": { bg: "#E8EEF8", ink: "#2F4F8A" },
+    "導入與管理": { bg: "#FBE3B0", ink: "#7A4F08" }
+  };
+  function ovPurposeStyle(purpose){
+    return OV_PURPOSE_STYLE[purpose] || { bg: "#FBE3CF", ink: "#C45416" };
+  }
+  function ovPurposeVars(c){
+    var st = ovPurposeStyle(c.purpose);
+    return "--pc:" + st.ink + ";--pbg:" + st.bg + ";--pink:" + st.ink;
+  }
+  // six daily-work subcategories, one colour each: muted light grounds
+  // with dark ink, picked to sit with the purpose colours above and the
+  // warm cream / orange brand, and to stay distinct from the orange
+  // 工作使用 / 工作應用 purpose pill they appear beside
+  var OV_SUBCAT_STYLE = {
+    "文件與會議": { bg: "#E1EBF5", ink: "#2E5673" },
+    "銷售與業務開發": { bg: "#F6DFE8", ink: "#84365E" },
+    "行銷與內容": { bg: "#EAE2F5", ink: "#5B3E8A" },
+    "數據與分析": { bg: "#DDEEEA", ink: "#1E5F57" },
+    "自動化與代理": { bg: "#E6EEDB", ink: "#47632C" },
+    "研究與其他職能": { bg: "#F3E7D3", ink: "#77551F" }
+  };
+  function ovSubcatStyle(sub){
+    return OV_SUBCAT_STYLE[sub] || { bg: "#FBE3CF", ink: "#C45416" };
+  }
+  function ovSubcatVars(sub){
+    var st = ovSubcatStyle(sub);
+    return "--sbg:" + st.bg + ";--sink:" + st.ink;
+  }
+  function ovSubcatPill(sub){
+    return '<span class="subcat-pill" style="' + ovSubcatVars(sub) + '">'
+      + esc(sub) + "</span>";
+  }
+  // UI filter merges the two underlying purpose tags 工作使用 and
+  // 工作應用 into one entry, 日常工作, so the six daily-work
+  // subcategories below always describe the same merged set.
+  // Course data keeps its original tag: card / dialog purpose pills
+  // still show 工作使用 or 工作應用 in their own colours.
+  var OV_WORK_PURPOSES = ["工作使用", "工作應用"];
+  function ovPurposeGroup(purpose){
+    return OV_WORK_PURPOSES.indexOf(purpose) > -1 ? "日常工作" : purpose;
+  }
+  function ovSubcat(c){
+    var t = c.title.toLowerCase();
+    if (/customer support|customer service|for support\b/.test(t)) return "研究與其他職能";
+    if (/sales|prospect|outreach|account management|customer call|founder-led|\bsdr\b/.test(t)) return "銷售與業務開發";
+    if (/marketing|content|social media|image|video|design|brand|\bseo\b|creative|writing/.test(t)) return "行銷與內容";
+    if (/data|analy|dashboard|spreadsheet|excel|sheets|report/.test(t)) return "數據與分析";
+    if (/meeting|document|\bdocs\b|word|slides|powerpoint|presentation|email|outlook|workspace|note/.test(t)) return "文件與會議";
+    if (/agent|automat|workflow|\bbot\b/.test(t)) return "自動化與代理";
+    return "研究與其他職能";
+  }
 
-  function boot(courses){
-    var mapped = courses.map(asCourse);
-    var beginner = mapped.filter(function(c){
-      return c.purpose === "認識 AI 基礎" && c.level === "入門";
+  var PATH_ORDER = {"beginner": ["https://learn.grok.com/courses/ai-foundations", "https://academy.openai.com/public/courses/ai-foundations-dnq5w", "https://academy.claude.com/courses/ai-fluency-framework-foundations", "https://academy.claude.com/courses/ai-capabilities-and-limitations", "https://www.skills.google/course_templates/536", "https://grow.google/ai-essentials/", "https://www.coursera.org/learn/google-ai-fundamentals", "https://www.skills.google/course_templates/539", "https://www.skills.google/course_templates/1860", "https://www.skills.google/course_templates/541", "https://www.coursera.org/professional-certificates/google-ai", "https://learn.grok.com/learn/article/ai-durable-skills-framework", "https://www.skills.google/course_templates/946", "https://microsoft.github.io/AI-For-Beginners/#/lessons/0-course-setup/setup.md", "https://microsoft.github.io/AI-For-Beginners/#/lessons/1-Intro/README.md", "https://microsoft.github.io/AI-For-Beginners/#/lessons/2-Symbolic/README.md", "https://microsoft.github.io/AI-For-Beginners/#/lessons/3-NeuralNetworks/03-Perceptron/README.md", "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/1-intro-to-ML/README.md", "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/2-history-of-ML/README.md", "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/3-fairness/README.md", "https://microsoft.github.io/ML-For-Beginners/#/1-Introduction/4-techniques-of-ML/README.md", "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/01-defining-data-science/README.md", "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/02-ethics/README.md", "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/03-defining-data/README.md", "https://microsoft.github.io/Data-Science-For-Beginners/#/1-Introduction/04-stats-and-probability/README.md", "https://microsoft.github.io/Data-Science-For-Beginners/#/2-Working-With-Data/07-python/README.md"], "workSuggested": ["https://academy.claude.com/courses/claude-101", "https://www.skills.google/course_templates/1674", "https://grow.google/ai-for-small-businesses/", "https://www.coursera.org/learn/google-ai-for-brainstorming-and-planning", "https://www.coursera.org/learn/google-ai-for-research-and-insights", "https://www.coursera.org/learn/google-ai-for-writing-and-communicating", "https://www.coursera.org/learn/google-ai-for-content-creation", "https://www.coursera.org/learn/google-ai-for-data-analysis", "https://www.skills.google/course_templates/888", "https://academy.claude.com/courses/introduction-to-claude-cowork", "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv", "https://academy.openai.com/public/courses/agents-and-workflows-y0qoc", "https://antigravity.google/docs/learn/knowledge-work/", "https://grok.com/guides/bot/grok-bot-for-marketing", "https://grok.com/guides/bot/grok-bot-for-seo-and-aeo", "https://grok.com/guides/bot/grok-bot-for-support", "https://grok.com/guides/bot/grok-bot-for-pms", "https://antigravity.google/docs/learn/draft-a-launch-brief/", "https://antigravity.google/docs/learn/build-interactive-quarterly-review/", "https://academy.openai.com/public/courses/creating-documents-slides-and-spreadsheets-9my6i"], "workRest": ["https://academy.claude.com/courses/introduction-to-claude-tag", "https://www.skills.google/course_templates/896", "https://www.skills.google/course_templates/914", "https://www.skills.google/course_templates/931", "https://www.skills.google/course_templates/905", "https://www.skills.google/course_templates/943", "https://www.skills.google/course_templates/1783", "https://www.skills.google/course_templates/1135", "https://www.skills.google/course_templates/1179", "https://www.skills.google/course_templates/1868", "https://www.skills.google/course_templates/1349", "https://www.skills.google/course_templates/1369", "https://www.skills.google/course_templates/1357", "https://www.skills.google/course_templates/1366", "https://www.skills.google/course_templates/1363", "https://www.skills.google/course_templates/1353", "https://www.skills.google/course_templates/1371", "https://www.skills.google/course_templates/1355", "https://www.skills.google/course_templates/1350", "https://www.skills.google/course_templates/1351", "https://www.skills.google/course_templates/1367", "https://www.skills.google/course_templates/1416", "https://www.skills.google/course_templates/1419", "https://www.skills.google/course_templates/1421", "https://www.skills.google/course_templates/1433", "https://www.skills.google/course_templates/1449", "https://www.skills.google/course_templates/1480", "https://www.skills.google/course_templates/1485", "https://www.skills.google/course_templates/1467", "https://www.skills.google/course_templates/1476", "https://www.skills.google/course_templates/1488", "https://www.skills.google/course_templates/1472", "https://www.skills.google/course_templates/1494", "https://www.skills.google/course_templates/1486", "https://www.skills.google/course_templates/1473", "https://www.skills.google/course_templates/1477", "https://www.skills.google/course_templates/1498", "https://www.skills.google/course_templates/1490", "https://www.skills.google/course_templates/1491", "https://www.skills.google/course_templates/1474", "https://www.skills.google/course_templates/1492", "https://www.skills.google/course_templates/1487", "https://www.skills.google/course_templates/1484", "https://www.skills.google/course_templates/1499", "https://www.skills.google/course_templates/1495", "https://www.skills.google/course_templates/1489", "https://www.skills.google/course_templates/1479", "https://www.skills.google/course_templates/1493", "https://www.skills.google/course_templates/1852", "https://grow.google/healthcare", "https://learn.grok.com/courses/grok-bot-for-marketing", "https://learn.grok.com/courses/grok-bot-for-gtm-from-prospecting-to-customer-calls", "https://learn.grok.com/courses/grok-bot-for-customer-support", "https://learn.grok.com/courses/grok-bot-for-financial-services", "https://grok.com/guides/bot/grok-bot-for-gtm", "https://grok.com/guides/bot/grok-bot-for-sdrs", "https://grok.com/guides/bot/grok-bot-for-post-sales", "https://grok.com/guides/bot/grok-bot-for-founder-led-sales", "https://grok.com/guides/bot/grok-bot-for-clay", "https://grok.com/guides/bot/grok-bot-for-granola", "https://grok.com/guides/bot/how-to-use-ai-for-sales-prospecting-to-scale-gtm-outbound", "https://grok.com/guides/bot/account-research-team-for-sales-reps", "https://grok.com/guides/bot/ai-buying-signals-outbound", "https://grok.com/guides/bot/ai-lead-enrichment", "https://grok.com/guides/bot/ai-sales-email-automation", "https://grok.com/guides/bot/ai-sdr-agent-templates", "https://grok.com/guides/bot/scale-outbound-prospecting", "https://grok.com/guides/bot/grok-bot-for-performance-marketing", "https://grok.com/guides/bot/grok-bot-for-video-editing", "https://grok.com/guides/bot/hiring-team-bots-for-marketing", "https://grok.com/guides/bot/grok-bot-for-managing-a-medical-editing-portal", "https://grok.com/guides/bot/grok-bot-for-recruiting", "https://grok.com/guides/bot/grok-bot-for-legal-ops", "https://grok.com/guides/bot/grok-bot-for-linear", "https://grok.com/guides/bot/designing-grok-bot-with-grok-bot", "https://academy.openai.com/public/courses/november-part-1-five-new-ways-to-use-chatgpt-at-work-enterprise-release-drop-3xd2t", "https://academy.openai.com/public/courses/dots-for-enterprise-put-your-always-on-agent-to-work-enterprise-release-drop-04z5u", "https://academy.openai.com/public/courses/chatgpt-images-2-6-create-a-campaign-visual-and-refine-the-details-enterprise-release-drop-ezvy9", "https://academy.openai.com/public/courses/chatgpt-sites-turn-scattered-files-into-one-searchable-team-resource-enterprise-release-drop-n66rb", "https://academy.openai.com/public/courses/chatgpt-slides-turn-your-research-into-a-deck-your-team-can-edit-enterprise-release-drop-euhzv", "https://academy.openai.com/public/courses/intelligent-ui-explore-what-if-questions-right-in-your-chat-enterprise-release-drop-buz54", "https://academy.openai.com/public/courses/introduction-to-astra-and-chatgpt-work-p3cxd", "https://academy.openai.com/public/courses/setting-up-and-personalizing-chatgpt-work-gsfmw", "https://academy.openai.com/public/courses/choosing-the-right-gpt-6-astra-reasoning-level-d0ckl", "https://academy.openai.com/public/courses/connecting-and-using-apps-and-files-fewaq", "https://academy.openai.com/public/courses/analyzing-data-with-astra-ky2g0", "https://academy.openai.com/public/courses/creating-and-refining-images-with-chatgpt-images-8324n", "https://academy.openai.com/public/courses/collaborate-in-real-time-with-chatgpt-sites-via7n", "https://academy.openai.com/public/courses/preparing-for-decisions-with-chatgpt-voice-hgt66", "https://academy.claude.com/courses/ai-fluency-for-scientists"], "manage": ["https://learn.grok.com/learn/article/ai-adoption-maturity-model", "https://www.skills.google/course_templates/1401", "https://www.skills.google/course_templates/1587", "https://academy.openai.com/public/courses/ai-leadership-kaf7k", "https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence", "https://learn.grok.com/courses/grok-bot-for-enterprise-teams", "https://www.skills.google/focuses/124709?parent=catalog", "https://www.skills.google/course_templates/1600", "https://www.skills.google/course_templates/1402", "https://grok.com/guides/bot/grok-bot-for-admins", "https://learn.grok.com/courses/grok-bot-for-admins", "https://learn.grok.com/courses/grok-build-for-admins"]};
+  function displayDuration(d){
+    d = String(d || "").trim();
+    if (!d || d === "無" || d.indexOf("無") === 0) return "";
+    return d;
+  }
+  function asCourse(c){
+    return {
+      title: c.title || "",
+      source: c.source || "",
+      purpose: c.purpose || "",
+      level: c.level_filter || c.level || "",
+      duration: displayDuration(c.duration),
+      type: c.type || "",
+      url: c.url || "",
+      desc: c.desc || "",
+      group: c.group || ""
+    };
+  }
+  function ordered(list, order){
+    var by = {}, out = [], seen = {};
+    list.forEach(function(c){ if (c.url) by[c.url] = c; });
+    order.forEach(function(url){
+      if (by[url] && !seen[url]){ seen[url] = 1; out.push(by[url]); }
     });
+    list.forEach(function(c){
+      if (c.url && !seen[c.url]){ seen[c.url] = 1; out.push(c); }
+    });
+    return out;
+  }
+  function extractCourses(html){
+    var marker = "const COURSES = ";
+    var start = html.indexOf(marker);
+    if (start < 0) throw new Error("COURSES missing");
+    var i = html.indexOf("[", start);
+    var depth = 0, inStr = false, escCh = false;
+    for (var k = i; k < html.length; k++){
+      var ch = html.charAt(k);
+      if (inStr){
+        if (escCh) escCh = false;
+        else if (ch === "\\") escCh = true;
+        else if (ch === "\"") inStr = false;
+        continue;
+      }
+      if (ch === "\"") inStr = true;
+      else if (ch === "[") depth++;
+      else if (ch === "]"){
+        depth--;
+        if (depth === 0) return JSON.parse(html.slice(i, k + 1));
+      }
+    }
+    throw new Error("COURSES unclosed");
+  }
+  function setCourseTotal(n){
+    document.querySelectorAll("[data-course-total]").forEach(function(el){
+      el.textContent = String(n);
+    });
+    document.querySelectorAll("[data-course-total-label]").forEach(function(el){
+      el.textContent = "課程總覽（" + n + " 項）→";
+    });
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", "深度 AI 研究所：企業 AI 應用知識庫。整合 " + n + " 項五大官方 AI 課程地圖與實戰文章存檔，專為行銷與營運人員整理。");
+  }
+  function applyPathCopy(){
+    var b = PATHS.beginner.courses.length;
+    var w = PATHS.work.courses.length;
+    var wr = PATHS.work.rest.length;
+    var m = PATHS.manage.courses.length;
+    var cards = document.querySelectorAll(".paths .path");
+    if (cards[0]){
+      cards[0].querySelector(".path-count").innerHTML = "共 <b>" + b + "</b> 項 · 認識 AI 基礎 × 入門";
+      cards[0].querySelector(".preview-note").textContent = "建議先看首三項，其餘 " + Math.max(b - 3, 0) + " 項在清單裡按次序排列。";
+      cards[0].querySelector(".path-btn").textContent = "查看 " + b + " 項清單 ↓";
+    }
+    if (cards[1]){
+      cards[1].querySelector(".path-count").innerHTML = "建議 <b>" + w + "</b> 項 · 其餘全部 " + wr + " 項";
+      cards[1].querySelector(".preview-note").textContent = "用途標籤「工作使用」合共 " + (w + wr) + " 項，建議的 " + w + " 項排在前面，其餘 " + wr + " 項在清單裡可展開。";
+      cards[1].querySelector(".path-btn").textContent = "查看 " + (w + wr) + " 項清單 ↓";
+    }
+    if (cards[2]){
+      cards[2].querySelector(".path-count").innerHTML = "共 <b>" + m + "</b> 項 · 用途標籤「導入與管理」";
+      cards[2].querySelector(".preview-note").textContent = m + " 項全部列出，建議先看首五項。";
+      cards[2].querySelector(".path-btn").textContent = "查看 " + m + " 項清單 ↓";
+    }
+    PATHS.beginner.buttonLabel = "查看 " + b + " 項清單 ↓";
+    PATHS.beginner.basis = "課程地圖「零基礎入門」篩選的全部結果（用途標籤：認識 AI 基礎，程度：入門），共 " + b + " 項，按入門先後排序，首五項標了「建議」。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
+    PATHS.work.buttonLabel = "查看 " + (w + wr) + " 項清單 ↓";
+    PATHS.work.basis = "用途標籤「工作使用」的全部 " + (w + wr) + " 項。建議先看這 " + w + " 項：由日常工具入手，涵蓋寫作、研究、內容、數據與協作，再到代理與工作流，首五項標了「建議」。其餘 " + wr + " 項在清單底部按「展開其餘全部」查看。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
+    PATHS.manage.buttonLabel = "查看 " + m + " 項清單 ↓";
+    PATHS.manage.basis = "用途標籤「導入與管理」的全部 " + m + " 項，按先看成熟度與入門、再看推行與管理的次序排，首五項標了「建議」。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
+  }
+  function bootCourses(raw){
+    var mapped = raw.map(asCourse);
+    mapped.forEach(function(c){ OV_BY_URL[c.url] = c; });
+    var beginner = mapped.filter(function(c){ return c.purpose === "認識 AI 基礎" && c.level === "入門"; });
     var work = mapped.filter(function(c){ return c.purpose === "工作使用"; });
     var manage = mapped.filter(function(c){ return c.purpose === "導入與管理"; });
     PATHS.beginner.courses = ordered(beginner, PATH_ORDER.beginner);
@@ -1386,29 +1953,36 @@
     });
     var suggestedUrls = {};
     suggested.forEach(function(c){ suggestedUrls[c.url] = 1; });
-    var restPool = work.filter(function(c){ return !suggestedUrls[c.url]; });
     PATHS.work.courses = suggested;
-    PATHS.work.rest = ordered(restPool, PATH_ORDER.workRest);
+    PATHS.work.rest = ordered(work.filter(function(c){ return !suggestedUrls[c.url]; }), PATH_ORDER.workRest);
     PATHS.manage.courses = ordered(manage, PATH_ORDER.manage);
     PATHS.manage.rest = [];
-    rebuildIndex();
+    BY_URL = {};
+    Object.keys(PATHS).forEach(function(k){
+      PATHS[k].courses.concat(PATHS[k].rest).forEach(function(c){ BY_URL[c.url] = c; });
+    });
+    setCourseTotal(raw.length);
     applyPathCopy();
     fillPreviews();
     refreshMarks();
   }
-
+  if (P && P.onChange){
+    P.onChange(function(){ refreshMarks(); syncDialogToggles(); });
+  }
   fetch("./ai-course-maps/index.html").then(function(res){
     if (!res.ok) throw new Error("course map " + res.status);
     return res.text();
   }).then(function(html){
-    boot(extractCourses(html));
+    bootCourses(extractCourses(html));
   }).catch(function(){
     var line = document.getElementById("progress-line");
-    if (line && !line.textContent) line.textContent = "課程清單暫時讀不到，請稍後再整理頁面。";
+    if (line) line.textContent = "課程清單暫時讀不到，請稍後再整理頁面。";
   });
+
 })();
 </script>
 <script>
+
 (function(){
   function readMarkedArticles(rootId){
     var root = document.getElementById(rootId);
@@ -1433,6 +2007,8 @@
   ARTICLES.forEach(function(a){ if (FEATURED_HREFS[a.href]) a.featured = true; });
   var LATEST = readMarkedArticles("home-latest-src");
   if (!LATEST.length) LATEST = ARTICLES.slice(0, 10);
+  var postTotal = document.querySelector("[data-post-total]");
+  if (postTotal) postTotal.textContent = String(ARTICLES.length);
   var TOPICS = ["全部","AI 代理","AI 工作流","AI 行銷","AI 技能","AI 工具懶人包","Grok","Claude","Gemini"];
 
   var grid = document.getElementById("grid");
@@ -1503,10 +2079,9 @@
     clearBtn.style.display = state.query ? "flex" : "none";
 
     var note = document.querySelector("#articles .sec-note");
-    if (note) note.textContent = "搜尋與主題篩選會查全部 " + ARTICLES.length + " 篇，點文章卡上的標籤也可以篩選。";
+    if (note) note.textContent = "搜尋與主題篩選會查全部 " + ARTICLES.length + " 篇，點擊文章卡上的標籤也可以篩選。";
     var showAll = document.getElementById("show-all");
     if (showAll) showAll.textContent = "顯示全部 " + ARTICLES.length + " 篇";
-
     if (filtering){
       countEl.innerHTML = "找到 <b>" + list.length + "</b> 篇";
     } else if (state.expanded){
@@ -1560,6 +2135,7 @@
 
   render();
 })();
+
 </script>
 </body>
 </html>
