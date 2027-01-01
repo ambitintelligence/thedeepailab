@@ -431,7 +431,9 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:22px 18px;text-decoration:none;display:block;
   }
-  .map:hover{border-color:var(--orange);background:var(--card-hover)}
+  .map{transition:transform .15s ease,background .15s ease,border-color .15s ease}
+  .map:hover{border-color:var(--orange);background:#fdeed3;transform:translateY(-2px)}
+  .map:active{transform:scale(.98);background:#f7e0bd}
   /* icon + count + unit: count and unit share a baseline, the icon
      centres against the count line instead of riding on the baseline */
   .count-row{display:flex;align-items:baseline}
@@ -445,7 +447,8 @@
   .map-all{background:var(--burnt);border-color:var(--burnt)}
   .map-all .count,.map-all .unit,.map-all h3{color:#fff8ec}
   .map-all p{color:#f6d9bd}
-  .map-all:hover{background:var(--burnt);border-color:var(--burnt)}
+  .map-all:hover{background:#b34a12;border-color:#b34a12}
+  .map-all:active{background:#9c3f0e;border-color:#9c3f0e}
 
   /* articles */
   .search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
