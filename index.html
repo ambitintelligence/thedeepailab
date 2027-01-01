@@ -270,6 +270,42 @@
     .path .who{min-height:calc(1.55em * 2)}
     .path .path-count{min-height:52px}
   }
+  @media (min-width:901px){
+    .path .path-count{white-space:nowrap}
+  }
+  /* Three-column widths: row-by-row alignment across the three cards
+     with subgrid. .paths defines eight shared rows (card title, intro,
+     count pill, preview items 1-3, note, button); each card and its
+     preview list subgrid those rows, so item 1 starts on one line in
+     all three cards, item 2 on the next shared line and item 3 on the
+     next, however many lines each course name takes. No fixed height
+     is reserved for a short name: a shared row is only as tall as the
+     tallest item in that row, the meta line stays directly under its
+     title, and any difference lands as spacing below the meta, along
+     the connector line, before the next item. Stacked widths
+     (<=900px) keep the plain flex column above at natural heights,
+     and browsers without subgrid keep it at every width. */
+  @supports (grid-template-rows:subgrid){
+    @media (min-width:901px){
+      .paths{grid-template-rows:repeat(8,auto);row-gap:0}
+      .path{
+        display:grid;grid-template-rows:subgrid;
+        grid-template-columns:minmax(0,1fr);
+        grid-row:1/-1;height:auto;
+      }
+      /* the shared intro row already matches the tallest intro, so
+         the two-line reservation above is not needed here */
+      .path .who{min-height:0}
+      .path .path-count{justify-self:start}
+      .path ol{
+        display:grid;grid-template-rows:subgrid;
+        grid-template-columns:minmax(0,1fr);
+        grid-row:span 3;
+      }
+      .path .preview-note{margin-top:0;align-self:start}
+      .path-btn{align-self:start}
+    }
+  }
   .marks{display:inline-flex;gap:6px;margin-left:8px;vertical-align:2px}
   .marks:empty{display:none}
   .mark-star{color:var(--orange);font-size:16px;line-height:1}
@@ -1223,10 +1259,12 @@
     </div>
   </div>
 
-  <!-- learning paths, split by the course map's own purpose tags -->
+  <!-- learning paths: beginner, plus two editor-curated selections
+       (daily work and Agent tools) picked across the five platforms;
+       the daily-work subcategories stay as overview filters -->
   <section aria-labelledby="paths-h">
-    <div class="sec-head"><h2 id="paths-h">不知道先看哪一篇？</h2></div>
-    <p class="sec-note">按課程地圖的用途標籤分三條路線，每條都是不同的課程。點擊「查看清單」會在此頁打開該路線的清單；點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成，之後回來也找得到。</p>
+    <div class="sec-head"><h2 id="paths-h">我應該先學哪個 AI 課程？</h2></div>
+    <p class="sec-note">先選最貼近你目前工作的一條：未用過 AI，由零基礎入門開始；已經在用，想用得更順，看日常工作精選；想學 Agent 工具，看 Agent 工具精選。後兩條由編輯跨五個平台挑選，程度由入門到應用，學完即刻用得上。想按文件與會議、行銷與內容等子分類查看全部課程，可到課程地圖總覽篩選。點擊「查看清單」會在此頁打開該路線的清單；點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成，之後回來也找得到。</p>
     <p class="progress-line" id="progress-line" role="status"></p>
     <div class="paths">
       <div class="path">
@@ -1238,20 +1276,20 @@
         <button type="button" class="path-btn" data-path="beginner" aria-expanded="false" aria-controls="path-panel">查看 26 項清單 ↓</button>
       </div>
       <div class="path">
-        <h3>日常工作使用</h3>
-        <p class="who">想把 AI 用進寫作、研究、內容、數據與協作</p>
-        <p class="path-count">建議 <b>20</b> 項 · 其餘全部 90 項</p>
-        <ol data-preview="work"></ol>
-        <p class="preview-note">用途標籤「工作使用」共 110 項，建議的 20 項排在前面，其餘 90 項在清單裡可展開。</p>
-        <button type="button" class="path-btn" data-path="work" aria-expanded="false" aria-controls="path-panel">查看 110 項清單 ↓</button>
+        <h3>日常工作精選</h3>
+        <p class="who">做行銷、營運或創作，想即刻用進工作</p>
+        <p class="path-count">精選 <b data-path-count="daily">15</b> 項 · 跨五個平台</p>
+        <ol data-preview="daily"></ol>
+        <p class="preview-note" data-path-note="daily">建議先看首三項，其餘 12 項在清單裡按次序排列。</p>
+        <button type="button" class="path-btn" data-path="daily" aria-expanded="false" aria-controls="path-panel">查看 15 項清單 ↓</button>
       </div>
       <div class="path">
-        <h3>導入與管理</h3>
-        <p class="who">想在團隊或公司導入 AI，先看推行與管理方法</p>
-        <p class="path-count">共 <b>12</b> 項 · 用途標籤「導入與管理」</p>
-        <ol data-preview="manage"></ol>
-        <p class="preview-note">12 項全部列出，建議先看首五項。</p>
-        <button type="button" class="path-btn" data-path="manage" aria-expanded="false" aria-controls="path-panel">查看 12 項清單 ↓</button>
+        <h3>Agent 工具精選</h3>
+        <p class="who">想學用 Agent 工具處理多步驟任務</p>
+        <p class="path-count">精選 <b data-path-count="agent">15</b> 項 · 入門到應用</p>
+        <ol data-preview="agent"></ol>
+        <p class="preview-note" data-path-note="agent">建議先看首三項，其餘 12 項在清單裡按次序排列。</p>
+        <button type="button" class="path-btn" data-path="agent" aria-expanded="false" aria-controls="path-panel">查看 15 項清單 ↓</button>
       </div>
     </div>
 
@@ -1470,9 +1508,9 @@
 <script>
 (function(){
   var PATHS = {
-    beginner: { title: "零基礎入門清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] },
-    work: { title: "日常工作使用清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] },
-    manage: { title: "導入與管理清單", buttonLabel: "查看清單 ↓", basis: "", rest: [], courses: [] }
+    beginner: { title: "零基礎入門清單", buttonLabel: "查看 26 項清單 ↓", basis: "", rest: [], courses: [] },
+    daily: { title: "日常工作精選清單", buttonLabel: "查看 15 項清單 ↓", basis: "編輯精選 15 項，跨 Grok University、Google AI、Microsoft AI、Claude Academy 與 OpenAI Academy 五個平台，程度由入門到應用，按建議次序排列，首五項標了「建議」。想按子分類查看全部日常工作課程，可到課程地圖總覽篩選。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。", rest: [], courses: [], urls: ["https://www.coursera.org/learn/google-ai-for-content-creation", "https://microsoft.github.io/generative-ai-for-beginners/#/04-prompt-engineering-fundamentals/README", "https://academy.claude.com/courses/introduction-to-claude-cowork", "https://www.skills.google/course_templates/1487", "https://www.skills.google/course_templates/896", "https://www.coursera.org/learn/google-ai-for-research-and-insights", "https://academy.openai.com/public/courses/applied-ai-foundations-szsmv", "https://grok.com/guides/bot/grok-bot-for-marketing", "https://microsoft.github.io/generative-ai-for-beginners/#/05-advanced-prompts/README", "https://academy.openai.com/public/courses/creating-documents-slides-and-spreadsheets-9my6i", "https://grok.com/guides/bot/grok-bot-for-seo-and-aeo", "https://microsoft.github.io/generative-ai-for-beginners/#/10-building-low-code-ai-applications/README", "https://academy.openai.com/public/courses/creating-and-refining-images-with-chatgpt-images-8324n", "https://grok.com/guides/bot/ai-writing-content-brand-voice", "https://academy.openai.com/public/courses/analyzing-data-with-astra-ky2g0"] },
+    agent: { title: "Agent 工具精選清單", buttonLabel: "查看 15 項清單 ↓", basis: "由課程地圖「Agent 工具學習」精選 15 項，跨 Grok University、Google AI、Microsoft AI、Claude Academy 與 OpenAI Academy 五個平台，程度由入門到應用，以概念與工具入門為主，按建議次序排列，首五項標了「建議」。想查看全部 Agent 工具課程，可到課程地圖總覽用「Agent 工具學習」篩選。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。", rest: [], courses: [], urls: ["https://antigravity.google/docs/learn/how-agents-work/", "https://microsoft.github.io/ai-agents-for-beginners/01-intro-to-ai-agents/", "https://learn.grok.com/courses/coding-agents", "https://academy.claude.com/courses/claude-code-101", "https://www.skills.google/course_templates/1562", "https://github.com/microsoft/mcp-for-beginners/blob/main/00-Introduction/README.md", "https://codelabs.developers.google.com/getting-started-google-antigravity", "https://academy.openai.com/public/courses/get-started-with-codex-jkhsq", "https://learn.grok.com/courses/directing-agents", "https://microsoft.github.io/ai-agents-for-beginners/03-agentic-design-patterns/", "https://antigravity.google/docs/learn/verification-and-guardrails/", "https://academy.openai.com/public/courses/extend-codex-workflows-4e61p", "https://learn.grok.com/courses/rules-skills-and-mcps", "https://microsoft.github.io/ai-agents-for-beginners/04-tool-use/", "https://academy.openai.com/public/courses/design-and-build-agentic-systems-k5uke"] }
   };
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -1914,49 +1952,38 @@
   }
   function applyPathCopy(){
     var b = PATHS.beginner.courses.length;
-    var w = PATHS.work.courses.length;
-    var wr = PATHS.work.rest.length;
-    var m = PATHS.manage.courses.length;
     var cards = document.querySelectorAll(".paths .path");
     if (cards[0]){
       cards[0].querySelector(".path-count").innerHTML = "共 <b>" + b + "</b> 項 · 認識 AI 基礎 × 入門";
       cards[0].querySelector(".preview-note").textContent = "建議先看首三項，其餘 " + Math.max(b - 3, 0) + " 項在清單裡按次序排列。";
       cards[0].querySelector(".path-btn").textContent = "查看 " + b + " 項清單 ↓";
     }
-    if (cards[1]){
-      cards[1].querySelector(".path-count").innerHTML = "建議 <b>" + w + "</b> 項 · 其餘全部 " + wr + " 項";
-      cards[1].querySelector(".preview-note").textContent = "用途標籤「工作使用」合共 " + (w + wr) + " 項，建議的 " + w + " 項排在前面，其餘 " + wr + " 項在清單裡可展開。";
-      cards[1].querySelector(".path-btn").textContent = "查看 " + (w + wr) + " 項清單 ↓";
-    }
-    if (cards[2]){
-      cards[2].querySelector(".path-count").innerHTML = "共 <b>" + m + "</b> 項 · 用途標籤「導入與管理」";
-      cards[2].querySelector(".preview-note").textContent = m + " 項全部列出，建議先看首五項。";
-      cards[2].querySelector(".path-btn").textContent = "查看 " + m + " 項清單 ↓";
-    }
+    ["daily", "agent"].forEach(function(key, i){
+      var n = PATHS[key].courses.length;
+      PATHS[key].buttonLabel = "查看 " + n + " 項清單 ↓";
+      var card = cards[i + 1];
+      if (!card) return;
+      var countEl = card.querySelector("[data-path-count]");
+      if (countEl) countEl.textContent = String(n);
+      var noteEl = card.querySelector("[data-path-note]");
+      if (noteEl) noteEl.textContent = "建議先看首三項，其餘 " + Math.max(n - 3, 0) + " 項在清單裡按次序排列。";
+      card.querySelector(".path-btn").textContent = PATHS[key].buttonLabel;
+    });
     PATHS.beginner.buttonLabel = "查看 " + b + " 項清單 ↓";
     PATHS.beginner.basis = "課程地圖「零基礎入門」篩選的全部結果（用途標籤：認識 AI 基礎，程度：入門），共 " + b + " 項，按入門先後排序，首五項標了「建議」。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
-    PATHS.work.buttonLabel = "查看 " + (w + wr) + " 項清單 ↓";
-    PATHS.work.basis = "用途標籤「工作使用」的全部 " + (w + wr) + " 項。建議先看這 " + w + " 項：由日常工具入手，涵蓋寫作、研究、內容、數據與協作，再到代理與工作流，首五項標了「建議」。其餘 " + wr + " 項在清單底部按「展開其餘全部」查看。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
-    PATHS.manage.buttonLabel = "查看 " + m + " 項清單 ↓";
-    PATHS.manage.basis = "用途標籤「導入與管理」的全部 " + m + " 項，按先看成熟度與入門、再看推行與管理的次序排，首五項標了「建議」。點擊課程名稱會打開詳情卡，可以收藏，或者標記已完成。";
   }
   function bootCourses(raw){
     var mapped = raw.map(asCourse);
     mapped.forEach(function(c){ OV_BY_URL[c.url] = c; });
     var beginner = mapped.filter(function(c){ return c.purpose === "認識 AI 基礎" && c.level === "入門"; });
-    var work = mapped.filter(function(c){ return c.purpose === "工作使用"; });
-    var manage = mapped.filter(function(c){ return c.purpose === "導入與管理"; });
     PATHS.beginner.courses = ordered(beginner, PATH_ORDER.beginner);
     PATHS.beginner.rest = [];
-    var suggested = ordered(work, PATH_ORDER.workSuggested).filter(function(c){
-      return PATH_ORDER.workSuggested.indexOf(c.url) !== -1;
+    var byUrl = {};
+    mapped.forEach(function(c){ byUrl[c.url] = c; });
+    ["daily", "agent"].forEach(function(key){
+      PATHS[key].courses = PATHS[key].urls.map(function(u){ return byUrl[u]; }).filter(function(c){ return !!c; });
+      PATHS[key].rest = [];
     });
-    var suggestedUrls = {};
-    suggested.forEach(function(c){ suggestedUrls[c.url] = 1; });
-    PATHS.work.courses = suggested;
-    PATHS.work.rest = ordered(work.filter(function(c){ return !suggestedUrls[c.url]; }), PATH_ORDER.workRest);
-    PATHS.manage.courses = ordered(manage, PATH_ORDER.manage);
-    PATHS.manage.rest = [];
     BY_URL = {};
     Object.keys(PATHS).forEach(function(k){
       PATHS[k].courses.concat(PATHS[k].rest).forEach(function(c){ BY_URL[c.url] = c; });
