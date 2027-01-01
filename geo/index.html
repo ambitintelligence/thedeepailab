@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GEO 是什麼？香港與台灣中小企生成式引擎優化（GEO）指南｜深度 AI 研究所</title>
+  <link rel="icon" href="../ai-course-maps/favicon.png" type="image/png">
+  <link rel="canonical" href="https://ambitintelligence.github.io/thedeepailab/geo/">
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="LLMs.txt">
+  <meta name="description" content="GEO 是生成式引擎優化，目標是令 AI 答案提及、引用和正確描述你的品牌。這一頁用真實自測，講清楚香港與台灣中小企怎樣自己查、自己改、自己複測。">
+  <meta property="og:title" content="GEO 是什麼？香港與台灣中小企生成式引擎優化（GEO）指南｜深度 AI 研究所">
+  <meta property="og:description" content="GEO 是生成式引擎優化，目標是令 AI 答案提及、引用和正確描述你的品牌。這一頁用真實自測，講清楚香港與台灣中小企怎樣自己查、自己改、自己複測。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ambitintelligence.github.io/thedeepailab/geo/">
+  <meta property="og:site_name" content="深度 AI 研究所">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:image" content="https://ambitintelligence.github.io/thedeepailab/ai-course-maps/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="深度 AI 研究所 The Deep AI Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GEO 是什麼？香港與台灣中小企生成式引擎優化（GEO）指南｜深度 AI 研究所">
+  <meta name="twitter:description" content="GEO 是生成式引擎優化，目標是令 AI 答案提及、引用和正確描述你的品牌。這一頁用真實自測，講清楚香港與台灣中小企怎樣自己查、自己改、自己複測。">
+  <meta name="twitter:image" content="https://ambitintelligence.github.io/thedeepailab/ai-course-maps/og-cover.png">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"GEO 是什麼？香港與台灣中小企生成式引擎優化（GEO）指南｜深度 AI 研究所","description":"GEO 是生成式引擎優化，目標是令 AI 答案提及、引用和正確描述你的品牌。這一頁用真實自測，講清楚香港與台灣中小企怎樣自己查、自己改、自己複測。","inLanguage":"zh-Hant-HK","dateModified":"2026-12-27","mainEntityOfPage":"https://ambitintelligence.github.io/thedeepailab/geo/","author":{"@type":"Organization","name":"深度 AI 研究所"},"publisher":{"@type":"Organization","name":"深度 AI 研究所","url":"https://ambitintelligence.github.io/thedeepailab/"},"image":"https://ambitintelligence.github.io/thedeepailab/ai-course-maps/og-cover.png"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"GEO 和 SEO 有什麼分別？","acceptedAnswer":{"@type":"Answer","text":"SEO 爭搜尋結果排名和點擊，GEO 爭 AI 答案的提及、引用和描述準確度。兩者共用抓取和索引基礎，GEO 不取代 SEO。"}},{"@type":"Question","name":"做了 GEO，AI 就一定會推薦我嗎？","acceptedAnswer":{"@type":"Answer","text":"不會，也沒有人可以保證。GEO 能做的是量度現況、修正資料錯誤、提高被正確引用的機會，結果要靠複測驗證。"}},{"@type":"Question","name":"香港和台灣可以用同一套 GEO 方法嗎？","acceptedAnswer":{"@type":"Answer","text":"基本方法共通，平台優先次序、問題用語和本地來源要分開處理，量測記錄分開，數字不要平均。"}},{"@type":"Question","name":"llms.txt 是不是一定要做？","acceptedAnswer":{"@type":"Answer","text":"不是核心工作。Google 已表明搜尋不使用這類檔案；先做好可抓取的網頁內容、實體一致和第三方提及，llms.txt 最多是低成本的選擇性項目。"}}]},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"深度 AI 研究所","item":"https://ambitintelligence.github.io/thedeepailab/"},{"@type":"ListItem","position":2,"name":"GEO 實測","item":"https://ambitintelligence.github.io/thedeepailab/geo/"}]}]</script>
+  <style>
+    :root { --bg:#faedd9; --card:#fff8ec; --ink:#2b2724; --muted:#5c564f; --accent:#c45416; --pill:#f3d7b8; --rule:#e4c9a8; --cream:#fff4e4; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+    a { color:#9a3f10; }
+    .brandbar { background:var(--accent); color:var(--cream); position:sticky; top:0; z-index:30; }
+    .brandbar .bin { max-width:900px; margin:0 auto; padding:8px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .brandbar a { color:var(--cream); text-decoration:none; }
+    .brandname { font-weight:700; }
+    .subbtn { display:inline-flex; align-items:center; min-height:40px; padding:6px 14px; border-radius:999px; background:var(--card); color:var(--accent); font-weight:700; text-decoration:none; }
+    .brandbar a.subbtn, .brandbar a.subbtn:hover { color:var(--accent); text-decoration:none; }
+    .social { display:flex; gap:2px; }
+    .social a { display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; }
+    .social svg { width:18px; height:18px; fill:currentColor; }
+    .wrap { max-width:820px; margin:0 auto; padding:22px 18px 56px; }
+    .back { display:inline-flex; align-items:center; min-height:40px; padding:6px 12px; border:1px solid var(--rule); border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-weight:650; }
+    article { background:var(--card); border:1px solid var(--rule); border-radius:18px; padding:24px 22px; margin-top:14px; }
+    h1 { margin:0 0 14px; font-size:clamp(1.6rem,3.4vw,2.15rem); line-height:1.25; font-weight:800; }
+    h2 { margin:28px 0 10px; font-size:1.22rem; font-weight:700; }
+    p, li { font-weight:500; }
+    ul { padding-left:1.2em; }
+    .faq h3 { margin:16px 0 6px; font-size:1.02rem; font-weight:650; }
+    footer { margin-top:22px; color:var(--muted); font-size:13px; }
+    @media (max-width:720px) {
+      .brandbar .bin { flex-wrap:wrap; padding:8px 10px; }
+      .social { display:flex; }
+      .social a { width:36px; height:40px; }
+      body { overflow-x:hidden; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brandbar">
+    <div class="bin">
+      <a class="brandname" href="../">深度 AI 研究所</a>
+      <div style="display:flex;align-items:center;gap:8px;margin-left:auto">
+        <nav class="social" aria-label="深度 AI 研究所社交媒體">
+          <a href="https://www.instagram.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Instagram @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.67 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+          <a href="https://www.threads.com/@deepai.lab" target="_blank" rel="noopener" aria-label="Threads @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.3 11.3c-.1-.05-.2-.1-.3-.14-.18-3.2-1.93-5.03-4.87-5.05h-.04c-1.76 0-3.22.75-4.12 2.12l1.64 1.12c.67-1.02 1.72-1.24 2.48-1.24h.03c.98 0 1.72.28 2.2.85.35.41.58.98.69 1.7-.86-.15-1.79-.19-2.78-.14-2.79.16-4.58 1.79-4.46 4.05.06 1.15.63 2.14 1.61 2.78.83.55 1.9.81 3.01.75 1.47-.08 2.62-.64 3.42-1.67.61-.78.99-1.79 1.16-3.06.7.42 1.22.98 1.51 1.65.49 1.14.52 3.01-1.01 4.54-1.34 1.34-2.95 1.92-5.39 1.94-2.7-.02-4.75-.89-6.08-2.58C3.91 16.9 3.25 14.55 3.23 12c.02-2.55.68-4.9 1.96-6.64C6.52 3.67 8.57 2.8 11.27 2.78c2.73.02 4.82.9 6.17 2.6.66.84 1.16 1.89 1.49 3.12l1.93-.52c-.4-1.5-1.03-2.79-1.88-3.86C17.2 1.84 14.62.8 11.28.78h-.03C7.91.8 5.28 1.85 3.55 3.89 2.02 5.7 1.22 8.2 1.19 12v.01c.03 3.8.83 6.3 2.36 8.11 1.73 2.04 4.36 3.09 7.7 3.11h.03c2.96-.02 5.04-.8 6.78-2.54 2.28-2.28 2.21-5.13 1.45-6.89-.55-1.27-1.59-2.3-3.01-2.99zm-5.06 4.86c-1.23.07-2.51-.48-2.57-1.67-.05-.88.63-1.87 2.67-1.99.23-.01.46-.02.68-.02.73 0 1.41.07 2.03.21-.23 2.9-1.59 3.4-2.81 3.47z"/></svg></a>
+          <a href="https://x.com/thedeepailab" target="_blank" rel="noopener" aria-label="X @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a>
+          <a href="https://www.facebook.com/deepai.lab/" target="_blank" rel="noopener" aria-label="Facebook @deepai.lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.09 24 18.1 24 12.07z"/></svg></a>
+          <a href="https://t.me/thedeepailab" target="_blank" rel="noopener" aria-label="Telegram @thedeepailab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+        </nav>
+        <a class="subbtn" href="https://thedeepailab.substack.com/" target="_blank" rel="noopener">訂閱電子報</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <a class="back" href="../">← 返回深度 AI 研究所首頁</a>
+    <article>
+      <h1>GEO 是什麼？香港與台灣中小企生成式引擎優化指南</h1>
+
+      <h2>GEO 是什麼？</h2>
+      <p>GEO 是 Generative Engine Optimization，中文叫生成式引擎優化。SEO 的目標是令網頁在搜尋結果排得靠前；GEO 的目標是客人問 AI「這一區哪一間比較好」「這類服務有哪些選擇」的時候，AI 答案會提及你的品牌、引用你的資料，而且把資料講對。</p>
+      <p>兩者共用同一基礎：網頁要能被抓取、被索引、能顯示摘要。GEO 在這之上再處理三件事：AI 能不能正確辨識你的品牌實體、答案能不能抽取你的內容、不同來源的資料一不一致。</p>
+      <p>先講清楚：沒有人可以保證 AI 一定推薦某一家生意。做 GEO 量度的是能見度與資料正確程度，提及率和收入要分開看。</p>
+
+      <h2>我們先查了自己：真實自測結果</h2>
+      <p>2026 年 12 月 24 日，我們用深度 AI 研究所自己的品牌做了一次自測：五條問題，兩條品牌詞、三條非品牌詞，逐一問 ChatGPT、Gemini、Perplexity 和 Google AI 概覽，每條只問一次，屬單次小型採樣。</p>
+      <ul>
+        <li>Gemini：在兩條非品牌詞問題把我們排第一，引用來源包括本站和電子報。</li>
+        <li>Perplexity：品牌詞答得最準確，電子報連結正確；三條非品牌詞全部沒有提及我們，還明言找不到獨立的繁體中文 GEO 電子報。</li>
+        <li>ChatGPT：認得品牌，背景講對，但給出的兩個連結都錯，一個把 Instagram 帳號名當成網站，一個把電子報地址寫漏了一個字。</li>
+        <li>Google AI 概覽：把同名網站的資料混在一起，定位寫得很籠統。</li>
+      </ul>
+      <p>同一個品牌，四個平台，四種結果。這就是做 GEO 的起點：分平台報告，不取平均；被提及不等於資料正確；改完之後要用同一組問題複測。</p>
+
+      <h2>香港市場：先照顧哪個平台？</h2>
+      <p>香港用戶接觸 AI 的途徑和歐美不同，優先次序要按本地實際情況排：</p>
+      <ul>
+        <li>Google AI 概覽和 AI 模式直接出現在搜尋結果，接觸面最大，先照顧。</li>
+        <li>Gemini 已正式開放予香港用戶，是本地繁體中文查詢的重要入口。</li>
+        <li>Microsoft Copilot 常見於企業 Microsoft 365 環境，做 B2B 生意的要留意，資料來源和 Bing 索引有關。</li>
+        <li>ChatGPT 和 Claude 在香港的官方支援狀態與海外市場不同；如果你的客人包括海外或英文市場，仍然要照顧，純本地生意可以排後一點。</li>
+        <li>Perplexity 適合用來查引用來源，答案附連結，方便核對 AI 引了誰。</li>
+      </ul>
+      <p>平台政策經常變動，排優先次序之前，先查一次各平台官方支援地區名單。</p>
+
+      <h2>台灣市場：做法有什麼不同？</h2>
+      <p>台灣和香港同樣用繁體中文，GEO 的基本方法共通：實體資料一致、內容先答後述、第三方提及、固定問題重複量測。分別主要在三處：</p>
+      <ul>
+        <li>平台可用性不同。台灣用戶能正式使用的 AI 平台組合與香港不一樣，排優先次序時要按台灣的官方支援狀態，不要照搬香港次序。</li>
+        <li>搜尋用語不同。台灣客人問問題的用詞、慣用詞彙和香港有差別，問題面板要按台灣客人原話寫，內容用台灣讀者慣用的講法，不要把香港版本換幾個字就算。</li>
+        <li>本地來源不同。商家檔案、目錄、評價平台和媒體來源各有各的生態，第三方提及要爭取台灣本地可信來源，香港的目錄幫不到台灣生意。</li>
+      </ul>
+      <p>如果你的生意同時做香港和台灣市場，兩個市場的問題面板和量測記錄要分開，數字不要混在一起平均。</p>
+
+      <h2>中小企自己查：三步起步</h2>
+      <p>第一步，問一次自己的品牌。在你客人常用的平台，問一條品牌詞和兩條非品牌詞，例如「［你的品牌］是什麼公司」和「［地區］［行業］有哪些選擇」，截圖記錄答案和引用來源，這是你的基準。</p>
+      <p>第二步，統一實體資料。網站、商家檔案、社交帳號和目錄上的公司名稱、地址、電話、服務描述保持一致；官方帳號列一張清單，講明哪個帳號在哪個平台，減少 AI 把同名帳號和網站混在一起。</p>
+      <p>第三步，改最重要的三個頁面。開頭一兩句直接回答客人最常問的問題，加入服務範圍、地區、價格範圍和常見問題，令段落被 AI 單獨抽出時仍然講得通。改完隔四至八星期，用同一組問題、每條問三次複測，比較提及、引用和準確度有沒有變。</p>
+
+      <h2>想跟著完整流程做：《做好 GEO，讓 AI 推薦你》</h2>
+      <p>我們把整套方法寫成一本實作手冊，專為香港、台灣及其他繁體中文市場的中小企而寫：</p>
+      <ul>
+        <li>八步自查流程，由問題面板、跨平台採樣到修正和複測</li>
+        <li>三層量度：能見度、歸因、增量成效，分開看，不混為一談</li>
+        <li>八類 AI 資料錯誤圖鑑，連真實自測案例</li>
+        <li>六個行業打法、五類內容範本、30／60／90 日行動計劃</li>
+        <li>自動計算試算表、實作 prompts 和記錄表</li>
+      </ul>
+      <p>購買連結：<a href="https://payhip.com/b/DEUxe">https://payhip.com/b/DEUxe</a></p>
+
+      <h2>常見問題</h2>
+      <div class="faq">
+        <h3>GEO 和 SEO 有什麼分別？</h3>
+        <p>SEO 爭搜尋結果排名和點擊，GEO 爭 AI 答案的提及、引用和描述準確度。兩者共用抓取和索引基礎，GEO 不取代 SEO。</p>
+        <h3>做了 GEO，AI 就一定會推薦我嗎？</h3>
+        <p>不會，也沒有人可以保證。GEO 能做的是量度現況、修正資料錯誤、提高被正確引用的機會，結果要靠複測驗證。</p>
+        <h3>香港和台灣可以用同一套 GEO 方法嗎？</h3>
+        <p>基本方法共通，平台優先次序、問題用語和本地來源要分開處理，量測記錄分開，數字不要平均。</p>
+        <h3>llms.txt 是不是一定要做？</h3>
+        <p>不是核心工作。Google 已表明搜尋不使用這類檔案；先做好可抓取的網頁內容、實體一致和第三方提及，llms.txt 最多是低成本的選擇性項目。</p>
+      </div>
+
+      <h2>官方帳號</h2>
+      <p>深度 AI 研究所的官方帳號只有以下幾個，名稱相近的其他帳號和網站與本品牌無關：</p>
+      <ul>
+        <li>電子報（Substack）：<a href="https://thedeepailab.substack.com">https://thedeepailab.substack.com</a></li>
+        <li>本站（GitHub Pages）：<a href="https://ambitintelligence.github.io/thedeepailab/">https://ambitintelligence.github.io/thedeepailab/</a></li>
+        <li>Instagram：@deepai.lab，<a href="https://www.instagram.com/deepai.lab">https://www.instagram.com/deepai.lab</a></li>
+        <li>Threads：@deepai.lab，<a href="https://www.threads.com/@deepai.lab">https://www.threads.com/@deepai.lab</a></li>
+        <li>X：@thedeepailab，<a href="https://x.com/thedeepailab">https://x.com/thedeepailab</a></li>
+      </ul>
+      <p>補充說明：deepai.lab 是 Instagram 和 Threads 的帳號名稱，這個品牌沒有 deepai.lab 這個網站；@thedeepailab 是 X 帳號，Threads 上只有 @deepai.lab 一個帳號。</p>
+      <p>最後更新：2026 年 12 月 27 日</p>
+    </article>
+    <footer>深度 AI 研究所｜不談空話，只講實戰。</footer>
+  </div>
+</body>
+</html>
