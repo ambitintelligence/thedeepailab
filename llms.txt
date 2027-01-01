@@ -2,12 +2,13 @@
 
 > 企業 AI 應用知識庫｜專為不懂編程的行銷與營運夥伴設計。提供免程式碼（No-Code）AI 工具實戰文章、工作流 SOP、提示詞結構與五大官方 AI 課程地圖。
 
-最後更新：2026-12-28（香港時間）。課程地圖為個人整理，非各官方機構正式頁面。
+最後更新：2027-01-01（香港時間）。課程地圖為個人整理，非各官方機構正式頁面。
 
 ## 主要入口
 
 - [深度 AI 研究所首頁](https://ambitintelligence.github.io/thedeepailab/): 資源總入口，整合五大官方 AI 課程地圖與文章搜尋。
-- [文章目錄](https://ambitintelligence.github.io/thedeepailab/posts/): 28 篇自動同步的 Substack 實戰文章永久存檔，支援關鍵字與主題篩選。
+- [文章目錄](https://ambitintelligence.github.io/thedeepailab/posts/): 30 篇自動同步的 Substack 實戰文章永久存檔，支援關鍵字與主題篩選。
+- [GEO 是什麼？香港與台灣中小企生成式引擎優化指南](https://ambitintelligence.github.io/thedeepailab/geo/): GEO 是生成式引擎優化，目標是令 AI 答案提及、引用和正確描述你的品牌。這一頁用真實自測，講清楚香港與台灣中小企怎樣自己查、自己改、自己複測。
 - [Substack 電子報](https://thedeepailab.substack.com/): 每週 1～2 篇企業 AI 應用深度長文。
 
 ## 五大官方 AI 課程地圖（共 653 項學習內容）
