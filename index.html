@@ -426,7 +426,7 @@
   }
 
   /* maps */
-  .maps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .maps{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
   .map{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:22px 18px;text-decoration:none;display:block;
@@ -442,6 +442,10 @@
   .map .unit{font-size:14px;font-weight:700;color:var(--burnt)}
   .map h3{margin:10px 0 2px;font-size:16px;font-weight:700;line-height:1.4}
   .map p{margin:0;font-size:13px;color:var(--ink-2)}
+  .map-all{background:var(--burnt);border-color:var(--burnt)}
+  .map-all .count,.map-all .unit,.map-all h3{color:#fff8ec}
+  .map-all p{color:#f6d9bd}
+  .map-all:hover{background:var(--burnt);border-color:var(--burnt)}
 
   /* articles */
   .search-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -1126,11 +1130,13 @@
   }
 
   /* ---------- mobile ---------- */
+  @media (max-width:1100px) and (min-width:901px){
+    .maps{grid-template-columns:repeat(3,1fr)}
+  }
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;gap:30px;padding:38px 0 30px}
     .paths{grid-template-columns:1fr}
     .maps{grid-template-columns:repeat(2,1fr)}
-    .map:last-child{grid-column:span 2}
     .grid{grid-template-columns:1fr}
     .stats{gap:26px}
     .wrap{padding:0 18px}
@@ -1323,30 +1329,35 @@
     </div>
     <p class="sec-note">官方學習內容整理成地圖，可以按用途與程度篩選，進度記錄在本機，免註冊。深度 AI 研究所整理，非官方。</p>
     <div class="maps">
+      <a class="map map-all" href="./ai-course-maps/">
+        <span class="count-row"><span class="count" data-course-total>653</span><span class="unit">項</span></span>
+        <h3>全部課程</h3>
+        <p>前往總覽查看及篩選 →</p>
+      </a>
       <a class="map" href="./grok-university-map/">
         <span class="count-row"><span class="src-ico" data-map-icon="Grok University" aria-hidden="true"></span><span class="count">83</span><span class="unit">項</span></span>
         <h3>Grok University</h3>
-        <p>課程與 Grok Bot 指南</p>
+        <p>課程與 Grok Bot 指南<br>查看完整地圖 →</p>
       </a>
       <a class="map" href="./claude-academy-map/">
         <span class="count-row"><span class="src-ico" data-map-icon="Claude Academy" aria-hidden="true"></span><span class="count">32</span><span class="unit">項</span></span>
         <h3>Claude Academy</h3>
-        <p>Claude 官方課程</p>
+        <p>Claude 官方課程<br>查看完整地圖 →</p>
       </a>
       <a class="map" href="./google-ai-map/">
         <span class="count-row"><span class="src-ico" data-map-icon="Google AI" aria-hidden="true"></span><span class="count">301</span><span class="unit">項</span></span>
         <h3>Google AI 生態</h3>
-        <p>Gemini、Antigravity 與雲端課程</p>
+        <p>Gemini、Antigravity 與雲端課程<br>查看完整地圖 →</p>
       </a>
       <a class="map" href="./microsoft-ai-map/">
         <span class="count-row"><span class="src-ico" data-map-icon="Microsoft AI" aria-hidden="true"></span><span class="count">208</span><span class="unit">項</span></span>
         <h3>Microsoft AI 生態</h3>
-        <p>Copilot、Azure 與開發課程</p>
+        <p>Copilot、Azure 與開發課程<br>查看完整地圖 →</p>
       </a>
       <a class="map" href="./openai-academy-map/">
         <span class="count-row"><span class="src-ico" data-map-icon="OpenAI Academy" aria-hidden="true"></span><span class="count">29</span><span class="unit">項</span></span>
         <h3>OpenAI Academy</h3>
-        <p>ChatGPT 與 OpenAI 課程</p>
+        <p>ChatGPT 與 OpenAI 課程<br>查看完整地圖 →</p>
       </a>
     </div>
   </section>
