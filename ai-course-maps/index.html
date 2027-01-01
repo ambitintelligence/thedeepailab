@@ -555,8 +555,9 @@
   .ov-head h1{font-size:clamp(32px,4.4vw,46px);font-weight:900;line-height:1.2;margin:16px 0 10px}
   .ov-head h1 .hl{color:var(--burnt)}
   .ov-head .lede{font-size:17px;color:var(--ink-2);margin:0;max-width:44em}
-  .ov-sources{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:26px 0 6px}
+  .ov-sources{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:26px 0 6px}
   .ov-source{
+    display:block;color:inherit;text-decoration:none;
     font:inherit;text-align:left;cursor:pointer;
     background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
     padding:18px;
@@ -1067,14 +1068,14 @@
     .ov-group-members .ov-table-row .col-purpose{padding-left:47px}
   }
   @media (max-width:900px){
-    .ov-sources{grid-template-columns:repeat(2,1fr)}
-    .ov-source:last-child{grid-column:span 2}
+    .ov-sources{grid-template-columns:repeat(3,1fr)}
     .page-switch-in{padding:10px 18px}
     .ov-head{padding:32px 0 4px}
     .filter-panel{padding:18px}
     .ov-tools{margin-left:0}
   }
   @media (max-width:640px){
+    .ov-sources{grid-template-columns:repeat(2,1fr)}
     .switch-btn{padding:9px 16px;font-size:14.5px}
     .fpill{min-height:42px}
     .ov-grid,.ov-group-member-grid{grid-template-columns:1fr}
@@ -1169,10 +1170,10 @@
     <span class="pill">課程總覽</span>
     <h1>AI 課程地圖<span class="hl">總覽</span></h1>
     <p class="lede">五大官方來源共 653 項學習內容，深度 AI 研究所整理，非官方。同一系列的課程會摺疊為一行，點擊展開可逐項查看；搜尋或篩選時會自動拆開，直接列出符合的課程。點擊課程名稱打開詳情，可以收藏或者標記已完成，記錄存在這部裝置的瀏覽器。</p>
-    <div class="ov-sources" id="ov-sources" role="group" aria-label="按來源篩選"></div>
+    <div class="ov-sources" id="ov-sources" role="group" aria-label="課程入口"></div>
   </div>
 
-  <div class="filter-panel" aria-label="課程篩選">
+  <div class="filter-panel" id="ov-filter-panel" aria-label="課程篩選">
     <div class="ov-search-row">
       <div class="ov-search">
         <input id="ov-search" type="search" placeholder="搜尋課程，例如 Gemini、Claude、代理、數據" aria-label="搜尋課程" autocomplete="off" />
@@ -1908,22 +1909,32 @@ const COURSES = [{"id":"grok-1","title":"AI Foundations","source":"Grok Universi
     ovRender();
   });
 
-  // source stat cards double as source filters
+  // Top entry cards: first shows all courses in the filter area below;
+  // the five source cards link to their own small maps. Source filtering
+  // stays in the advanced filter area.
+  var OV_SOURCE_MAP = {
+    "Grok University": "../grok-university-map/",
+    "Claude Academy": "../claude-academy-map/",
+    "Google AI": "../google-ai-map/",
+    "Microsoft AI": "../microsoft-ai-map/",
+    "OpenAI Academy": "../openai-academy-map/"
+  };
   var ovSourcesEl = document.getElementById("ov-sources");
-  ovSourcesEl.innerHTML = OV_SOURCES.map(function(src){
-    return '<button type="button" class="ov-source" data-source="' + esc(src) + '" aria-pressed="false">'
-      + '<span class="count-row">' + ovIcon(src)
-      + '<span class="count">' + ovSourceCounts[src] + '</span><span class="unit">項</span></span>'
-      + '<span class="name">' + esc(OV_SOURCE_LABEL[src]) + "</span>"
-      + '<span class="hint">點擊篩選此來源</span></button>';
-  }).join("");
-  ovSourcesEl.addEventListener("click", function(e){
-    var btn = e.target.closest ? e.target.closest("[data-source]") : null;
-    if (!btn) return;
-    ovToggle(ov.sources, btn.getAttribute("data-source"));
-    if (ovSetSize(ov.sources)) ovSetAdvanced(true);
-    ov.shown = OV_PAGE_SIZE;
-    ovRender();
+  ovSourcesEl.innerHTML =
+    '<button type="button" class="ov-source" id="ov-all-courses">'
+    + '<span class="count-row"><span class="count">' + OV_COURSES.length + '</span><span class="unit">項</span></span>'
+    + '<span class="name">全部課程</span>'
+    + '<span class="hint">點擊查看及篩選全部 ↓</span></button>'
+    + OV_SOURCES.map(function(src){
+      return '<a class="ov-source" href="' + OV_SOURCE_MAP[src] + '">'
+        + '<span class="count-row">' + ovIcon(src)
+        + '<span class="count">' + ovSourceCounts[src] + '</span><span class="unit">項</span></span>'
+        + '<span class="name">' + esc(OV_SOURCE_LABEL[src]) + "</span>"
+        + '<span class="hint">查看完整地圖 →</span></a>';
+    }).join("");
+  document.getElementById("ov-all-courses").addEventListener("click", function(){
+    ovClearAll();
+    document.getElementById("ov-filter-panel").scrollIntoView({behavior:"smooth", block:"start"});
   });
 
   var ovAdvancedEl = document.getElementById("ov-advanced");
@@ -2398,9 +2409,6 @@ const COURSES = [{"id":"grok-1","title":"AI Foundations","source":"Grok Universi
     Array.prototype.forEach.call(ovQuickEl.children, function(btn){
       var q = OV_QUICK[Number(btn.getAttribute("data-quick"))];
       btn.setAttribute("aria-pressed", ovQuickActive(q) ? "true" : "false");
-    });
-    Array.prototype.forEach.call(ovSourcesEl.children, function(btn){
-      btn.setAttribute("aria-pressed", ov.sources[btn.getAttribute("data-source")] ? "true" : "false");
     });
     document.getElementById("ov-subcat-box").hidden = !ovWorkSelected();
     ovSearchClear.style.display = ov.query ? "flex" : "none";
