@@ -749,7 +749,7 @@
     text-decoration:underline;padding:8px 6px;min-height:38px;
   }
 
-  /* Table is the default view: seven aligned columns with a header
+  /* Card view (group cards) is the default; table view: seven aligned columns with a header
      row on desktop (course, source icon + name, purpose, level,
      duration, star, done), series folded into group rows in the same
      continuous flow with no gap between rows, only horizontal
@@ -885,8 +885,10 @@
   .ov-group-stat.done{color:#2f6b4f;border-color:#bcd8c6;background:#eef7f0}
   .ov-group-stat.star{color:var(--burnt);border-color:#efc49d;background:#fff8ec}
   .ov-group-toggle{
-    white-space:nowrap;font-size:13px;font-weight:800;color:var(--burnt);
-    border:1.5px solid var(--burnt);border-radius:999px;padding:7px 13px;background:transparent;
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+    flex:0 0 auto;min-width:104px;height:34px;white-space:nowrap;
+    font-size:12.5px;font-weight:800;line-height:1;color:var(--burnt);
+    border:1.5px solid var(--burnt);border-radius:999px;padding:6px 12px;background:transparent;
   }
 
   /* card view keeps the live overview card scale: auto-fill columns
@@ -964,6 +966,7 @@
   }
   /* group card in card view, plus its expanded member panel */
   .ov-group-card{
+    position:relative;
     font:inherit;text-align:left;color:var(--ink);cursor:pointer;width:100%;
     background:#fff6ec;border:1px dashed #e0c9a8;
     border-left:3px solid var(--pc,var(--orange));border-radius:12px;
@@ -973,23 +976,24 @@
   .ov-group-card:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
   .ov-group-card .ov-group-name{font-size:14.5px}
   .ov-group-card .ov-group-stats{justify-content:flex-start;margin-top:9px}
-  .ov-group-card-foot{
-    margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  }
-  .ov-group-card-foot .ov-group-toggle{margin-left:auto;padding:6px 12px;font-size:12.5px}
+  .ov-group-card .ov-card-top,.ov-group-card .ov-group-main{padding-right:112px}
+  .ov-group-card-foot{margin-top:auto}
+  .ov-group-card-foot .ov-group-toggle{position:absolute;top:12px;right:13px;margin:0}
   .ov-group-panel{
+    position:relative;
     grid-column:1/-1;background:#fffaf0;border:1px dashed #e0c9a8;
     border-left:3px solid var(--pc,var(--orange));border-radius:12px;padding:14px;
   }
   .ov-group-panel-head{
-    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-right:112px;
     border-bottom:1px dashed #e0c9a8;padding-bottom:12px;margin-bottom:12px;
   }
   .ov-group-panel-head .ov-group-main{flex:1 1 260px}
   .ov-group-panel-head>.src-ico{align-self:center}
   .ov-group-panel-head .ov-group-stats{justify-content:flex-start}
   .ov-group-panel .ov-group-toggle{
-    font:inherit;cursor:pointer;background:transparent;
+    position:absolute;top:14px;right:14px;margin:0;
+    font-family:inherit;cursor:pointer;background:transparent;
   }
   .ov-group-panel .ov-group-toggle:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
   .ov-group-member-grid{
@@ -1088,8 +1092,12 @@
     .ov-grid,.ov-group-member-grid{grid-template-columns:1fr}
     .ov-table-row,.ov-group-head{padding:10px;gap:7px 8px}
     .ov-group-card .ov-group-name,.ov-group-panel .ov-group-name{font-size:15px}
-    .ov-group-toggle{padding:6px 10px;font-size:12.5px}
+    .ov-group-toggle{min-width:96px;height:32px;padding:6px 10px;font-size:12.5px}
+    .ov-group-card .ov-card-top,.ov-group-card .ov-group-main{padding-right:104px}
+    .ov-group-card-foot .ov-group-toggle{top:12px;right:13px}
     .ov-group-panel{padding:12px 10px}
+    .ov-group-panel-head{padding-right:104px}
+    .ov-group-panel .ov-group-toggle{top:12px;right:10px}
     .view-btn{padding:8px 13px}
   }
 
@@ -1237,15 +1245,15 @@
         <option value="level">程度淺至深</option>
       </select>
       <div class="view-group" role="group" aria-label="顯示方式">
-        <button type="button" class="view-btn" id="ov-view-table" aria-pressed="true">表格</button>
-        <button type="button" class="view-btn" id="ov-view-card" aria-pressed="false">卡片</button>
+        <button type="button" class="view-btn" id="ov-view-card" aria-pressed="true">卡片</button>
+        <button type="button" class="view-btn" id="ov-view-table" aria-pressed="false">表格</button>
       </div>
     </div>
   </div>
 
   <div class="selected-row" id="ov-selected"></div>
 
-  <div class="ov-table-wrap" id="ov-table-wrap">
+  <div class="ov-table-wrap" id="ov-table-wrap" hidden>
     <div class="ov-table-head" aria-hidden="true">
       <span>課程</span>
       <span class="col-source">來源</span>
@@ -1763,7 +1771,7 @@ const COURSES = [{"id":"grok-1","title":"AI Foundations","source":"Grok Universi
 
   var ov = {
     query: "", purposes: {}, subcats: {}, levels: {}, sources: {}, types: {}, agent: false,
-    status: "全部", sort: "recommended", view: "table", shown: OV_PAGE_SIZE,
+    status: "全部", sort: "recommended", view: "card", shown: OV_PAGE_SIZE,
     expandedGroups: {}
   };
   // progress sets refreshed once per render, so group totals and the
