@@ -976,23 +976,22 @@
   .ov-group-card:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
   .ov-group-card .ov-group-name{font-size:14.5px}
   .ov-group-card .ov-group-stats{justify-content:flex-start;margin-top:9px}
-  .ov-group-card .ov-card-top,.ov-group-card .ov-group-main{padding-right:112px}
-  .ov-group-card-foot{margin-top:auto}
-  .ov-group-card-foot .ov-group-toggle{position:absolute;top:12px;right:13px;margin:0}
+  .ov-group-card-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:flex-end}
+  .ov-group-card-foot .ov-group-toggle{position:static;margin:0}
   .ov-group-panel{
     position:relative;
     grid-column:1/-1;background:#fffaf0;border:1px dashed #e0c9a8;
     border-left:3px solid var(--pc,var(--orange));border-radius:12px;padding:14px;
   }
   .ov-group-panel-head{
-    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-right:112px;
+    display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
     border-bottom:1px dashed #e0c9a8;padding-bottom:12px;margin-bottom:12px;
   }
   .ov-group-panel-head .ov-group-main{flex:1 1 260px}
   .ov-group-panel-head>.src-ico{align-self:center}
   .ov-group-panel-head .ov-group-stats{justify-content:flex-start}
   .ov-group-panel .ov-group-toggle{
-    position:absolute;top:14px;right:14px;margin:0;
+    position:static;margin:0 0 0 auto;
     font-family:inherit;cursor:pointer;background:transparent;
   }
   .ov-group-panel .ov-group-toggle:focus-visible{outline:3px solid var(--burnt);outline-offset:2px}
@@ -1093,11 +1092,7 @@
     .ov-table-row,.ov-group-head{padding:10px;gap:7px 8px}
     .ov-group-card .ov-group-name,.ov-group-panel .ov-group-name{font-size:15px}
     .ov-group-toggle{min-width:96px;height:32px;padding:6px 10px;font-size:12.5px}
-    .ov-group-card .ov-card-top,.ov-group-card .ov-group-main{padding-right:104px}
-    .ov-group-card-foot .ov-group-toggle{top:12px;right:13px}
     .ov-group-panel{padding:12px 10px}
-    .ov-group-panel-head{padding-right:104px}
-    .ov-group-panel .ov-group-toggle{top:12px;right:10px}
     .view-btn{padding:8px 13px}
   }
 
